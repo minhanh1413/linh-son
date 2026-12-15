@@ -1,0 +1,236 @@
+{
+  "fx_sword": {
+    "cols": 8,
+    "rows": 4,
+    "tile": 128,
+    "anchor": [
+      64,
+      64
+    ],
+    "clips": [
+      {
+        "id": "Kiếm lao",
+        "row": 0,
+        "fps": 16,
+        "loop": false
+      },
+      {
+        "id": "Phân quang",
+        "row": 1,
+        "fps": 16,
+        "loop": false
+      },
+      {
+        "id": "Trúc vũ",
+        "row": 2,
+        "fps": 16,
+        "loop": false
+      },
+      {
+        "id": "Tàng phong",
+        "row": 3,
+        "fps": 16,
+        "loop": false
+      }
+    ]
+  },
+  "fx_paper": {
+    "cols": 8,
+    "rows": 4,
+    "tile": 128,
+    "anchor": [
+      64,
+      64
+    ],
+    "clips": [
+      {
+        "id": "Lôi phù",
+        "row": 0,
+        "fps": 16,
+        "loop": false
+      },
+      {
+        "id": "Định thân phù",
+        "row": 1,
+        "fps": 16,
+        "loop": false
+      },
+      {
+        "id": "Liên hỏa",
+        "row": 2,
+        "fps": 16,
+        "loop": false
+      },
+      {
+        "id": "Phong phù",
+        "row": 3,
+        "fps": 16,
+        "loop": false
+      }
+    ]
+  },
+  "fx_puppet": {
+    "cols": 8,
+    "rows": 4,
+    "tile": 128,
+    "anchor": [
+      64,
+      64
+    ],
+    "clips": [
+      {
+        "id": "Kết giáp",
+        "row": 0,
+        "fps": 16,
+        "loop": false
+      },
+      {
+        "id": "Dẫn tuyến",
+        "row": 1,
+        "fps": 16,
+        "loop": false
+      },
+      {
+        "id": "Linh hạch",
+        "row": 2,
+        "fps": 16,
+        "loop": false
+      },
+      {
+        "id": "Thế thân",
+        "row": 3,
+        "fps": 16,
+        "loop": false
+      }
+    ]
+  },
+  "fx_body": {
+    "cols": 8,
+    "rows": 4,
+    "tile": 128,
+    "anchor": [
+      64,
+      64
+    ],
+    "clips": [
+      {
+        "id": "Hộ thể",
+        "row": 0,
+        "fps": 16,
+        "loop": false
+      },
+      {
+        "id": "Tẩy tủy",
+        "row": 1,
+        "fps": 16,
+        "loop": false
+      },
+      {
+        "id": "Liên tâm",
+        "row": 2,
+        "fps": 16,
+        "loop": false
+      },
+      {
+        "id": "Địa chấn quyền",
+        "row": 3,
+        "fps": 16,
+        "loop": false
+      }
+    ]
+  },
+  "world_fx": {
+    "cols": 8,
+    "rows": 8,
+    "tile": 128,
+    "anchor": [
+      64,
+      64
+    ],
+    "clips": [
+      {
+        "id": "pickup",
+        "row": 0,
+        "fps": 16,
+        "loop": false
+      },
+      {
+        "id": "sow",
+        "row": 1,
+        "fps": 16,
+        "loop": false
+      },
+      {
+        "id": "dew",
+        "row": 2,
+        "fps": 16,
+        "loop": false
+      },
+      {
+        "id": "ripe",
+        "row": 3,
+        "fps": 10,
+        "loop": false
+      },
+      {
+        "id": "brew",
+        "row": 4,
+        "fps": 8,
+        "loop": true
+      },
+      {
+        "id": "pillReady",
+        "row": 5,
+        "fps": 16,
+        "loop": false
+      },
+      {
+        "id": "forge",
+        "row": 6,
+        "fps": 20,
+        "loop": false
+      },
+      {
+        "id": "openHome",
+        "row": 7,
+        "fps": 10,
+        "loop": false
+      }
+    ]
+  },
+  "ui_fx": {
+    "cols": 8,
+    "rows": 4,
+    "tile": 128,
+    "anchor": [
+      64,
+      64
+    ],
+    "clips": [
+      {
+        "id": "glint",
+        "row": 0,
+        "fps": 16,
+        "loop": false
+      },
+      {
+        "id": "learn",
+        "row": 1,
+        "fps": 16,
+        "loop": false
+      },
+      {
+        "id": "equip",
+        "row": 2,
+        "fps": 20,
+        "loop": false
+      },
+      {
+        "id": "salvage",
+        "row": 3,
+        "fps": 16,
+        "loop": false
+      }
+    ]
+  }
+}
