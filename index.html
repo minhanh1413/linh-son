@@ -1,0 +1,61 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Linh Sơn • Duyên khởi</title><link rel="stylesheet" href="css/game.css"><link rel="stylesheet" href="css/ink.css"></head>
+<body><main>
+<canvas id="game" width="1080" height="1520"></canvas>
+<header>
+<div class="top">
+<div class="person"><img id="portrait" src="assets/frames/hero/01-01.png"><div><strong id="identity">Hàn Lập</strong><small id="aura"></small></div></div>
+<div class="middle"><b id="wave"></b><small id="score"></small></div>
+<button id="speed" title="Tốc độ">1×</button><button id="pause" title="Dừng / Tiếp tục" aria-label="Tạm dừng">Ⅱ</button><button id="menu" title="Trình đơn" aria-label="Trình đơn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H20M4 12H16M4 18H20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+</div>
+<div class="stock">
+<button id="wallet" aria-label="Linh thạch" title="Linh thạch · Học và nâng chiêu"><img src="assets/frames/jade/06-01.png"><span id="coins">16</span></button>
+<button id="qi" title="Linh khí · Đột phá"><img src="assets/sprites/icon-12.png"><span id="energy">0/100</span><i id="fill"></i></button>
+<button id="pill" title="Hồi huyết đan · Hồi 80 HP cho Hàn Lập"><img src="assets/frames/jade/06-02.png"><span id="pills"></span></button>
+<button id="pot" title="Linh dịch · Hồi 65 HP cho tượng"><img src="assets/frames/jade/06-04.png"><span id="pots"></span></button>
+</div>
+<div id="path"><div id="trail"></div><i>◆</i><i>◆</i><i>◆</i><i>◆</i></div>
+</header><div id="low" hidden></div><div id="buffs"></div><button id="inventory" hidden title="Pháp bảo và thống kê" aria-label="Xem pháp bảo và thống kê"></button>
+<div id="bossHud" hidden><b id="bossName"></b><div><i id="bossLife"></i></div></div>
+<div id="seals" hidden>
+<button id="thunder" aria-label="Lôi ấn" title="Q · Lôi ấn — ngắt Địa chấn, đánh tối đa 6 địch"><i></i><small>Q</small></button>
+<b id="sealState"></b>
+<button id="ward" aria-label="Hộ ấn" title="E · Hộ ấn — bảo vệ cả đội và tượng trong 4 giây"><i></i><small>E</small></button></div>
+<div id="message" hidden></div>
+<div id="labTools" hidden><button id="labOptions">Chọn cấp</button><select aria-label="Chọn boss" id="bossChoice"><option value="0">Sơn Nhạc</option><option value="1">Cửu Vĩ</option><option value="2">Thiên Độc</option><option value="3">Ma Tôn</option></select><button id="spawnBoss">Gọi</button><button id="breakPet">Thử tử trận</button></div>
+<footer>
+<div class="health"><span><img alt="Hàn Lập" src="assets/frames/hero/01-01.png"> <b id="health"></b></span><span><img alt="Tượng" src="assets/sprites/shrine.png"> <b id="statue"></b></span><div class="gauge"><i id="hpDelay"></i><meter id="healthbar"></meter></div><div class="gauge"><i id="spDelay"></i><meter max="300" id="statuebar"></meter></div></div>
+<div id="bar"></div>
+</footer>
+<div id="panel"><div id="victory" hidden></div><h1 id="title">Linh Sơn</h1><p id="sub">Đang tải…</p><div id="launch" hidden><button id="toHall" title="Động phủ">Động phủ</button><button id="resume" hidden>▶ Tiếp tục</button><button id="career" title="Bản đồ và độ khó"><span id="setup"></span>  ▸</button></div>
+<div id="endStats" hidden><div id="recap"></div><strong id="endInfo"></strong><button id="detailsBtn">Sát thương</button><button id="ad" hidden>▶ X2 đạo điểm</button></div>
+<div id="cards"></div></div>
+<section id="draft" hidden><div class="line"><div id="chest" aria-hidden="true"></div><b id="draftTitle"></b><button id="skip">Tự chọn · <span id="countdown"></span></button></div><div id="options"></div></section>
+<div id="veil" hidden></div>
+<div id="drawer" hidden>
+<div class="line"><h2 id="caption"></h2><span id="summary"></span><button id="close" aria-label="Đóng">✕</button></div>
+<div id="shop">
+<div id="branches"></div><div id="skills"></div>
+<div id="description"></div>
+<div class="line" id="trade"><button id="switchShield" hidden></button><button id="switchGreat" hidden></button><button id="buy"></button></div>
+<div id="nextMove"></div><button id="advance"></button>
+</div>
+<div id="build" hidden><p>Liên kết mở khi cả hai hệ đạt Trúc Cơ và đã học chiêu đầu của mỗi hệ.</p><div id="log"></div></div>
+<div id="hall" hidden><small>Chọn ải và độ khó cho trận tiếp theo</small><p id="renown"></p><div class="line"><button id="mapBtn"></button><button id="difficulty"></button><button id="modeBtn"></button></div><p>Mở khóa bằng đạo điểm sau khi hoàn thành các đợt. Mở khóa Vân Du rồi bấm Bật để đổi nhân vật. Chạm lần nữa để bật hoặc tắt cho trận mới.</p><div id="perks"></div></div>
+<div id="settings" hidden>
+<div class="line"><button id="galleryBtn">Động tác</button><button id="labBtn">Thử chiêu</button><button id="reset">Chơi lại</button></div>
+<div class="line tools"><button id="inspect">Tu luyện</button><button id="hallBtn">Động phủ</button><button id="sound"></button><button id="motion"></button></div>
+<div class="line setting"><b>Ưu tiên cơ duyên</b><button id="priority"></button></div>
+<div class="line setting"><b>Trận ấn</b><button id="autoSeal"></button></div>
+<p id="storage"></p><details><summary>Cách chơi</summary>
+<p>Mỗi đợt có một lượt dùng chung. Chạm vào ấn để ra lệnh ngay cả khi đang bật tự động.</p>
+<p>⚡ Lôi ấn (Q) đánh tối đa 6 địch, ưu tiên boss. Dùng khi vòng đỏ xuất hiện để ngắt Địa chấn và gây choáng 1,25 giây.</p>
+<p>◈ Hộ ấn (E) bảo vệ người, tượng và khôi lỗi 4 giây. Vòng đỏ co hết thì tượng chịu đòn.</p>
+<p>Tự động ưu tiên chắn Địa chấn hoặc cứu người dưới 30% máu khi địch áp sát. Ở đợt thường, tự dùng sét nếu 5 địch vượt tuyến giữa.</p>
+<p>Chọn hệ (1–4) để học chiêu bằng linh thạch. Chấm đỏ báo đủ tiền. Mỗi đợt cho 50 khí cơ bản. Sau 3 đợt chọn cơ duyên, sau 5 đợt nhận pháp bảo. Tối đa 3 món. Chọn Chờ tôi để chờ bấm thủ công. Khi tự động và đầy ô, món mới thay món yếu nhất hoặc đổi thành 24 đá nếu kém hơn. Tích 100 để mở hệ hoặc đột phá. Đan hồi 80 máu người, bình hồi 65 máu tượng.</p>
+<p>Space tạm dừng · Esc đóng bảng. Đóng trang rồi mở lại để tiếp tục từ đầu đợt gần nhất. Chơi lại xóa trận đang lưu.</p>
+<a id="save" download="LinhSon-128.png">Tải sheet nhân vật</a></details></div>
+<div id="lab" hidden></div>
+</div>
+<dialog id=gallery><div class="line"><strong>Sổ chiêu thức</strong><button id=closeGallery>Đóng</button></div><select id=actor></select><canvas id=preview width=512 height=384></canvas><div id=clips></div><button id=slow>Chậm ×0.5</button> <button id=flip>Đổi hướng</button></dialog>
+</main><script src="js/systems.js"></script><script src="js/game.js"></script></body></html>
