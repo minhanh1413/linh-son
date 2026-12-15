@@ -157,3 +157,8 @@ body{background:#e2e6e0;color:#233930}
 #realm #popup .patrol-row>span{min-width:0}
 #realm #popup .patrol-row .actor{flex:none}
 #realm #popup .patrol-row small{display:block;margin:2px 0 0}
+#realm .wearing{display:grid;gap:4px;margin:10px 0}
+#realm .wearing>div{display:flex;align-items:center;gap:8px;border:1px solid var(--rule);border-radius:8px;padding:3px 7px}
+#realm .wearing small{display:block}
+#realm .gear-filters{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:8px}
+#realm .gear-filters button{flex:auto;padding:6px}
