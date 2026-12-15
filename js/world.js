@@ -286,6 +286,7 @@ function hud(){
  $('ticker').innerHTML=!(showTraining||full||playing||next||tower)?'':btn(full&&!playing&&!tower&&!next?'profile':playing||next?'watch':'tab:3',playing?'◉　'+p.farm.name+'　'+engine.wave()+'/'+(engine.totalWaves?.()||5):next?'↻　Lượt tiếp · '+clock(next):tower?'Thí Luyện Tháp':full?'◆　Có thể đột phá':'◌　Tĩnh tu　'+Math.floor(p.xp)+' / '+need(),'status')
  sync('routes',tabs.map((n,i)=>i===3&&!showTraining?'':btn('tab:'+i,art(icons[i],i===2?42:31)+'<span>'+n+'</span>',(i===tab?'on ':'')+(i===0&&p.plants.some(g=>g&&g.end<=now())?'ready':''))).join(''))
  if(playing||next)$('ticker').innerHTML+=btn('rest','Dừng','halt')
+ else if(tab===2&&!tower)$('ticker').innerHTML+=btn('journey','Hành trình','journey-pill')
  if(tab===2){
  sync('kit',`<div class="location">${btn('gps',real?'◎ GPS':'◎ Bật GPS')}<span>${fmt(sense())} · chạm ${fmt(reach())}</span>${huntAPI?btn('patrol','Dị thú','hunt-nav'):''}</div><div class="dock">${btn('zoom:1','＋')}${btn('zoom:0','−')}${btn('center','⌖')}${btn('filter',['Tất cả','Vật liệu','Địch'][p.filter])}</div><div class="credits">${real&&loadedMap?'<a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap</a> · <a href="https://carto.com/attributions" target="_blank">© CARTO</a>':'Địa hình minh họa'}</div>`)
  }else sync('kit','')
@@ -362,8 +363,32 @@ function restoreBackup(){
  p=changed;stagedBackup=null;broken=false;
  bagFilter=-1;seed=0;branch=0;populate();go(2);note('Đã khôi phục tiến độ Thiên Địa');
 }
+function journeyBoard(){
+ const full=p.xp>=need(),gate=[14,18,22,26].indexOf(p.lv+1),fee=gate<0?0:100*(gate+1);
+ const missing=gate>=0&&!p.pills[gate+2];
+ const nextHunt=huntAPI?.catalog.find(h=>!p.huntWins[h.id]);
+ const formattedXp=Math.floor(p.xp)+' / '+need();
+ const hasCombo=!!resonanceAPI?.resolve(activeLevels(),equippedCombo(),comboCatalog);
+ const goals=[
+  {name:'Khai mở động phủ',done:!!p.home,tip:'Có thể an cư trên bản đồ mô phỏng, rồi gieo cây và luyện đan.',action:'tab:0',label:p.home?'Về động phủ':'Chọn nơi an cư'},
+  {name:'Thắng một trận lịch luyện',done:p.runs>0,tip:'Chạm một yêu thú trên bản đồ. Hàn Lập tự đánh; bạn có thể dùng trận ấn.',action:'journey-map',label:'Tìm yêu thú'},
+  {name:'Thu phục Thỏ Mực',done:!!p.huntWins.C01,tip:'Ba đợt đánh, không cần GPS. Lần đầu thắng có Mặc Trúc Kiếm trong Hòm dị thú.',action:'patrol',label:'Mở bảng dị thú'},
+  {name:'Mặc trang bị đầu tiên',done:p.gear.some(Boolean),tip:p.patrolLoot.length?'Có pháp bảo đang chờ trong Hòm dị thú. Nhận rồi chọn Trang bị.':'Chọn món trong Túi đồ để so với món đang mặc.',action:'tab:4',label:'Mở túi đồ'},
+  {name:'Đột phá Luyện Khí',done:p.lv>0,tip:'Tu vi '+formattedXp+'. Đủ tu vi thì mở chân dung để đột phá.',action:'profile',label:'Xem cảnh giới'},
+  {name:'Trang bị một Liên kích',done:hasCombo,tip:'Trang bị hai hệ khác nhau trong một bộ, mở Liên kích rồi chọn chiêu. Tích đủ 100% trong trận để dùng.',action:'journey-combo',label:'Chọn công pháp'}
+ ];
+ const completed=goals.filter(g=>g.done).length;
+ const goalRow=g=>'<div class="journey-goal'+(g.done?' achieved':'')+'"><strong>'+(g.done?'Đã làm · ':'')+g.name+'</strong><p>'+g.tip+'</p>'+btn(g.action,g.label,'plain')+'</div>';
+ const suggestion=p.patrolLoot.length?{title:'Nhận pháp bảo đang chờ',tip:'Bạn còn '+p.patrolLoot.length+' món chưa nhận.',target:'tab:4',label:'Mở hòm trong Túi đồ'}
+  :full&&p.lv<29?{title:'Tới mốc đột phá',tip:missing?'Cần '+recipes[gate+2]+' và '+fee+' linh thạch.':fee>p.gold?'Cần thêm '+(fee-p.gold)+' linh thạch.':'Đủ tu vi để đột phá.',target:missing?(p.home?'brew':'tab:0'):'profile',label:missing?'Chuẩn bị đan':'Xem cảnh giới'}
+  :nextHunt&&p.lv>=nextHunt.level&&p.runs?{title:'Đối thủ mới: '+nextHunt.name,tip:nextHunt.skill+' · '+nextHunt.tip,target:'patrol',label:'Mở bảng dị thú'}
+  :null;
+ modal('journey',title('Hành trình Hàn Lập',completed+' / '+goals.length+' mốc khởi đầu')+
+  (suggestion?'<div class="journey-next"><strong>'+suggestion.title+'</strong><p>'+suggestion.tip+'</p>'+btn(suggestion.target,suggestion.label,'solid')+'</div>':'')+
+  [...goals.filter(g=>!g.done),...goals.filter(g=>g.done)].map(goalRow).join(''));
+}
 function settings(){
- modal('settings',title('Thiết lập',broken?'Không thể lưu trên trình duyệt này':'Tiến độ lưu trên thiết bị này')+['collect','salvage','quiet','low'].map((k,i)=>btn('option:'+i,['Tự nhặt gần mình','Phân giải đồ yếu mới nhặt','Giảm chuyển động','Tiết kiệm pin'][i]+' · '+(p[k]?'Bật':'Tắt'),'plain')).join('')+btn('gps','Cập nhật GPS','plain')+(real?btn('nogps','Tắt GPS','plain'):'')+btn('relocate','Đặt lại động phủ tại đây','plain',!p.home)+btn('journal','Nhật ký thu hoạch','plain')+(backupAPI?btn('backup','Sao lưu Thiên Địa','plain'):'')+(huntAPI?btn('patrol','Tuần tra dị thú','plain'):'')+(!showTraining&&!tower&&!playing&&!next?btn('tower','Thí Luyện Tháp','plain')+p.history.filter(f=>!f.boss||f.story).map(f=>btn('known:'+p.history.indexOf(f),art(f.story?27:28,36)+f.name+' · Auto','listrow')).join(''):'')+'<p><a href="animation-preview.html" target="_blank" rel="noopener">Sân duyệt hoạt ảnh</a></p>')
+ modal('settings',title('Thiết lập',broken?'Không thể lưu trên trình duyệt này':'Tiến độ lưu trên thiết bị này')+['collect','salvage','quiet','low'].map((k,i)=>btn('option:'+i,['Tự nhặt gần mình','Phân giải đồ yếu mới nhặt','Giảm chuyển động','Tiết kiệm pin'][i]+' · '+(p[k]?'Bật':'Tắt'),'plain')).join('')+btn('gps','Cập nhật GPS','plain')+(real?btn('nogps','Tắt GPS','plain'):'')+btn('relocate','Đặt lại động phủ tại đây','plain',!p.home)+btn('journey','Hành trình','plain')+btn('journal','Nhật ký thu hoạch','plain')+(backupAPI?btn('backup','Sao lưu Thiên Địa','plain'):'')+(huntAPI?btn('patrol','Tuần tra dị thú','plain'):'')+(!showTraining&&!tower&&!playing&&!next?btn('tower','Thí Luyện Tháp','plain')+p.history.filter(f=>!f.boss||f.story).map(f=>btn('known:'+p.history.indexOf(f),art(f.story?27:28,36)+f.name+' · Auto','listrow')).join(''):'')+'<p><a href="animation-preview.html" target="_blank" rel="noopener">Sân duyệt hoạt ảnh</a></p>')
 }
 function garden(){
  return title('Dược viên','Chọn hạt rồi chạm ô đất trống')+`<div class="strip">${herbs.map((n,i)=>btn('seed:'+i,itemArt(6+i,36)+p.seeds[i],seed===i?'chosen':'')).join('')}</div>`+line(herbs[seed],time(grow(seed)))+`<div class="plots">${p.plants.map((g,i)=>btn('plot:'+i,g?art(g.end-now()>grow(g.id)*.6?24:12+g.id,54)+(g.end<=now()?'Thu hoạch':clock(g.end)):art(25)+'Trồng',g&&g.end<=now()?'ripe':'')).join('')}</div>`+line('Lục dịch · −2 giờ',p.dew+' / '+(5+rank()))+btn('harvest','Thu hoạch tất cả','plain')+btn('plant','Gieo ô trống','plain')+btn('expand','Thêm 3 ô · 120 thạch','plain',p.gold<120||p.plants.length>=15)
@@ -513,6 +538,9 @@ function act(cmd){
   if(!f)return note('Cảnh giới chưa đủ để tuần tra');
   return enterField(f,false);
  }
+ case 'journey':return journeyBoard()
+ case 'journey-map':p.filter=2;zoom=1;pan=[0,0];save();return go(2)
+ case 'journey-combo':go(1);return comboPanel()
  case 'watch':return go(2,'watch')
  case 'battle-report':return showBattleReport()
  case 'journal':return modal('journal',title('Thu hoạch',p.runs+' lượt thắng')+(p.lastBattle?btn('battle-report','Xem kết quả trận gần nhất','plain'):'')+p.log.map(s=>'<p>'+s+'</p>').join(''))
