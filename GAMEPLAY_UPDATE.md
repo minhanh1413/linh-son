@@ -15,3 +15,9 @@ Bản tích hợp trên main tiếp nối combat trên bản đồ, không thay 
 - Trận chính đọc atlas V5 để phát di chuyển, xuất chiêu, trúng đòn và gục. Body và hiệu ứng đọc khung theo cùng đồng hồ chiến đấu, chạm đúng khung phát. Nếu thiếu atlas, game dùng sprite dự phòng. Tích hợp này không thay tài nguyên của các trận cũ.
 - Vẫn có chiến lợi phẩm thường; thưởng thêm 8–30 linh thạch chỉ trao lần đầu. Tuần tra không hỗ trợ Auto, không cộng chiến lợi phẩm offline. Lịch luyện liền mạch nay mở lại Liên kích khi sang đợt mà không làm mất phần đã tích.
 - Hai test combat/world ở trên kiểm tra đủ sáu tuyến, đợt cuối và kết toán, không đánh trước khung phát, mở theo cảnh giới, lưu thắng đầu, chặn Auto. Kiểm tra mô phỏng; không cần GPS hay mạng.
+
+## Chiến lợi phẩm dị thú và túi đồ
+
+- Khi thắng lần đầu, mỗi dị thú gửi một pháp bảo riêng vào **Túi đồ → Hòm dị thú**. Túi đầy thì món nằm nguyên trong hòm, không bị đổi thành quặng. Tiến độ đã thắng trước bản này cũng nhận được món tương ứng một lần.
+- Các món cũ giữ nguyên cộng sát thương. Pháp bảo dị thú có thêm hiệu ứng theo ô: phi kiếm +6 điểm % chí mạng, hộ phù giảm 8% sát thương lên Hàn Lập, pháp ấn giúp Liên kích tích nhanh hơn 25%. Chỉ áp dụng trong chiến đấu trên bản đồ, không đổi Thí Luyện Tháp.
+- Túi có bộ lọc theo ô, so món đang mặc, khoá giữ đồ và xác nhận phân giải. Mặc nhanh không tự bỏ trang bị đã khoá hoặc pháp bảo đang mặc. Không thể rã pháp bảo dị thú.
