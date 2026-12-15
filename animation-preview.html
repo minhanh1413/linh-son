@@ -4,10 +4,10 @@
 *{box-sizing:border-box} body{margin:0;background:#eae2cc;color:#26372f;font:16px/1.55 system-ui,sans-serif} main{max-width:900px;margin:auto;padding:28px 18px} header small{letter-spacing:.17em;font-weight:700} h1{font:700 clamp(28px,5vw,52px)/1.16 Georgia,serif;margin:4px 0 12px} .panel{background:#f9f3df;border:1px solid #bdb795;border-radius:14px;padding:18px;box-shadow:0 8px 26px #25372e16} .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:12px 0} select,button{font:inherit;min-height:44px;border:1px solid #667f69;border-radius:8px;padding:6px 12px;background:#faf4df;color:#25372e} select{max-width:100%} :focus-visible{outline:3px solid #9a553f;outline-offset:3px} #stage{display:block;width:min(100%,520px);aspect-ratio:2.3;margin:auto;background:#334a3d;border-radius:11px} #stage.light{background:#e3d9bc} #log{margin-left:auto;font-variant-numeric:tabular-nums} footer{margin-top:18px;color:#4a5749} @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style><main><header><small>LINH SƠN / XƯỞNG HOẠT ẢNH</small><h1>Sân duyệt sprite</h1><p>Xem khung, tâm neo và thứ tự chuyển động. Sân thử không đọc hoặc ghi tiến độ game.</p></header>
 <section class="panel"><div class="row"><label for="catalog">Bộ ảnh</label><select id="catalog"></select><label for="action">Hàng</label><select id="action"></select></div>
-<canvas id="stage" width="520" height="225" aria-label="Sân xem hoạt ảnh"></canvas>
+<p id="combo-detail" hidden></p><canvas id="stage" width="520" height="225" aria-label="Sân xem hoạt ảnh"></canvas>
 <div class="row"><button id="play">Phát</button><button id="step">+1 khung</button><button id="flip" aria-pressed="false">Lật ngang</button><button id="bg" aria-pressed="false">Nền sáng</button><button id="pivot" aria-pressed="false">Điểm neo</button><button id="combine" aria-pressed="false">Ghép thân + FX</button><label for="speed">Tốc độ</label><select id="speed"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select><output id="log">Đang nạp…</output></div></section>
 <footer>Các ô là PNG RGBA 128×128. Nhấn +1 khung để so đuôi chuyển động, khoảng trống và đường chân qua từng ô.</footer></main>
-<script src="js/animation.js"></script><script src="js/skill-preview-catalog.js"></script><script src="js/cast-preview-catalog.js"></script><script>
+<script src="js/animation.js"></script><script src="js/skill-preview-catalog.js"></script><script src="js/cast-preview-catalog.js"></script><script src="js/combo-skill-catalog.js"></script><script>
 const itemNames=['Phi kiếm','Hộ phù','Pháp ấn','Khóa','Đã chọn','Cây chín','Thanh Linh Thảo','Huyết Linh Chi','Tụ Khí Thảo','Tử Hầu Hoa','Thiên Linh Quả','Ngọc Tủy Chi','Thanh Trúc','Bạch Liên','Liên Ngẫu','Chu Lan','Tùng Chi','Bạch Mai','Tàn quyển Tụ Khí Đan','Tàn quyển Bồi Nguyên Đan','Tàn quyển Trúc Cơ Đan','Tàn quyển Kết Kim Đan','Tàn quyển Ngưng Anh Đan','Tàn quyển Hóa Thần Đan'];
 const controlNames=['Menu','Định vị','Về tâm','Bộ lọc','Farm','Lặp','Tĩnh tu','Dừng'];
 const castTiming=LinhCastPreviews.map(x=>x.durationMs);
@@ -36,6 +36,10 @@ const catalog={
 };
 function list(sheet,names,cols=8,ms=500){return names.map((label,row)=>({sheet,label,row,rows:names.length,cols,ms,loop:sheet==='meditate'||(sheet==='world_fx'&&row===4)||(sheet==='battle_fx'&&(row===1||row===3))}));}
 function cells(sheet,c,r,names){return Array.from({length:r*c},(_,i)=>({sheet,label:names[i],row:Math.floor(i/c),rows:r,cols:c,frames:[i%c],ms:800}));}
+for(const entry of (window.LinhComboSkills||[])){
+ const section='Phối hợp · '+entry.group;
+ (catalog[section] ||= []).push({...entry,label:entry.id+' · '+entry.name});
+}
 const q=id=>document.getElementById(id);
 const stage=q('stage'), ctx=stage.getContext('2d'), reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let clip,img,comp,combined=false,elapsed=0,prev=0,at=0,playing=false,mirrored=false,showPivot=false,version=0;
@@ -45,6 +49,7 @@ function refresh(){choices(q('action'),Object.values(catalog)[q('catalog').value
 async function select(){
  playing=false;q('play').textContent='Phát';at=elapsed=0;img=comp=null;ctx.clearRect(0,0,stage.width,stage.height);q('log').textContent='Đang nạp…';
  clip=Object.values(catalog)[q('catalog').value][q('action').value]; const token=++version;
+ const detail=q('combo-detail');detail.hidden=!clip.description;detail.textContent=clip.description?clip.layers.join(' + ')+' · '+clip.description:'';
  if(clip.sheet==='battle_fx')clip={...clip,ms:[500,1000,420,8000/12][clip.row]};
  if(clip.sheet==='world_fx')clip={...clip,ms:[500,500,500,800,1000,500,400,800][clip.row]};
  const castFx=clip.castAttack||clip.sheet==='cast01_fx';
