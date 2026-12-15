@@ -2,11 +2,39 @@
 
 Bàn giao cho họa sĩ 2D và lập trình viên · 15/12/2026 · mốc rà soát [8b94304](https://github.com/minhanh1413/linh-son/tree/8b94304). Đã đối chiếu ảnh trong kho, mã vẽ Canvas, DOM, CSS và công cụ xuất ảnh. Các thông số đề xuất dưới đây là tiêu chí cho đợt sửa tới. Chưa nghiệm thu chuyển động trên điện thoại.
 
-**Ưu tiên hiện tại của thợ là mục 0 và 8.** Duyệt mẫu nhân vật, tạo và cắt sheet trước. Dev xử lý các lỗi P0 ở mục 2 khi tích hợp. Giữ nguyên Hàn Lập, các dạng ngoại hình, quái, bộ kỹ năng, tọa độ thật, kinh tế và dữ liệu lưu. Không tạo lại nhân vật. Không đổi ID để khớp vị trí ảnh mới.
+**Giao thợ làm ngay theo thứ tự bên dưới.** Giữ nguyên nhân vật V5 và ID hiện tại. Chỉ sản xuất hình và animation, chưa đưa kỹ năng mới vào gameplay.
 
-## 0. Việc làm trước · 36 nhân vật và 36 kỹ năng riêng
+1. **24 skill đang có** · xem [bảng từng chiêu](#skills). Duyệt trước Kiếm thuẫn, Hỏa điểu, Hộ chủ và Cải tử hoàn sinh. Dùng lại thân nhân vật và FX có sẵn. Vẽ lớp còn thiếu trước khi làm biến thể.
+2. **16 hiệu ứng kỹ năng bổ sung** · bảng ngay dưới. Ưu tiên làm đủ 4 hệ trước khi làm nhân vật mới.
+3. **24 item và dấu trạng thái** · [bảng chia ô](#items). Duyệt Phi kiếm, Hộ phù, Pháp ấn cạnh icon kỹ năng ở 32 px. Sau đó làm hạt, tàn quyển và hiệu ứng nhận đồ.
+4. **6 nhân vật mẫu** · mục 0, để sau. Quy cách nét ở mục 1, code cắt ở mục 8. Dev xem danh sách lỗi mục 2.
 
-**Đợt giao mỹ thuật**. Đây là 36 thiết kế mới để vẽ và cắt trước, chưa đăng ký vào gameplay. Mỗi lô có 3 quái thường, 1 nhân vật có thể thu phục, 1 tinh anh, 1 thủ lĩnh. Các vai trò là đề xuất. Giữ bốn boss cũ và 24 công pháp hiện có. Tên địa bàn là gợi ý phân bổ, không đổi thứ tự chương hay thêm cơ chế vào bản đang chạy. Các nhân vật mới là tạo hình riêng của Linh Sơn.
+### Phiếu vẽ kỹ năng · 4 sheet × 4 hàng
+
+Mỗi sheet 8 cột × 4 hàng, 1024×512, ô 128² RGBA. Tên file bên dưới thêm đuôi PNG chữ thường. Hàng tính từ 0. Mỗi hàng 8 khung ở 16 fps. c0–2 tụ, c3 chạm, c4–5 lan, c6–7 tan. Đạn lặp c1–2 khi bay, khiên và vùng duy trì lặp c3–5. Neo tâm (64,64). Tách FX khỏi người. Mỗi chiêu dùng c3 làm ảnh tham khảo để giản nét thành icon. Dùng mã riêng, giữ nguyên thứ tự 24 skill cũ.
+
+| Sheet | r | Chiêu | Tụ → chạm → kết thúc |
+| --- | --- | --- | --- |
+| fx_sword | 0 | Kiếm lao | Bốn mũi trúc chụm → khóa bốn góc → rút về |
+| fx_sword | 1 | Phân quang | Một nét kiếm → tách ba bóng hình quạt → tan từ chuôi |
+| fx_sword | 2 | Trúc vũ | Dấu lá trên đất → kiếm rơi thẳng → vụn lá bật |
+| fx_sword | 3 | Tàng phong | Vỏ kiếm hút khí → cung mực quét thấp → nét mảnh tắt |
+| fx_paper | 0 | Lôi phù | Giấy cuộn → tia son gãy từ trên xuống → tro giấy |
+| fx_paper | 1 | Định thân phù | Hai mép giấy mở → ấn vuông khép ở chân → đứt góc |
+| fx_paper | 2 | Liên hỏa | Mồi lửa nhảy → bén sang mục tiêu kế → đuôi lửa co |
+| fx_paper | 3 | Phong phù | Giấy gập đôi → xoáy hút lá → vòng gió mở |
+| fx_puppet | 0 | Kết giáp | Phiến vải bay vào → khóa vai khôi lỗi → viền lắng |
+| fx_puppet | 1 | Dẫn tuyến | Cuộn chỉ mở → dây nối hai khớp → thu về |
+| fx_puppet | 2 | Linh hạch | Lõi rung → vòng xung lực tỏa → ba mảnh lõi tan |
+| fx_puppet | 3 | Thế thân | Dấu chân kép → bóng gỗ đổi chỗ → khói mực rơi |
+| fx_body | 0 | Hộ thể | Nét ngọc từ chân → vòm ôm vai → vỡ mép khi hết |
+| fx_body | 1 | Tẩy tủy | Đốm mực tụ → sóng trắng quét lên → cặn đen rụng |
+| fx_body | 2 | Liên tâm | Hai hạt sáng → nhịp nối đồng minh → tan tại đích |
+| fx_body | 3 | Địa chấn quyền | Khí cuộn quanh tay → chạm đất → nứt theo cung trước mặt |
+
+## 0. Việc làm trước · 6 nhân vật mẫu sau khi duyệt skill và item
+
+**Đợt giao mỹ thuật**. Đây là 6 thiết kế mới để vẽ và cắt trước, chưa đăng ký vào gameplay. Lô 01 có 3 quái thường, 1 nhân vật có thể thu phục, 1 tinh anh, 1 thủ lĩnh. Các vai trò là đề xuất. Giữ bốn boss cũ và 24 công pháp hiện có. Tên địa bàn là gợi ý phân bổ, không đổi thứ tự chương hay thêm cơ chế vào bản đang chạy. Các nhân vật mới là tạo hình riêng của Linh Sơn.
 
 ### Bắt đầu bằng ba mẫu
 
@@ -14,13 +42,13 @@ Duyệt C01 để khóa dáng quái nhỏ, C04 để khóa tỷ lệ người v�
 
 ### Cấu trúc mỗi lô
 
-| File, thay NN bằng 01…06 | Kích thước | Sắp xếp hàng từ 0 |
+| File, thay NN bằng 01 | Kích thước | Sắp xếp hàng từ 0 |
 | --- | --- | --- |
 | `castNN_a.png` | 8×12, 1024×1536 | Nhân vật 1 r0–3, 2 r4–7, 3 r8–11 |
 | `castNN_b.png` | 8×12, 1024×1536 | Nhân vật 4 r0–3, 5 r4–7, 6 r8–11 |
 | `castNN_fx.png` | 8×6, 1024×768 | Một chiêu mỗi hàng theo thứ tự nhân vật 1…6. Chỉ vẽ hiệu ứng, tách thân và nền |
 
-Tổng 12 sheet thân + 6 sheet chiêu = 18 PNG runtime, 1.152 ô thân + 288 ô FX = 1.440 ô. Mỗi lô 240 ô, khoảng 15 MiB RGBA giải mã. Chỉ nạp lô cần dùng. Không đưa cả 18 ảnh vào mảng nạp đầu game. Mỗi nhân vật 32 ô thân, 8 ô FX. Để tiết kiệm, tái sử dụng tư thế nghỉ và điểm tiếp đất trong **cùng nhân vật**. Không dùng một dáng chạy cho cả lô.
+Tổng 2 sheet thân + 1 sheet chiêu = 3 PNG runtime, 192 ô thân + 48 ô FX = 240 ô, khoảng 15 MiB RGBA giải mã. Chỉ nạp lô cần dùng.  Mỗi nhân vật 32 ô thân, 8 ô FX. Để tiết kiệm, tái sử dụng tư thế nghỉ và điểm tiếp đất trong **cùng nhân vật**. Không dùng một dáng chạy cho cả lô.
 
 **Cách đọc bảng**. A4/F1 = file a, hàng gốc b=4, chiêu ở file fx r1. Cột tính từ 0. ID chiêu K tương ứng ID C. Thời gian trong bảng là thời lượng toàn bộ động tác ra đòn mẫu, không phải hồi chiêu. Điểm phát luôn bắt đầu c4, tức 50%. Với đạn bay, phát đạn và trúng đích là hai sự kiện riêng. Thời gian tới đích phụ thuộc đường bay thực tế. Không gắn sát thương vào lúc vẽ.
 
@@ -45,74 +73,14 @@ Thân người nhìn phải, chân (64,112), đầu chiếm khoảng 40–45% ch
 | C05 B4/F4 | Trúc Khôi · thân ba đốt, tay dài bất đối xứng | K05 Trúc Tiên · 800 ms · tay | Gập khuỷu rồi quét ngang, vệt cong tách đốt. Phụ lắp lại tay. |
 | C06 B8/F5 | Sơn Viên Vương · vai rộng, vòng đá cổ, mày trắng | K06 Băng Nham · 1440 ms · chân | Nâng hai tay rồi nện, ba đường nứt mở quạt theo hướng báo. Phụ đấm ngực. |
 
-### Lô 02 · Thái Nam Cốc · mây, chuông và gió
-
-| ID · ô | Nhân vật · nét nhận diện | Chiêu · thời lượng · điểm phát | Hành động, FX và nhịp phụ c4–7 |
-| --- | --- | --- | --- |
-| C07 A0/F0 | Chồn Sương · đuôi như dải lụa trắng | K07 Vụ Bộ · 640 ms · chân | Hạ thân, lướt qua mục tiêu, lưu bóng sương thu dần. Phụ ngoái đầu. |
-| C08 A4/F1 | Bướm Chuông · cánh tròn, chuông treo bụng | K08 Linh Âm · 960 ms · tâm | Cánh khép rồi mở, hai vòng sóng lan từ chuông. Phụ rung chuông. |
-| C09 A8/F2 | Cóc Ngọc · cằm lớn, ba nốt xanh | K09 Thủy Châu · 800 ms · miệng | Phồng má, phun giọt đi cung thấp, vỡ hình hoa nước. Phụ nuốt hơi. |
-| C10 B0/F3 | Vân Đồng · mũ lá lớn, quạt giấy khuyết | K10 Dẫn Phong · 960 ms · tay | Mở quạt, kéo luồng gió hình móc gom mục tiêu về tâm. Phụ gấp quạt. |
-| C11 B4/F4 | Hạc Giấy · cổ gấp khúc, chân mảnh, dấu son | K11 Chiết Vũ · 800 ms · đỉnh | Cúi mỏ, tung ba mảnh giấy theo quạt, dùng ba bản sao cùng FX. Phụ xếp cánh. |
-| C12 B8/F5 | Cốc Chủ Mù Sương · áo hình chuông, mặt nạ nửa vầng | K12 Vân Lao · 1600 ms · tay | Kéo tay áo, cột sương khép thành vòng quanh điểm đã báo. Phụ áo bay khi duy trì. |
-
-### Lô 03 · Hoàng Phong Cốc · cát, ấn đất và gốm
-
-| ID · ô | Nhân vật · nét nhận diện | Chiêu · thời lượng · điểm phát | Hành động, FX và nhịp phụ c4–7 |
-| --- | --- | --- | --- |
-| C13 A0/F0 | Sa Thử · mõm nhọn, lưng sọc đất | K13 Độn Sa · 800 ms · chân | Đào xuống, mô cát chạy tới điểm đã khóa rồi bật lên. Phụ ló mũi. |
-| C14 A4/F1 | Bọ Bình · thân như bình gốm, hai râu cong | K14 Toái Đào · 640 ms · tâm | Cuộn tròn, lăn một đoạn, mảnh men bắn tỏa khi chạm. Phụ xoay râu. |
-| C15 A8/F2 | Xà Đá · đầu tam giác, thân khoanh, vảy vuông | K15 Nham Nha · 800 ms · miệng | Rụt cổ rồi mổ, một chóp đá trồi ở điểm trúng. Phụ cuộn cổ. |
-| C16 B0/F3 | Phù Sư Cát · khăn trùm, hai dải giấy dài | K16 Địa Phù · 1120 ms · tay | Miết lá phù xuống đất, dựng vách đất trước đồng minh. Phụ giữ ấn. |
-| C17 B4/F4 | Tượng Vệ · thân gốm rỗng, một vai sứt | K17 Phản Ấn · 960 ms · tâm | Khóa hai tay, nét ấn vuông bật ngược lúc bị chạm. Phụ rung khe gốm. |
-| C18 B8/F5 | Hoàng Phong Thú · bờm xoắn, sừng bẹt | K18 Sa Long · 1600 ms · miệng | Hất bờm, vòi cát di chuyển theo đường cong đã báo. Phụ cào đất. |
-
-
-### Lô 04 · Huyết Sắc Cấm Địa · gai, nấm và dây leo
-
-| ID · ô | Nhân vật · nét nhận diện | Chiêu · thời lượng · điểm phát | Hành động, FX và nhịp phụ c4–7 |
-| --- | --- | --- | --- |
-| C19 A0/F0 | Nấm Đèn · tán lệch, bào tử như chuỗi hạt | K19 Phấn Mê · 960 ms · đỉnh | Co cuống, bung tán, bụi hạt lưu thành vùng đốm có biên. Phụ chớp dưới tán. |
-| C20 A4/F1 | Nhện Chỉ · chân cong, bụng có dấu thoi son | K20 Hồng Ti · 800 ms · miệng | Vươn hai chân trước, bắn nút tơ mở thành lưới dưới chân đích. Phụ se tơ. |
-| C21 A8/F2 | Đỉa Lá · thân dẹt, mép răng cưa | K21 Hút Tủy · 960 ms · miệng | Duỗi thân, sợi mực nối đích, giọt chạy ngược về miệng. Phụ co thành lá. |
-| C22 B0/F3 | Linh Nữ Đằng · tóc tết rễ, tay áo lá nhọn | K22 Tịnh Đằng · 1120 ms · tay | Nâng cành, dây quấn đồng minh rồi rụng mảnh đen khi giải hiệu ứng. Phụ nuôi chồi. |
-| C23 B4/F4 | Lộc Gai · một gạc khô, một gạc nở hoa | K23 Kinh Cức · 1120 ms · chân | Dậm móng, ba cụm gai mọc nối tiếp trên đường đã báo. Phụ nghiêng gạc. |
-| C24 B8/F5 | Hoa Mẫu · thân đài sen, năm cánh như áo choàng | K24 Khép Cấm · 1760 ms · tâm | Nở hết cánh, các cung gai khép từ ngoài vào, giữ một khe thoát khớp vùng trúng. Phụ cuộn cánh. |
-
-### Lô 05 · Yến Gia Bảo · mực, bóng và cơ quan
-
-| ID · ô | Nhân vật · nét nhận diện | Chiêu · thời lượng · điểm phát | Hành động, FX và nhịp phụ c4–7 |
-| --- | --- | --- | --- |
-| C25 A0/F0 | Yến Máy · đuôi chẻ, trục cánh lộ | K25 Hồi Yến · 640 ms · tâm | Gập cánh, lượn vòng trở lại theo đường chữ U. Vệt đôi thu ngắn khi quay. Phụ lên dây cót. |
-| C26 A4/F1 | Đăng Linh · lồng đèn dẹt, tua dài | K26 Tắt Đèn · 960 ms · chân | Thu tua, thả một đốm xuống đất mở dấu mực tối cục bộ. Phụ đung đưa tua. |
-| C27 A8/F2 | Ảnh Miêu · tai nhọn, hai đuôi lệch | K27 Song Ảnh · 800 ms · tâm | Rạp người, tách hai bóng xám lao chéo. Thân thật giữ mắt son. Phụ liếm chân. |
-| C28 B0/F3 | Thợ Khắc Ấn · tay áo xắn, hộp ấn vuông | K28 Khắc Linh · 960 ms · tay | Đóng ấn lên khôi lỗi, đường mực chạy qua khớp rồi sáng ngọc. Phụ chấm mực. |
-| C29 B4/F4 | Kính Vệ · mặt gương bát giác, áo ngắn | K29 Phân Quang · 1120 ms · tâm | Xoay mặt gương, một tia mảnh tách hai nhánh. Phụ lau gương. |
-| C30 B8/F5 | Chủ Các Rối · mũ cao, giá dây sau vai | K30 Dẫn Khôi · 1600 ms · tay | Giật ngón, hai sợi chỉ nối hai vị trí gọi rối. Ghép thân rối từ bộ cũ. Phụ điều dây. |
-
-### Lô 06 · Loạn Tinh Hải · sóng, vỏ ốc và tinh tú
-
-| ID · ô | Nhân vật · nét nhận diện | Chiêu · thời lượng · điểm phát | Hành động, FX và nhịp phụ c4–7 |
-| --- | --- | --- | --- |
-| C31 A0/F0 | Cua Đá · một càng tròn, mai rạn | K31 Giáp Triều · 800 ms · tay | Bước ngang, càng lớn khép, bọt tung thành hai cung ngắn. Phụ gõ càng. |
-| C32 A4/F1 | Sứa Mây · tán trong viền mực, ba tua dài | K32 Tĩnh Điện · 960 ms · chân | Kéo tua lên, tia gãy nối hai điểm gần nhau. Phụ co tán trôi lên. |
-| C33 A8/F2 | Ngư Đăng · trán có ngọn đèn giọt nước | K33 Dụ Quang · 960 ms · đỉnh | Hất đèn, đốm sáng rời trán trôi chậm rồi nở vòng hút. Phụ lắc vây. |
-| C34 B0/F3 | Hải Khách · áo tơi, bầu nước, nón thấp | K34 Thủy Mạc · 1120 ms · tay | Nghiêng bầu, màn nước mở trên đồng minh, giữ viền ngọc và lõi trong. Phụ đậy bầu. |
-| C35 B4/F4 | Bối Tướng · hai vỏ trai dựng sau lưng | K35 Châu Vũ · 1280 ms · tâm | Tách vỏ, tung ngọc lên rồi rơi vào ba dấu tròn đã báo. Phụ khép vỏ thủ thế. |
-| C36 B8/F5 | Kình Linh · lưng cong như đảo, đuôi hình trăng | K36 Tinh Triều · 1920 ms · đỉnh | Ngửa đầu, phun sao nước, sóng ngang qua sân. Dùng FX lặp theo bề rộng, chừa làn an toàn đúng logic. Phụ thở phun sương. |
-
 ### Khai báo và kiểm tra trước khi ghép trận
 
-Đề xuất thêm `js/cast.js` sau khi duyệt ảnh. Trong đợt đầu chỉ nối với `clips/preview` của thư viện để thợ kiểm tra. Dùng bộ phát riêng cho lưới 8×12, vì `unit` đang suy ra sheet cũ theo số loài. Khi đưa vào trận mới thêm nhánh `if (m.castId)` trước phép tính bank, giữ đường cũ cho quái hiện tại. Chọn kỹ năng ở `enemySkill` hoặc `bossSpell` bằng bảng ID, không suy chiêu từ số hàng. Dùng `spawnEnemy` khi đã duyệt chương, tỷ lệ xuất hiện và cân bằng. Chưa tự đưa 36 nhân vật vào pool ngẫu nhiên.
+Đề xuất thêm `js/cast.js` sau khi duyệt ảnh. Trong đợt đầu chỉ nối với `clips/preview` của thư viện để thợ kiểm tra. Dùng bộ phát riêng cho lưới 8×12, vì `unit` đang suy ra sheet cũ theo số loài. Khi đưa vào trận mới thêm nhánh `if (m.castId)` trước phép tính bank, giữ đường cũ cho quái hiện tại. Chọn kỹ năng ở `enemySkill` hoặc `bossSpell` bằng bảng ID, không suy chiêu từ số hàng. Dùng `spawnEnemy` khi đã duyệt chương, tỷ lệ xuất hiện và cân bằng. Chưa tự đưa 6 nhân vật vào pool ngẫu nhiên.
 
 ```js
-const castMs = [
-  640,800,960,960,800,1440, 640,960,800,960,800,1600,
-  800,640,800,1120,960,1600, 960,800,960,1120,1120,1760,
-  640,960,800,960,1120,1600, 800,960,960,1120,1280,1920
-]
+const castMs = [640,800,960,960,800,1440]
 function castSpec(n) {
-  if (!Number.isInteger(n) || n < 1 || n > 36) throw Error("cast id")
+  if (!Number.isInteger(n) || n < 1 || n > 6) throw Error("cast id")
   const pad = v => String(v).padStart(2,"0")
   const j = (n-1)%6, base = 4*(j%3), ms = castMs[n-1]
   const prefix = "cast"+pad(1+Math.floor((n-1)/6))+"_"
@@ -124,7 +92,7 @@ function castSpec(n) {
 }
 ```
 
-Ví dụ C06 → cast01_b r8–11, K06 → cast01_fx r5. Cú nện ở 720 ms là `cast01_b/10-05.png`, đỉnh nứt đất là `cast01_fx/06-04.png`. Với chiêu chạm ngay, canh FX c3 đúng sự kiện bằng cách cho phần lấy đà bắt đầu sớm 187,5 ms ở 16 fps. Đạn bay dùng c3 khi va chạm. Chuyển từ thời điểm trước sang sau releaseMs thì phát đúng một lần với cờ theo lượt ra đòn. Hủy trước mốc thì không sinh đạn. Chạy thử C01, C03, C04, C06, C07 và C36 để bắt lỗi đổi sheet, đổi lô và vượt hàng.
+Ví dụ C06 → cast01_b r8–11, K06 → cast01_fx r5. Cú nện ở 720 ms là `cast01_b/10-05.png`, đỉnh nứt đất là `cast01_fx/06-04.png`. Với chiêu chạm ngay, canh FX c3 đúng sự kiện bằng cách cho phần lấy đà bắt đầu sớm 187,5 ms ở 16 fps. Đạn bay dùng c3 khi va chạm. Chuyển từ thời điểm trước sang sau releaseMs thì phát đúng một lần với cờ theo lượt ra đòn. Hủy trước mốc thì không sinh đạn. Chạy thử C01, C03, C04 và C06 để bắt lỗi đổi sheet và vượt hàng.
 
 ---
 
@@ -274,6 +242,8 @@ function paintDomFrame(node, a, frame, size) {
 ```
 
 Đặt background-image một lần khi gắn node. Canvas gọi `tile(sheetId,row,col,...)` với cùng kết quả. `pics` có ID số cố định, thêm cuối hoặc tạo bảng ảnh theo tên riêng. Không chèn vào giữa. Chỉ animate sau khi ảnh sẵn sàng. Thiếu ảnh mới thì hiện icon gốc và tiếp tục chơi. Dùng một requestAnimationFrame chung cho các node còn hiện, chỉ ghi style khi đổi ô. Khi `done` gỡ FX hoặc giữ khung cuối theo clip. Hủy đăng ký khi đổi màn, không để timeout cũ xóa hiệu ứng mới. Định vị theo ID bền của ghim, ô đất, món đồ. Lưu mốc bắt đầu ngoài node nếu `render/paint` thay innerHTML.
+
+<a id="skills"></a>
 
 ## 6. Bảng thay preview Công pháp
 
