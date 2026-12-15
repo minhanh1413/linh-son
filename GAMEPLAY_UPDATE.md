@@ -7,3 +7,11 @@ Bản tích hợp trên main tiếp nối combat trên bản đồ, không thay 
 - **Biên nhận trận:** trận thường hiện số thạch, tu vi thực nhận, quặng và trang bị giữ lại. Lượt Auto không bị popup chặn. Kết quả gần nhất vẫn xem được ở Nhật ký. Trang bị, hạt và tàn quyển dùng icon mới trong túi/dược viên.
 - **Tương thích:** bổ sung tùy chọn vào bản lưu thế giới. Save cũ không bật Liên kích tự động; không chuyển đổi công pháp, đồ, vị trí hoặc thay ID của 24 kỹ năng gốc. Không thêm yêu cầu mạng.
 - **Kiểm tra:** `node tests/resonance.test.cjs`, `node tests/world-resonance.test.cjs`, `node tests/animation.test.cjs`, `node tests/gallery.test.cjs`, `python tests/combo_sheets.py`, `python tests/verify_sheets.py`, `sh build.sh`. Test thế giới dùng DOM mô phỏng, không dùng GPS thật hoặc bản lưu của người dùng.
+
+## Tuần tra dị thú
+
+- Mở **Thiên Địa → Dị thú** hoặc **Thiết lập → Tuần tra dị thú**. Đây là sáu trận tùy chọn, không cần GPS. Thỏ Mực mở ngay, các trận còn lại mở ở Luyện Khí 2, 4, 6, 9 và 12.
+- Mỗi trận có ba đợt, cùng một dị thú dẫn đầu. Đợt cuối là bản tinh anh đấu trực tiếp với Hàn Lập. Đạp Trúc áp sát, Mặc Vũ đánh xa, Thạch Giáp dựng giáp giảm sát thương, Hồi Diệp hồi máu đồng minh gần, Trúc Tiên đánh tầm trung, Băng Nham có nhịp niệm dài.
+- Trận chính đọc atlas V5 để phát di chuyển, xuất chiêu, trúng đòn và gục. Body và hiệu ứng đọc khung theo cùng đồng hồ chiến đấu, chạm đúng khung phát. Nếu thiếu atlas, game dùng sprite dự phòng. Tích hợp này không thay tài nguyên của các trận cũ.
+- Vẫn có chiến lợi phẩm thường; thưởng thêm 8–30 linh thạch chỉ trao lần đầu. Tuần tra không hỗ trợ Auto, không cộng chiến lợi phẩm offline. Lịch luyện liền mạch nay mở lại Liên kích khi sang đợt mà không làm mất phần đã tích.
+- Hai test combat/world ở trên kiểm tra đủ sáu tuyến, đợt cuối và kết toán, không đánh trước khung phát, mở theo cảnh giới, lưu thắng đầu, chặn Auto. Kiểm tra mô phỏng; không cần GPS hay mạng.
