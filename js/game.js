@@ -45,6 +45,7 @@ S.dead=[];S.blasts=[];S.loot=[];S.birds=[];S.giant=null;
  S.rounds=0;S.casts=0;S.nextGreat=0;S.bird=.9;S.pulse=.6;S.immune=0;S.saved=false;
  if(!resuming)heal(22);S.hero.h=1;S.flash=0;
 S.clear=0;S.cast=null;S.volley=0;S.t=0;
+ if(S.resonance){S.resonance.used=false;S.resonance.pending=null;signalResonance()}
 S.blades=makeBlades();makePets();ui();checkpoint()}
 function makeBlades(){
 const blades=Array.from({length:[0,0,rank(1)?3:1,4,8,12][S.l[0]]+(fate(0)&&S.l[0]>=2?2:0)},(_,i)=>({i,phase:'orbit',angle:0,trail:[]}));
@@ -627,6 +628,7 @@ function deal(e,v,source=0){
  }
  sound('hit');
  if(e.h<=0){
+  if(s.resonance&&!s.resonance.used&&!e.minion){s.resonance.meter=window.LinhResonance.gain(s.resonance.meter,14);signalResonance()}
   s.k++;if(!e.minion)drop(e);
   heal(2*rank(21));if(e.burn>0&&rank(11))s.fires.push({x:e.x,y:e.y,d:2,t:0});
   e.swing=null;e.wind=0;s.dead.push({...e,age:0});fx(e,17,55,.23);killSkill(e)
@@ -770,6 +772,55 @@ function puppets(dt,targets){
   }
  }
 }
+// Liên kích is a once-per-wave finisher for deliberately equipped dual schools.
+let resonanceAtlas=null;
+const resonanceTarget=()=>near(S.hero).find(e=>e.y>55&&dist(e,S.hero)<=440);
+function resonanceStatus(){
+ const r=S?.resonance;
+ if(!r)return null;
+ return {name:r.pick.clip.name,meter:floor(r.meter),used:r.used,
+  ready:S.mode==='play'&&!(S.intro>0)&&!paused&&!drawer&&!viewing&&window.LinhResonance.canCast(r,resonanceTarget())};
+}
+function signalResonance(){window.journey?.syncResonance?.(resonanceStatus())}
+function castResonance(){
+ if(!S?.resonance||S.mode!=='play'||S.intro>0||paused||drawer||viewing)return false;
+ const s=S,r=s.resonance,target=resonanceTarget(),api=window.LinhResonance;
+ if(!api.canCast(r,target))return false;
+ r.used=true;r.meter=0;
+ const {clip}=r.pick;
+ r.pending=api.capture(clip,target.x,target.y,s.t);
+ fx(target,54,183,clip.ms/1000);
+ const z=s.fx.at(-1);z.resonanceClip=clip;
+ signalResonance();
+ return true
+}
+function tickResonance(dt){
+ const s=S,r=s.resonance;if(!r)return;
+ const api=window.LinhResonance;
+ if(!r.used&&resonanceTarget()){
+  const before=floor(r.meter/10);r.meter=api.gain(r.meter,8*dt);
+  if(floor(r.meter/10)!==before)signalResonance()
+ }
+ if(!r.used&&r.meter>=100&&window.journey?.autoResonance?.())castResonance();
+ const a=r.pending;if(!api.takeImpact(a,s.t))return;
+ const {rule}=r.pick,targets=near(a).filter(e=>dist(a,e)<=rule.radius).slice(0,5);
+ const damage=api.power(s.l,s.w,rule);
+ for(let i=0;i<targets.length;i++){
+  const e=targets[i];deal(e,i===0?damage:Math.round(damage*.72),6);
+  if(rule.burn&&e.h>0)e.burn=max(e.burn||0,rule.burn);
+  // Boss wind-up is not stripped by Liên kích. Thunder Seal retains that job.
+  if(rule.stun&&!e.b&&e.h>0)e.stunned=max(e.stunned||0,s.t+rule.stun);
+ }
+ if(rule.heal)heal(lifeMax()*rule.heal);
+ if(rule.repair)for(const pet of s.pets)if(pet.h>0)pet.h=min(pet.max,pet.h+pet.max*rule.repair);
+ sound('rise');
+}
+function drawResonance(z,v){
+ const clip=z.resonanceClip, a=window.LinhAnimation;
+ if(!clip||!a||!resonanceAtlas?.img)return sealTile(6,v,z.x,z.y,z.size);
+ const f=a.sampleClip(clip,stillFX()?clip.releaseMs:z.t*1000);
+ a.paintCanvas(ctx,resonanceAtlas.img,clip,f,z.x,z.y,z.size)
+}
 function update(dt){
  const s=S;s.t+=dt;s.leech=min(9,s.leech+dt*6);s.flash=max(0,(s.flash||0)-dt);
  const [k,f,l]=s.l,h=s.haste||1;
@@ -781,7 +832,7 @@ function update(dt){
   if(s.life<lifeMax()*.3&&s.pill){s.pill--;heal(80);fx(s.hero,45,110,.5)}
   if(!s.duel&&s.hp<95&&s.pot){s.pot--;s.hp=min(300,s.hp+65);fx(home,45,110,.5)}
  }
- autoCast();enemiesMove(dt);
+ autoCast();enemiesMove(dt);tickResonance(dt);
  const hero=s.hero,targets=near(s.duel?hero:home).filter(m=>m.y>55)
  if(s.duel)targets.sort((a,b)=>Number(b.b)-Number(a.b))
  const e=targets[0]
@@ -1009,7 +1060,8 @@ for(const p of s.p)if(p.delay<=0){
 extraDraw(s,t);
 for(const z of s.fx){
  const v=z.t/z.d;
- if(z.row===51||z.row===53)skillFrame(z.row===51?0:3,min(7,floor(v*8)),hero.x,hero.y,z.size)
+ if(z.row===54)drawResonance(z,v);
+ else if(z.row===51||z.row===53)skillFrame(z.row===51?0:3,min(7,floor(v*8)),hero.x,hero.y,z.size)
  else if(z.row===52){
   // Only stretch the connector. The two end seals retain their proportions.
   const dx=z.ally.x-hero.x,dy=z.ally.y-hero.y,d=hypot(dx,dy),col=min(7,floor(v*8))
@@ -1283,12 +1335,19 @@ function loop(ms){
 let loaded=false;
 window.fieldEngine={
  names,arts,glyph,ready:()=>loaded,
- status:()=>S?.mode,wave:()=>S?.w||0,
+ status:()=>S?.mode,wave:()=>S?.w||0,resonanceStatus,castResonance,
  tower(){reset();rate=1;$('speed').textContent='1×';ui()},
  leave(){if(!S?.field)checkpoint();reset();rate=1},
  run(field,l,learn,intro=0){
   reset();rate=2;$('speed').textContent='2×';S.field=field;S.intro=intro;S.l=l.slice();S.learn=learn.slice();S.level=0;S.endless=false;
-  S.gear=[];S.map=0;S.life=lifeMax();S.money=0;start()
+  S.gear=[];S.map=0;S.life=lifeMax();S.money=0;resonanceAtlas=null;
+  const pick=window.LinhResonance?.resolve(S.l,field.resonance,window.LinhComboSkills);
+  if(pick){
+   S.resonance={pick,meter:0,used:false,pending:null};
+   const slot=resonanceAtlas={img:null};
+   window.LinhAnimation?.load('assets/sprites/'+pick.clip.sheet+'.png').then(img=>{slot.img=img}).catch(()=>{});
+  }
+  start()
  }
 };
 Promise.all(pics.map(p=>p.decode())).then(()=>{bake();settings();reset();loaded=true;requestAnimationFrame(loop)}).catch(e=>{$('title').textContent='Không tải được hình ảnh';$('sub').textContent='Giữ thư mục assets cạnh index.html rồi mở lại game. '+e.message});
