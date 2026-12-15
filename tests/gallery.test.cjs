@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'), vm=require('node:vm'), fs=require('node:fs');
 const html=fs.readFileSync('animation-preview.html','utf8');
-const frames=[];
+const frames=[];let tm=0; const events={};
 const ctx={save(){},restore(){},translate(){},scale(){},drawImage(...a){frames.push(a)},clearRect(){this.cleared=true;},beginPath(){},moveTo(){},lineTo(){},stroke(){},fillRect(){},fillText(){}};
 const ids=new Map();
 for(const m of html.matchAll(/id="([^"]+)"/g)){
@@ -8,19 +8,21 @@ for(const m of html.matchAll(/id="([^"]+)"/g)){
  ids.set(m[1],el);
 }
 class Image {set src(v){this.url=v;queueMicrotask(()=>{if(fs.existsSync(v))this.onload();else this.onerror();});}}
-const s={console,Image,performance:{now:()=>0},window:null,document:{getElementById:i=>ids.get(i),addEventListener(){},hidden:false},matchMedia:()=>({matches:false}),Option:class{constructor(text,value){this.text=text;this.value=value}},requestAnimationFrame(f){this.fn=f;}};
+const s={console,Image,performance:{now:()=>tm},window:null,document:{getElementById:i=>ids.get(i),addEventListener(n,f){events[n]=f;},hidden:false},matchMedia:()=>({matches:false}),Option:class{constructor(text,value){this.text=text;this.value=value}},requestAnimationFrame(f){this.fn=f;}};
 s.window=s;const c=vm.createContext(s);
 const ran=[];
 for(const name of ['js/animation.js','js/skill-preview-catalog.js','js/cast-preview-catalog.js','js/combo-skill-catalog.js'])vm.runInContext(fs.readFileSync(name,'utf8'),c);
 s.requestAnimationFrame=f=>ran.push(f);
+const paint=now=>{tm=now;const f=ran.shift();assert.ok(f,'expected a scheduled draw');f(now);};
 vm.runInContext(html.match(/<script>\s*([\s\S]+?)<\/script>/)[1],c);
 (async()=>{
  await new Promise(r=>setImmediate(r));
  assert.equal(ids.get('action').options.length,24);
- ran.pop()(16);
+ paint(16);
  assert.equal(ids.get('log').value,'1/8');
+ assert.equal(ran.length,0,'idle must not request another paint');
  ids.get('step').onclick();
- ran.pop()(32);
+ paint(32);
  assert.equal(ids.get('log').value,'2/8');
  ids.get('flip').onclick();
  ids.get('pivot').onclick();
@@ -36,7 +38,7 @@ vm.runInContext(html.match(/<script>\s*([\s\S]+?)<\/script>/)[1],c);
  await new Promise(r=>setImmediate(r));
  ids.get('combine').onclick();
  assert.equal(ids.get('combine').disabled,false);
- ran.pop()(48);
+ paint(48);
  assert(frames.length>=3);
  assert.equal(catalog.options.filter(x=>x.text.startsWith('Phối hợp')).length,5);
  catalog.value=String(catalog.options.findIndex(x=>x.text==='Phối hợp · Kiếm và phù'));
@@ -44,5 +46,25 @@ vm.runInContext(html.match(/<script>\s*([\s\S]+?)<\/script>/)[1],c);
  assert.equal(ids.get('action').options.length,10);
  assert.match(ids.get('action').options[0].text,/LS-COMB-001/);
  assert.equal(ids.get('combo-detail').hidden,false);
+ const search=ids.get('skill-search');const results=ids.get('search-results');
+ search.value='dai canh ho kiem';search.oninput();
+ assert.equal(results.options.length,2);
+ assert.match(results.options[1].text,/044/);
+ results.onchange({target:{value:results.options[1].value}});
+ await new Promise(r=>setImmediate(r));
+ assert.match(ids.get('action').options[Number(ids.get('action').value)].text,/044/);
+ assert.equal(ids.get('combo-detail').hidden,false);
+ search.value='041';search.oninput();assert.equal(results.options.length,2);
+ search.value='zyx-invalid';search.oninput();assert.equal(results.disabled,true);
+ search.value='';search.oninput();assert.equal(results.hidden,true);
+ // 120 ms per combo frame. A slow callback must not clamp away elapsed time.
+ paint(60);
+ ids.get('play').onclick();paint(420);
+ assert.notEqual(ids.get('log').value,'1/8');
+ s.document.hidden=true;events.visibilitychange();paint(500);
+ assert.equal(ran.length,0);
+ s.document.hidden=false;tm=1000;events.visibilitychange();paint(1010);
+ assert.notEqual(ids.get('play').textContent,'Phát lại');
+ paint(2400);assert.equal(ids.get('play').textContent,'Phát lại');assert.equal(ran.length,0);
  console.log('Gallery smoke test passed (simulated Canvas/DOM; not mobile browser QA)');
 })().catch(e=>{console.error(e);process.exitCode=1});
