@@ -12,7 +12,7 @@ assert(!rules.takeImpact(p,1.319)); assert(rules.takeImpact(p,1.32)); assert(!ru
 const context=vm.createContext({console,print:console.log,readFile:(p,enc)=>enc==='binary'?new Uint8Array(fs.readFileSync(p)):fs.readFileSync(p,'utf8')});
 context.load=p=>vm.runInContext(fs.readFileSync(p,'utf8'),context,{filename:p});
 const pre=fs.readFileSync('tests/smoke.js','utf8').split("load('js/game.js')")[0];
-vm.runInContext(pre,context);context.load('js/resonance.js');context.load('js/animation.js');context.load('js/combo-skill-catalog.js');context.load('js/cast-preview-catalog.js');context.load('js/hunts.js');
+vm.runInContext(pre,context);context.load('js/resonance.js');context.load('js/animation.js');context.load('js/combo-skill-catalog.js');context.load('js/cast-preview-catalog.js');context.load('js/hunts.js');context.load('js/field-gear.js');
 const engine=fs.readFileSync('js/game.js','utf8');
 const end=engine.lastIndexOf('Promise.all(pics.map');
 assert(end>0);
@@ -76,6 +76,13 @@ window._resonanceTests=()=>{
  }
  window.fieldEngine.run(field,skills,learn);
  check(!S.hunt&&window.fieldEngine.totalWaves()===5,'normal field unmodified');
+ const G=window.LinhFieldGear;
+ const worn=['C01','C03','C02'].map(G.named);
+ window.fieldEngine.run({...field,worn},skills,learn);
+ check(S.fieldGear.crit===.06&&S.fieldGear.guard===.08&&S.fieldGear.charge===.25,'legendary passives snapshotted');
+ S.m=[{...hitTarget,h:999,y:500}];tickResonance(1);
+ check(S.resonance.meter===10,'seal accelerates charge');
+ reset();check(!S.fieldGear,'world passives do not leak to tower');
 };
 })();`,context,{filename:'js/game.js'});
 vm.runInContext('window._resonanceTests()',context);

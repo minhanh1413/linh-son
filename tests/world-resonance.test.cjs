@@ -15,7 +15,7 @@ ctx.window=ctx;ctx.LinhAnimation={load:()=>Promise.reject(Error("image intention
 ctx.fieldEngine={names:['Kiếm','Phù','Khôi','Thể'],glyph:()=>'',arts:[],
  ready:()=>true,wave:()=>1,leave(){},run(f,l,learn){run={f,l,learn}},resonanceStatus:()=>chosen,
  castResonance(){cast++;return true}};
-for(const p of ['js/resonance.js','js/combo-skill-catalog.js','js/cast-preview-catalog.js','js/hunts.js','js/world.js'])vm.runInContext(fs.readFileSync(p,'utf8'),ctx,{filename:p});
+for(const p of ['js/resonance.js','js/combo-skill-catalog.js','js/cast-preview-catalog.js','js/hunts.js','js/field-gear.js','js/world.js'])vm.runInContext(fs.readFileSync(p,'utf8'),ctx,{filename:p});
 events.DOMContentLoaded();
 const command=cmd=>events.click({target:{closest:()=>({dataset:{do:cmd}})}});
 command('tab:1');command('combo');assert.match(nodes.popup.innerHTML,/Kiếm · Phù/);
@@ -44,4 +44,25 @@ assert.equal(current.lastBattle.gold,current.gold-patrolStart);assert.match(node
 assert(!current.history.some(f=>f.hunt));assert.equal(current.wins['patrol-C01'],undefined);
 command('hunt:C01');ctx.journey.finish(true,9);
 assert.equal(current.lastBattle.firstPatrol,0);assert.equal(current.huntWins.C01,true);
+assert.equal(current.patrolLoot.join(','),'C01');
+command('tab:4');assert.match(nodes.screen.innerHTML,/Mặc Trúc Kiếm/);
+command('claim-relic:C01');
+const sword=current.bag.findIndex(g=>g.relic==='C01');
+assert(sword>=0);assert.equal(current.patrolLoot.length,0);
+command('claim-relic:C01');assert.equal(current.bag.filter(g=>g.relic==='C01').length,1);
+command('scrap:'+sword);assert.equal(current.bag[sword].relic,'C01');
+command('item:'+sword);assert.match(nodes.popup.innerHTML,/Kiếm tâm/);
+command('wear:'+sword);assert.equal(current.gear[0].relic,'C01');
+command('best');assert.equal(current.gear[0].relic,'C01');
+command('tab:2');command('hunt:C01');
+assert.equal(run.f.worn[0].relic,'C01');ctx.journey.finish(false,1);
+command('tab:4');command('bag-filter:2');
+assert.match(nodes.screen.innerHTML,/Pháp ấn/);
+const regular=current.bag.findIndex(g=>!g.relic);
+assert(regular>=0);const ore=current.ore;
+command('gear-lock:'+regular);command('scrap:'+regular);
+assert.equal(current.bag[regular].locked,true);assert.equal(current.ore,ore);
+command('gear-lock:'+regular);command('confirm-scrap:'+regular);
+assert.match(nodes.popup.innerHTML,/Nhận 2 linh quặng/);
+command('scrap:'+regular);assert.equal(current.ore,ore+2);
 console.log('Existing save loaded; equip, field HUD, valid cast path, actual rewards, duplicate settlement and defeat verified');
