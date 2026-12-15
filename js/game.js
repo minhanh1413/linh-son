@@ -918,7 +918,9 @@ function oval(x,y,w,h,c){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,w,h,0,0
 function label(t,x,y,col,size){ctx.font='900 '+size+'px system-ui';ctx.lineWidth=4;ctx.strokeStyle='#28232c';ctx.textAlign='center';ctx.strokeText(t,x,y);ctx.fillStyle=col;ctx.fillText(t,x,y)}
 function draw(){
 let c=ctx,s=S,t=clock,F=t*18%16;c.setTransform(2,0,0,2,0,0);
-if(s.shake>0&&!meta.quiet)c.translate(3*cos(t*162),3*sin(t*141));
+if(s.field)c.clearRect(0,0,540,760)
+if(s.shake>0&&!stillFX())c.translate(3*cos(t*162),3*sin(t*141));
+if(!s.field){
 c.fillStyle=s.map?'#d4e4df':'#dddcb1';c.fillRect(0,0,540,760);
 for(let side of [0,1])for(let i=0;i<53;i++){
 let x=side*540,y=i*15,w=57+28*sin(i*.27+side*2)+19*cos(i*4);
@@ -928,6 +930,7 @@ let shade=c.createLinearGradient(0,0,0,760);shade.addColorStop(0,'#183122aa');sh
 if(!meta.quiet)for(let i=0;i<20;i++){
  let x=(i*63+t*14)%555,y=(i*73+t*(13+i%11))%760;
  oval(x+sin(t+i)*12,y,s.map?2:4,1.6,s.map?'#ffffffbc':'#67824277')
+}
 }
 oval(270,712,56,11,'#3c392c49');if(s.hp>0)sprite(21,270,662,127,0);
 for(const z of s.fires){
@@ -1234,6 +1237,11 @@ function loop(ms){
  let dt=min(.05,(ms-last)/1000);last=ms;
  if(viewing){preview(dt);requestAnimationFrame(loop);return}
  if($('game').parentElement?.hidden&&!S.field){requestAnimationFrame(loop);return}
+ if(S.field&&S.intro>0){
+  S.intro=max(0,S.intro-dt)
+  if(!$('game').parentElement?.hidden)draw()
+  requestAnimationFrame(loop);return
+ }
  if(!drawer&&!paused){
   if(S.stop>0&&!meta.quiet){S.stop=max(0,S.stop-dt);draw();requestAnimationFrame(loop);return}
   clock+=dt*rate;S.shake=max(0,S.shake-dt);S.banner=max(0,S.banner-dt);
@@ -1252,10 +1260,10 @@ let loaded=false;
 window.fieldEngine={
  names,arts,glyph,ready:()=>loaded,
  status:()=>S?.mode,wave:()=>S?.w||0,
- tower(){reset();rate=1;ui()},
+ tower(){reset();rate=1;$('speed').textContent='1×';ui()},
  leave(){if(!S?.field)checkpoint();reset();rate=1},
- run(field,l,learn){
-  reset();rate=2;S.field=field;S.l=l.slice();S.learn=learn.slice();S.level=0;S.endless=false;
+ run(field,l,learn,intro=0){
+  reset();rate=2;$('speed').textContent='2×';S.field=field;S.intro=intro;S.l=l.slice();S.learn=learn.slice();S.level=0;S.endless=false;
   S.gear=[];S.map=0;S.life=lifeMax();S.money=0;start()
  }
 };

@@ -11,7 +11,7 @@ const zeros=n=>Array(n).fill(0),fmt=n=>n>=1000?+(n/1000).toFixed(2)+' km':Math.r
 let p={born:now(),last:now(),dewTime:now(),xp:0,lv:0,gold:45,chapter:0,home:null,dew:3,plants:zeros(6),seeds:Array(12).fill(1),herbs:zeros(12),pills:zeros(6),pages:zeros(6),books:[1,0,0,0,0,0],queue:[],ore:0,bag:[],gear:[null,null,null],learn:zeros(24),builds:[[1,0,0,0],[0,1,0,0],[0,0,1,0]],slot:0,schools:[1,1,1,1],area:null,farm:null,auto:false,training:true,wins:{},runs:0,quiet:false,low:false,collect:false,salvage:false,filter:0,log:[],target:-1,history:[],marks:[],useGPS:false,restored:0}
 let broken=false
 try{Object.assign(p,JSON.parse(localStorage.getItem(key)||'{}'))}catch{broken=true}
-let tab=2,branch=0,seed=0,view='',scene='',tower=false,playing=false,next=0,started=0,toastId,offline='',showFight=false
+let tab=2,branch=0,seed=0,view='',tower=false,playing=false,next=0,started=0,toastId,offline='',showFight=false
 const rank=()=>p.lv===0?0:p.lv<=13?1:Math.min(5,2+Math.floor((p.lv-14)/4))
 const stage=()=>ranks[rank()]+(!p.lv?'':p.lv<=13?' · '+p.lv:' · '+['Sơ kỳ','Trung kỳ','Hậu kỳ','Viên mãn'][(p.lv-14)%4])
 const need=()=>25+35*p.lv+5*p.lv*p.lv
@@ -98,11 +98,18 @@ function reward(f,count=1,idle=false){
  }
  if(!idle&&f.story&&p.chapter===n)p.chapter++
 }
-function begin(f){
+function enterField(f,repeat){
+ if(!engine.ready())return note('Đang nạp sprite…')
+ if(playing||next)return go(2,'watch')
+ p.auto=repeat
+ begin(f,reduced()?0:.68)
+ go(2,'watch')
+}
+function begin(f,intro=0){
  if(!engine.ready())return note('Đang nạp sprite…')
  p.training=false;p.farm=f;playing=true;started=now();next=0
  const l=p.builds[p.slot].map((on,i)=>on?p.schools[i]:0)
- engine.run({...f,scale:(.55+f.level*.28)*(f.boss?1.3:1),power:1.35+p.lv*.09+equipPower()/100},l,p.learn.map((v,i)=>l[Math.floor(i/6)]?v:0))
+ engine.run({...f,scale:(.55+f.level*.28)*(f.boss?1.3:1),power:1.35+p.lv*.09+equipPower()/100},l,p.learn.map((v,i)=>l[Math.floor(i/6)]?v:0),intro)
  save()
 }
 function stop(){if(playing||tower||next)engine.leave();playing=tower=showFight=false;p.auto=false;next=0;p.training=true}
@@ -148,7 +155,9 @@ function paint(){
  if(real){
   const z=Math.max(3,Math.min(20,Math.round(Math.log2(40075017*cos()*s/256)))),N=2**z,px=40075017*cos()*s/N
   const u=(pos.lon+180)/360*N,v=(1-Math.asinh(Math.tan(pos.lat*Math.PI/180))/Math.PI)/2*N
-  const left=Math.floor(u-x/px),top=Math.floor(v-y/px),id=[z,left,top,Math.ceil(w/px),Math.ceil(h/px)].join('/')
+  // Cover the destination as well as the visible map after dragging.
+  const cx=showFight?w/2:x,cy=showFight?h*.49:y
+  const left=Math.floor(u-cx/px),top=Math.floor(v-cy/px),id=[z,left,top,Math.ceil(w/px),Math.ceil(h/px)].join('/')
   if(id!==tileKey){
    tileKey=id;ground.replaceChildren()
    for(let i=0;i<=Math.ceil(w/px);i++)for(let j=0;j<=Math.ceil(h/px);j++){
@@ -190,8 +199,7 @@ function pick(i,automatic=false){
   if(!automatic)burst(0,$('points').querySelector('[data-do="pick:'+i+'"]'),'world_fx',94);LS.sound('loot');save();paint();hud();return
  }
  const story=type==='gate',boss=type==='boss',level=story?Math.min(7,p.chapter):rank(),lord=level%4
- scene={id:type+level,story,boss:boss||story,level,lord,name:story?chapters[level]:boss?bosses[lord]:'Rừng yêu thú'}
- modal('encounter',title(scene.name,fmt(dist)+' · 5 đợt · '+bosses[lord])+`<div class="offer">${art(29,65)}${art(11)}${art(26)}${art(12+h)}</div>`+line('Linh thạch',12+4*level)+line('Tu vi',20+8*level)+btn('fight','Khiêu chiến','solid')+(boss?'<p>Hồi sau 4 giờ</p>':btn('repeat','Tự động lặp','plain')))
+ enterField({id:type+level,story,boss:boss||story,level,lord,name:story?chapters[level]:boss?bosses[lord]:'Rừng yêu thú'},false)
 }
 
 function afterPaint(sheet,row,selector,size=100){
@@ -215,9 +223,15 @@ let lastGold=p.gold
 function hud(){
  const full=p.xp>=need(),hero='<img src="assets/frames/'+avatar()+'/01-01.png"><span>Hàn Lập<small>'+stage()+'</small><i style="width:'+100*p.xp/need()+'%"></i></span>'
  sync('crown',btn('profile',hero,'player'+(full?' ready':''))+btn('tab:4','<img src="assets/frames/jade/06-01.png">'+p.gold,'jade')+btn('settings','☰','more'))
- if(p.gold>lastGold&&!$('crown').hidden)afterPaint('ui_fx',0,'#crown .jade img',36)
+ if(!showFight&&p.gold>lastGold&&!$('crown').hidden)afterPaint('ui_fx',0,'#crown .jade img',36)
  lastGold=p.gold
- $('ticker').innerHTML=btn(full&&!playing&&!tower&&!next?'profile':'tab:3',playing?'◉　'+p.farm.name+'　'+engine.wave()+'/5':next?'↻　Lượt tiếp · '+clock(next):tower?'Thí Luyện Tháp':full?'◆　Có thể đột phá':'◌　Tĩnh tu　'+Math.floor(p.xp)+' / '+need(),'status')
+ if(showFight){
+  $('fieldName').textContent=p.farm.name
+  $('fieldWave').textContent=next?'Lượt tiếp · '+time(next-now()):'Đợt '+engine.wave()+' / 5'+(p.auto?' · Tự động':'')
+  $('fieldLoop').hidden=p.farm.boss&&!p.farm.story
+  $('fieldLoop').setAttribute('aria-pressed',String(p.auto))
+ }
+ $('ticker').innerHTML=btn(full&&!playing&&!tower&&!next?'profile':playing||next?'watch':'tab:3',playing?'◉　'+p.farm.name+'　'+engine.wave()+'/5':next?'↻　Lượt tiếp · '+clock(next):tower?'Thí Luyện Tháp':full?'◆　Có thể đột phá':'◌　Tĩnh tu　'+Math.floor(p.xp)+' / '+need(),'status')
  sync('routes',tabs.map((n,i)=>btn('tab:'+i,art(icons[i],i===2?42:31)+'<span>'+n+'</span>',(i===tab?'on ':'')+(i===0&&p.plants.some(g=>g&&g.end<=now())?'ready':''))).join(''))
  if(playing||next)$('ticker').innerHTML+=btn('rest','Dừng','halt')
  if(tab===2){
@@ -268,17 +282,34 @@ function training(){
 }
 function render(){
  engine.lowMotion=p.low||p.quiet
- const combat=tab===3&&(tower||playing&&showFight)
- $('realm').className=(combat?(tower?'tower':'battle'):'')+(p.low?' eco':'')+(p.quiet?' calm':'')
- main.hidden=!combat;$('atlas').hidden=tab!==2;$('screen').hidden=tab===2||combat
- $('crown').hidden=combat
+ const combat=tower||showFight
+ const realm=$('realm'),atlas=$('atlas')
+ const entering=showFight&&!realm.classList.contains('battle')
+ main.hidden=!combat;atlas.hidden=tab!==2;$('screen').hidden=tab===2||combat
+ $('crown').hidden=tower
  if(tab===2)paint()
  else if(!combat)$('screen').innerHTML=[residence,skills,null,training,bag][tab]()
+ if(entering){
+  clearTimeout(hold);drag.clear();moved=false
+  // Resolve the initial camera position even when entering from another tab.
+  atlas.getBoundingClientRect()
+ }
+ realm.className=(tower?'tower':showFight?'battle':'')+(p.low?' eco':'')+(p.quiet?' calm':'')
+ if(showFight)focusField()
  hud()
+}
+function focusField(){
+ const box=$('atlas').clientHeight,canvas=$('game')
+ const scale=1.64
+ $('atlas').style.setProperty('--zoom',scale)
+ const y=canvas.offsetTop+canvas.clientHeight*510/760
+ const style=$('atlas').style
+ style.setProperty('--focus-x',-pan[0]*scale+'px')
+ style.setProperty('--focus-y',y-box*.49-pan[1]*scale+'px')
 }
 function go(i,v=''){
  if(tower&&i!==3)stop()
- close();tab=i;view=v;showFight=i===3&&playing
+ close();tab=i;view=v;showFight=i===2&&v==='watch'&&!!(playing||next)
  $('screen').scrollTop=0;render()
 }
 function harvest(i){
@@ -302,7 +333,7 @@ function act(cmd){
  case 'nogps':
   navigator.geolocation?.clearWatch(watch);watch=null;p.useGPS=false;real=false;pos={lat:0,lon:0};pan=[0,0];zoom=1;tileKey='';loadedMap=false;$('ground').replaceChildren();populate();close();break
  case 'unmark':p.marks.splice(i,1);break
- case 'known':p.farm=p.history[i];p.auto=true;begin(p.farm);go(3);break
+ case 'known':return enterField(p.history[i],true)
  case 'filter':p.filter=(p.filter+1)%3;paint();break
  case 'center':pan=[0,0];zoom=1;paint();break
  case 'zoom':magnify(i?1.4:1/1.4);break
@@ -315,13 +346,18 @@ function act(cmd){
   if(g>=0){if(!p.pills[g+2]||p.gold<100*(g+1))return;p.pills[g+2]--;p.gold-=100*(g+1)}
   p.lv++;p.xp=0;populate();zoom=1;pan=[0,0];close();burst(4);LS.sound('rise');log('Đột phá · '+stage());break
  }
- case 'fight':case 'repeat':case 'again':
-  if(!engine.ready())return note('Đang nạp chiến trường')
-  if(playing||next)return note('Dừng lịch luyện trước khi đổi điểm')
-  p.auto=a!=='fight';begin(a==='again'?p.farm:scene);go(3);break
- case 'rest':stop();go(3);break
+ case 'again':return enterField(p.farm,true)
+ case 'minimize':return go(2)
+ case 'loop':
+  if(!showFight||p.farm.boss&&!p.farm.story)return
+  if(next){stop();save();return go(2)}
+  p.auto=!p.auto;save();hud();return
+ case 'rest':{
+  const target=tab===2?2:3
+  stop();go(target);break
+ }
  case 'tower':if(!engine.ready())return note('Đang nạp chiến trường');tower=true;p.training=false;engine.tower();go(3);break
- case 'watch':showFight=true;break
+ case 'watch':return go(2,'watch')
  case 'journal':return modal('journal',title('Thu hoạch',p.runs+' lượt thắng')+p.log.map(s=>'<p>'+s+'</p>').join(''))
  case 'settings':return settings()
  case 'option':{
@@ -391,6 +427,7 @@ let hold;let drag=new Map(),lastDist=0,moved=false
 function magnify(f){const z=Math.max(.6,Math.min(5,zoom*f));pan=pan.map(v=>v*z/zoom);zoom=z;paint()}
 const map=$('atlas')
 map.onpointerdown=e=>{
+ if(showFight)return
  clearTimeout(hold)
  if(!drag.size&&!e.target.closest('button')){
   const rect=map.getBoundingClientRect(),dx=e.clientX-rect.left-rect.width/2-pan[0],dy=e.clientY-rect.top-rect.height*.49-pan[1]
@@ -409,22 +446,22 @@ window.addEventListener('pointermove',e=>{
  else{pan[0]+=dx;pan[1]+=dy;paint()}
 })
 for(const k of ['pointerup','pointercancel'])window.addEventListener(k,e=>{clearTimeout(hold);drag.delete(e.pointerId)})
-map.onwheel=e=>{e.preventDefault();magnify(e.deltaY<0?1.15:1/1.15)}
+map.onwheel=e=>{e.preventDefault();if(showFight)return;magnify(e.deltaY<0?1.15:1/1.15)}
 $('realm').addEventListener('click',e=>{
  if(e.target===$('shade'))return close()
  const b=e.target.closest('[data-do]');if(!b||moved&&map.contains(b))return
  act(b.dataset.do)
 })
-window.addEventListener('resize',paint)
+window.addEventListener('resize',()=>{paint();if(showFight)focusField()})
 function tick(){
  if(document.hidden)return
  const n=p.queue.length;advance()
- if(next&&next<=now()&&p.auto){begin(p.farm);if(tab===3)showFight=true;render()}
+ if(next&&next<=now()&&p.auto){begin(p.farm);render()}
  if(tab===3&&!playing&&!tower&&!next&&$('shade').hidden){
   const live=$('screen').querySelector('.pair b')
   if(live)live.textContent=Math.floor(p.xp)+' / '+need()
  }
- if(tab===2&&!drag.size){
+ if(tab===2&&!showFight&&!drag.size){
   if(p.collect)for(const m of markers)if(m.at<=now()&&['herb','ore'].includes(m.type)&&Math.hypot(...distance(m))<=reach())pick(m.i,true)
   if(markers.some(m=>m.at&&m.at<=now())){markers.forEach(m=>{if(m.at<=now())m.at=0});paint()}
  }
