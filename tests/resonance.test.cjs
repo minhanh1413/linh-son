@@ -71,6 +71,15 @@ window._resonanceTests=()=>{
    S.m=[];S.left=0;S.dead=[];S.blades=[];update(.01);
    check(S.w===w&&S.m[0]?.hunt===h&&S.m[0]?.elite===(w===3),'guardian and designated elite '+w);
   }
+  const elite=S.m[0];S.pets=[];S.p=[];S.m=[elite];
+  elite.x=S.hero.x;elite.y=S.hero.y-10;elite.h=elite.max*.53;elite.cd=0;
+  enemiesMove(.01);const heavy=patrolCharge(elite);
+  check(heavy&&elite.furyUsed&&heavy.duration>h.durationMs/1000,'elite telegraphs once');
+  sealHud();check($('bossHud').className==='danger','boss panel warns during windup');
+  const lives=S.life;castSeal(2);
+  check(!elite.swing&&!S.charge&&S.life===lives,'Q interrupts without retaliatory hit');
+  elite.h=max(elite.h,1);elite.stunned=0;elite.cd=0;
+  enemiesMove(.01);check(elite.swing&&!elite.swing.heavy,'countered heavy does not repeat');
   S.m=[];S.left=0;S.dead=[];S.blades=[];update(.01);
   check(S.mode==='won'&&S.cleared===3,'patrol stops after three');
  }
