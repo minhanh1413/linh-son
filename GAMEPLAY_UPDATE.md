@@ -31,3 +31,7 @@ Nếu trình duyệt từ chối ghi tiến độ, bản hiện tại giữ nguy
 ## Hành trình
 
 Nút **Hành trình** trên Thiên Địa mở sáu mốc khởi đầu: an cư, thắng trận, thu phục Thỏ Mực, mặc trang bị, đột phá và trang bị Liên kích. Mốc lấy từ trạng thái thật của người chơi, không cộng thêm thưởng hoặc thay luật. Từ bảng có thể tới thẳng đúng màn hình; sau khi có pháp bảo chờ nhận hoặc đủ tu vi, đầu bảng nhắc đúng bước còn thiếu.
+
+## Đòn tụ lực của dị thú tinh anh
+
+Dị thú đợt cuối có thanh sinh lực riêng. Khi xuống dưới 58% máu, nó có thể dùng một đòn tụ lực. Vòng cảnh báo và thời gian đếm ngược hiện trước khi trúng. Hình nhân vật và atlas hiệu ứng chạy chậm ở nhịp niệm, sát thương vẫn tới đúng khung phát. Dùng **Lôi ấn (Q)** để ngắt hoặc **Hộ ấn (E)** để chắn. Mặc định trận ấn tự giữ lượt cho đợt cuối và chắn nếu kịp; có thể tắt riêng trong **Thiết lập → Trận ấn Thiên Địa**. Thí Luyện Tháp không bị đổi.
