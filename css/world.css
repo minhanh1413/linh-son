@@ -162,3 +162,8 @@ body{background:#e2e6e0;color:#233930}
 #realm .wearing small{display:block}
 #realm .gear-filters{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:8px}
 #realm .gear-filters button{flex:auto;padding:6px}
+#realm #ticker button.journey-pill{background:#fffef3ee;color:var(--jade);border:1px solid var(--rule);margin-left:5px}
+#realm #popup .journey-goal,#realm #popup .journey-next{border:1px solid var(--rule);border-radius:12px;padding:9px 11px;margin:8px 0}
+#realm #popup .journey-next{background:#e9f2e9}
+#realm #popup .journey-goal p,#realm #popup .journey-next p{margin:4px 0;font-size:12px}
+#realm #popup .journey-goal.achieved{background:#f0f2ea}
