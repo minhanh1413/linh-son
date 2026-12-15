@@ -21,3 +21,12 @@ with tempfile.TemporaryDirectory() as tmp:
  blank=Path(tmp)/'blank.png';Image.new('RGBA',(128,128)).save(blank)
  assert subprocess.run([sys.executable,str(root/'tools/slice_grid.py'),str(blank),'1','1','--out',tmp],capture_output=True).returncode!=0
 print(f'{len(layout)} atlas, {sum(c*r for c,r in layout.values())} ô và kiểm tra từ chối ghi đè/ô trống đạt')
+
+# Pixel digests of the six reused rows from the accepted first batch.
+import hashlib
+old_fx_rows=['6ce60fa1123262aca7e70b97a47174bb3d0883a05429736c6f16cbb70cfdc0e6', '11d8591e3e42acd2981ab3ff1c544666b8e10b66492b4c1c2cd55f88ab0ecd8b', '1f498745b9405b5aaa0ea8a5850e234cee057155ef3a57b073a8fcefb14afac5', 'f5c177ffc252d64a7a73463de4a28fa2a9029a78c21ab2659a701b19abb2778c', 'a71515b85009dc9e73a274667f2d7203e3783c09719a5075f642ac88a3e61e71', '6ba92714fcb63ac86f41c3f9701885a75982b452add0a4f8ace9705a9ab78ff6']
+with Image.open(root/"assets/sprites/cast01_fx.png") as fx:
+ for r,old in enumerate(old_fx_rows):
+  new=hashlib.sha256(fx.crop((0,128*r,1024,128*(r+1))).tobytes()).hexdigest()
+  assert new!=old, f"cast FX row {r} still duplicates the old borrowed row"
+print("All six cast FX rows differ from borrowed rows")

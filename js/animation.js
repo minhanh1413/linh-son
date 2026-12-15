@@ -13,7 +13,10 @@
         || frames.some(x=>!Number.isInteger(x)||x<0||x>=cols)
         || pivot.length !== 2 || pivot.some(x=>!Number.isFinite(x)||x<0||x>cell)
         || !["remove","hold","idle"].includes(end)) throw new RangeError("invalid atlas clip");
-    const c = {cols,rows,row,ms,loop,frames,cell,pivot:[...pivot],end};
+    const frameMs = clip.frameMs == null ? null : [...clip.frameMs];
+    if(frameMs && (frameMs.length!==frames.length || frameMs.some(n=>!Number.isFinite(n)||n<=0) ||
+      Math.abs(frameMs.reduce((a,b)=>a+b,0)-ms)>0.0001))throw new RangeError("invalid frame durations");
+    const c = {cols,rows,row,ms,loop,frames,frameMs,cell,pivot:[...pivot],end};
     clipCache.set(clip,c);
     return c;
   }
@@ -24,6 +27,11 @@
     const done = !c.loop && cycles >= 1;
     const u = c.loop ? cycles % 1 : Math.min(cycles,1);
     let index = Math.min(c.frames.length-1,Math.floor(u*c.frames.length));
+    if(c.frameMs&&!done){
+      let remain=u*c.ms;
+      index=0;
+      while(index<c.frameMs.length-1&&remain>=c.frameMs[index])remain-=c.frameMs[index++];
+    }
     if (done && c.end === "idle") index = 0;
     return {row:c.row,col:c.frames[index],index,done,visible:!(done && c.end==="remove")};
   }

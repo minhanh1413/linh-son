@@ -50,10 +50,10 @@ def fx(which,k):
    leaf(87+(k-3)*2,46-(k-3)*2,90,.45)
  else:
   # Low seal transitions to a pillar, then leaves return toward the centre.
-  y=93; spread=[12,20,29,37,36,31,28,21][k]
+  y=93; spread=[9,12,17,24,31,37,35,25][k]
   a(64,y,spread,9,12+k*3,341+k*2,ink,3.7)
   a(64,y-1,spread-2,7,13+k*3,336+k*3,jade,1.7)
-  lift=[5,12,32,57,62,45,35,18][k]
+  lift=[3,7,12,23,42,62,47,22][k]
   for j,v in enumerate((-.6,-.24,.25,.62)):
    x=64+v*spread
    p([(x-2,y-5),(x+v*9,y-lift+j*3),(x+3,y-lift*.60),(x+1,y-7)],cream if j%2 else jade)

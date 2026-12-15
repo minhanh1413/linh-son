@@ -5,6 +5,7 @@ window.LinhSkillPreviews = [
     "sheet": "preview_01",
     "row": 0,
     "ms": 1600,
+    "frameMs": null,
     "cols": 8,
     "rows": 6
   },
@@ -14,6 +15,7 @@ window.LinhSkillPreviews = [
     "sheet": "preview_01",
     "row": 1,
     "ms": 1600,
+    "frameMs": null,
     "cols": 8,
     "rows": 6
   },
@@ -23,6 +25,7 @@ window.LinhSkillPreviews = [
     "sheet": "preview_01",
     "row": 2,
     "ms": 1600,
+    "frameMs": null,
     "cols": 8,
     "rows": 6
   },
@@ -32,6 +35,7 @@ window.LinhSkillPreviews = [
     "sheet": "preview_01",
     "row": 3,
     "ms": 1600,
+    "frameMs": null,
     "cols": 8,
     "rows": 6
   },
@@ -41,6 +45,7 @@ window.LinhSkillPreviews = [
     "sheet": "preview_01",
     "row": 4,
     "ms": 1600,
+    "frameMs": null,
     "cols": 8,
     "rows": 6
   },
@@ -50,6 +55,7 @@ window.LinhSkillPreviews = [
     "sheet": "preview_01",
     "row": 5,
     "ms": 1600,
+    "frameMs": null,
     "cols": 8,
     "rows": 6
   },
@@ -59,6 +65,7 @@ window.LinhSkillPreviews = [
     "sheet": "preview_02",
     "row": 0,
     "ms": 1600,
+    "frameMs": null,
     "cols": 8,
     "rows": 6
   },
@@ -68,6 +75,7 @@ window.LinhSkillPreviews = [
     "sheet": "preview_02",
     "row": 1,
     "ms": 1600,
+    "frameMs": null,
     "cols": 8,
     "rows": 6
   },
@@ -77,6 +85,7 @@ window.LinhSkillPreviews = [
     "sheet": "preview_02",
     "row": 2,
     "ms": 1600,
+    "frameMs": null,
     "cols": 8,
     "rows": 6
   },
@@ -86,6 +95,7 @@ window.LinhSkillPreviews = [
     "sheet": "preview_02",
     "row": 3,
     "ms": 1600,
+    "frameMs": null,
     "cols": 8,
     "rows": 6
   },
@@ -95,6 +105,7 @@ window.LinhSkillPreviews = [
     "sheet": "preview_02",
     "row": 4,
     "ms": 1600,
+    "frameMs": null,
     "cols": 8,
     "rows": 6
   },
@@ -103,7 +114,17 @@ window.LinhSkillPreviews = [
     "label": "Niết bàn",
     "sheet": "preview_02",
     "row": 5,
-    "ms": 2000,
+    "ms": 2800,
+    "frameMs": [
+      200,
+      200,
+      200,
+      200,
+      500,
+      500,
+      500,
+      500
+    ],
     "cols": 8,
     "rows": 6
   },
@@ -113,6 +134,7 @@ window.LinhSkillPreviews = [
     "sheet": "preview_03",
     "row": 0,
     "ms": 1600,
+    "frameMs": null,
     "cols": 8,
     "rows": 6
   },
@@ -122,6 +144,7 @@ window.LinhSkillPreviews = [
     "sheet": "preview_03",
     "row": 1,
     "ms": 1600,
+    "frameMs": null,
     "cols": 8,
     "rows": 6
   },
@@ -131,6 +154,7 @@ window.LinhSkillPreviews = [
     "sheet": "preview_03",
     "row": 2,
     "ms": 1600,
+    "frameMs": null,
     "cols": 8,
     "rows": 6
   },
@@ -140,6 +164,7 @@ window.LinhSkillPreviews = [
     "sheet": "preview_03",
     "row": 3,
     "ms": 1600,
+    "frameMs": null,
     "cols": 8,
     "rows": 6
   },
@@ -149,6 +174,7 @@ window.LinhSkillPreviews = [
     "sheet": "preview_03",
     "row": 4,
     "ms": 1600,
+    "frameMs": null,
     "cols": 8,
     "rows": 6
   },
@@ -158,6 +184,7 @@ window.LinhSkillPreviews = [
     "sheet": "preview_03",
     "row": 5,
     "ms": 1600,
+    "frameMs": null,
     "cols": 8,
     "rows": 6
   },
@@ -167,6 +194,7 @@ window.LinhSkillPreviews = [
     "sheet": "preview_04",
     "row": 0,
     "ms": 1600,
+    "frameMs": null,
     "cols": 8,
     "rows": 6
   },
@@ -176,6 +204,7 @@ window.LinhSkillPreviews = [
     "sheet": "preview_04",
     "row": 1,
     "ms": 1600,
+    "frameMs": null,
     "cols": 8,
     "rows": 6
   },
@@ -185,6 +214,7 @@ window.LinhSkillPreviews = [
     "sheet": "preview_04",
     "row": 2,
     "ms": 1600,
+    "frameMs": null,
     "cols": 8,
     "rows": 6
   },
@@ -194,6 +224,7 @@ window.LinhSkillPreviews = [
     "sheet": "preview_04",
     "row": 3,
     "ms": 1600,
+    "frameMs": null,
     "cols": 8,
     "rows": 6
   },
@@ -203,6 +234,7 @@ window.LinhSkillPreviews = [
     "sheet": "preview_04",
     "row": 4,
     "ms": 1600,
+    "frameMs": null,
     "cols": 8,
     "rows": 6
   },
@@ -212,6 +244,7 @@ window.LinhSkillPreviews = [
     "sheet": "preview_04",
     "row": 5,
     "ms": 1600,
+    "frameMs": null,
     "cols": 8,
     "rows": 6
   }
