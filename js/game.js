@@ -271,16 +271,24 @@ function extras(dt,targets){
 function heroDamage(m,damage){
  const s=S;
  if(s.life<=0||s.immune>s.t||shielded(s.hero))return;
- if(s.blades.some(b=>b.guard))damage*=1-(.2+.08*rank(1));
+ if(s.blades.some(b=>b.guard)){
+  damage*=1-(.2+.08*rank(1))
+  if(skillSheet.naturalWidth&&!stillFX()&&!s.fx.some(z=>z.row===51))fx(s.hero,51,126,.36)
+ }
  damage*=1-.055*s.l[3];
  if(s.life<.35*lifeMax())damage*=1-.25*rank(22);
  const p=s.pets.find(p=>p.h>0);
  if(p&&link(5)){hurt(p,Math.ceil(damage*.2),true);damage*=.8}
- if(p&&rank(17)){hurt(p,Math.ceil(damage*.45),true);damage*=.55}
+ if(p&&rank(17)){
+  hurt(p,Math.ceil(damage*.45),true);damage*=.55
+  if(skillSheet.naturalWidth&&!stillFX()&&!s.fx.some(z=>z.row===52)){
+   fx(s.hero,52,100,.42);s.fx[s.fx.length-1].ally=p
+  }
+ }
  damage=max(1,Math.round(damage));s.life=max(lab?1:0,s.life-damage);s.flash=.16;if(s.t-s.at>.65&&s.cd[0]>.22){s.at=s.t;s.act=6}
  fx(s.hero,16,54,.43,0,'−'+damage);
  if(m&&rank(20))deal(m,40*rank(20),3);
- if(!s.life&&rank(23)&&!s.saved){s.saved=true;s.life=lifeMax()*.6;s.immune=s.t+1.5;fx(s.hero,30,150,.66)}
+ if(!s.life&&rank(23)&&!s.saved){s.saved=true;s.life=lifeMax()*.6;s.immune=s.t+1.5;fx(s.hero,skillSheet.naturalWidth&&!stillFX()?53:30,150,.66)}
  if(!s.life&&fate(5)&&!s.revived){s.revived=true;s.life=lifeMax()/2;s.immune=s.t+2;fx(s.hero,44,166,.75)}
 }
 
@@ -455,6 +463,26 @@ function hurt(p,damage,split=false,practiceKO=false){
 }
 // One shared cast per wave. All deadlines run on the simulation clock.
 const sealNames=['Báo nguy','Địa chấn','Lôi ấn','Hộ ấn','Đột phá','Hồi phục','Ánh ngọc','Đỡ đòn'];
+// Optional art must never prevent game startup.
+const skillSheet=new Image()
+skillSheet.src='assets/sprites/skill_proofs.png'
+function stillFX(){return meta.quiet||reduceMotion?.matches||window.fieldEngine?.lowMotion}
+function skillFrame(row,frame,x,y,size,angle=0){
+ ctx.save();ctx.translate(x,y);ctx.rotate(angle)
+ // Recenter the moving bird on its simulated projectile position.
+ const cx=row===1?[49,52,56,64,69,73,77,80][frame]:64
+ ctx.drawImage(skillSheet,frame*128,row*128,128,128,-size*cx/128,-size/2,size,size)
+ ctx.restore()
+}
+const battleSheet=new Image()
+battleSheet.src='assets/sprites/battle_fx.png'
+const reduceMotion=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):null
+function battleTile(row,progress,x,y,w,backup){
+ const still=stillFX()
+ const frame=still?3:clamp(floor(progress*8),0,7)
+ if(!battleSheet.naturalWidth)return sealTile(backup,frame/8,x,y,w)
+ ctx.drawImage(battleSheet,frame*128,row*128,128,128,x-w/2,y-w/2,w,w)
+}
 function sealTile(row,t,x,y,w){
  tile(11,row,clamp(floor(t*8),0,7),x,y,w)
 }
@@ -507,7 +535,7 @@ function addMinion(parent,type,dx){
  if(S.m.length>=76)return;
  mob(0,0,false,type);
  let a=S.m[S.m.length-1];a.x=clamp(parent.x+dx,35,505);a.y=parent.y;a.minion=true;
- a.h=a.max=parent.max*(parent.b?.08:.24);a.v*=1.25;fx(a,30,75,.4)
+ a.h=a.max=parent.max*(parent.b?.08:.24);a.v*=1.25;fx(a,parent.lord===1?49:30,75,parent.lord===1?.5:.4)
 }
 function stamp(a){if(!meta.quiet){S.shake=.15;S.stop=.04}fx(a,41,137,.45);sound('boom')}
 function emerge(e){
@@ -582,7 +610,7 @@ function deal(e,v,source=0){
  v=Math.round(v*s.bonus*(crit?1.7:1));
  if(e.type===4)v=max(1,v-min(floor(v*.6),4+s.w));
  if(e.b&&e.lord===3&&!e.phase&&e.h-v<=e.max/2){
-  v=e.h-e.max/2;e.phase=1;e.chanted=false;e.wind=0;e.v*=1.4;e.swing=null;e.stunned=s.t+.42;stamp(e);fx(e,44,170,.7);
+  v=e.h-e.max/2;e.phase=1;e.chanted=false;e.wind=0;e.v*=1.4;e.swing=null;e.stunned=s.t+.42;stamp(e);fx(e,50,170,.42);
   s.banner=1.6;s.bossTitle='Ma Tôn · Hóa ma'
  }
  const applied=min(e.h,v);
@@ -654,7 +682,7 @@ function interactions(dt,targets){
 function extraDraw(s,t){
  for(const z of s.zones){
   oval(z.x,z.y,z.r,z.r,'#437b4660');
-  tile(11,4,floor(t*11)%8,z.x,z.y,z.r*2,false,0,.75)
+  battleTile(1,(3.6-z.d)%1,z.x,z.y,z.r*2,4)
  }
  for(const p of s.darts)tile(11,7,floor(t*12)%8,p.x,p.y,38);
  for(const a of s.soulTrail)sealTile(6,t%1,a.x,a.y,50);
@@ -874,7 +902,7 @@ function unit(m,ally,death=-1){
   ctx.fillStyle=ally?'#66ebbb':'#fa625a';ctx.fillRect(x-w*.35+1,yy+1,(w*.7-2)*m.h/m.max,4);
   if(ally)label(Math.ceil(m.h),x,yy-3,'#d5ffeb',11);
  }
- if(m.stunned>S.t)sealTile(6,(S.t*2)%1,x,y-w*.52,48);
+ if(m.stunned>S.t)battleTile(3,(S.t*1.5)%1,x,y-w*.52,48,6);
  if(m.burn>0)tile(6,3,floor(clock*13)%6,x,y+10,44,false,0,.85);
 }
 function blade(b){
@@ -907,8 +935,15 @@ for(const z of s.fires){
  for(let i=-1;i<=1;i++)tile(6,3,(floor(t*12)+i+6)%6,z.x+i*43,z.y,88,false,0,.85);
 }
 for(const m of s.m)if(m.wind>0){
- sealTile(0,1-m.wind/3,home.x,home.y,149);
- sealTile(0,1-m.wind/3,m.x,m.y-69,45)
+ const progress=1-m.wind/3
+ if(m.lord===1){
+  for(const dx of [-78,78])battleTile(0,progress,clamp(m.x+dx,35,505),m.y,80,5)
+ }else{
+  const diameter=m.lord===2?190:149
+  sealTile(0,progress,home.x,home.y,diameter)
+  if(m.lord===2||m.lord===3)sealTile(0,progress,s.hero.x,s.hero.y,diameter)
+ }
+ sealTile(0,progress,m.x,m.y-69,45)
 }
 for(const m of s.dead)unit(m,false,m.age);
 for(const m of s.m)unit(m,false);
@@ -929,7 +964,10 @@ for(const b of s.blades)if(b.depth>=0)blade(b);
 if(s.giant){
  const g=s.giant;tile(9,1,floor(t*14)%6,g.x,g.y,148*min(1,g.t*3),false,g.t<.48?0:atan2(g.ty-g.y,g.tx-g.x)+PI/2)
 }
-for(const p of s.birds)tile(9,3,floor(t*12)%6,p.x,p.y,87,false,atan2(-1,p.dx));
+for(const p of s.birds){
+ if(skillSheet.naturalWidth)skillFrame(1,stillFX()?3:floor(t*12)%8,p.x,p.y,105,atan2(-1,p.dx))
+ else tile(9,3,floor(t*12)%6,p.x,p.y,87,false,atan2(-1,p.dx))
+}
 for(const d of s.loot){
  const u=clamp((d.age-.31)/.29,0,1)**2;
  const y=(d.y-24*sin(d.age*5))*(1-u)+25*u;
@@ -944,7 +982,18 @@ for(const p of s.p)if(p.delay<=0){
 extraDraw(s,t);
 for(const z of s.fx){
  const v=z.t/z.d;
- if(z.row===48)tile(15,4,4,z.x,z.y-96*(1-v)**2,100,false,0,1-v*.4);else if(z.row>=40)sealTile(z.row-40,v,z.x,z.y,z.size);else if(z.row===33)tile(9,2,min(5,floor(v*6)),z.x,z.y,z.size,false,0,1-v*.35);else if(z.row>=25)tile(6,z.row-25,min(5,floor(v*6)),z.x,z.y,z.size,false,z.angle,v>.78?(1-v)/.22:1);
+ if(z.row===51||z.row===53)skillFrame(z.row===51?0:3,min(7,floor(v*8)),hero.x,hero.y,z.size)
+ else if(z.row===52){
+  // Only stretch the connector. The two end seals retain their proportions.
+  const dx=z.ally.x-hero.x,dy=z.ally.y-hero.y,d=hypot(dx,dy),col=min(7,floor(v*8))
+  ctx.save();ctx.translate(hero.x,hero.y);ctx.rotate(atan2(dy,dx))
+  for(const [x,w,to,width] of [[0,51,-31,51],[51,20,20,d-41],[71,57,d-21,57]]){
+   if(width>0)ctx.drawImage(skillSheet,col*128+x,256,w,128,to,-70,width,128)
+  }
+  ctx.restore()
+ }
+ else if(z.row===49||z.row===50)battleTile(z.row===49?0:2,v,z.x,z.y,z.size,4)
+ else if(z.row===48)tile(15,4,4,z.x,z.y-96*(1-v)**2,100,false,0,1-v*.4);else if(z.row>=40)sealTile(z.row-40,v,z.x,z.y,z.size);else if(z.row===33)tile(9,2,min(5,floor(v*6)),z.x,z.y,z.size,false,0,1-v*.35);else if(z.row>=25)tile(6,z.row-25,min(5,floor(v*6)),z.x,z.y,z.size,false,z.angle,v>.78?(1-v)/.22:1);
  else sprite(z.row,z.x,z.y,z.size,v*16,false,z.angle);
  if(z.label)label((z.critical?'✦ ':'')+z.label,z.x+(z.drift||0)*v,z.y-19-43*Math.sin(v*2),z.critical?'#ffbe4e':typeof z.label==='string'?'#ff9e90':'#fff5a3',z.critical?22:15)
 }

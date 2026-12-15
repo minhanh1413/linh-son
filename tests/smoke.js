@@ -1,10 +1,11 @@
 // JavaScriptCore smoke test with simulated DOM and frame clock.
 const nodes={},frames=[];
 let draws=0;
-const canvas=new Proxy({drawImage(src,x,y,w,h,...args){draws++;if(!src||![x,y,w,h,...args].every(Number.isFinite)||(args.length===4&&(x<0||y<0)))throw Error('invalid source');if(args.length===4&&src.src){let dim=src.src.match(/seals|vandu/)?1024:src.src.match(/hero|azure/)?2048:src.src.match(/arrow|shrine/)?128:768;if(x+w>dim||y+h>(src.src.match(/spirits2|beasts|lords/)?512:dim))throw Error('frame outside '+src.src)}},createLinearGradient(){return canvas},createRadialGradient(){return canvas}},{get:(o,k)=>o[k]||(()=>{})});
+const canvas=new Proxy({drawImage(src,x,y,w,h,...args){draws++;if(!src||![x,y,w,h,...args].every(Number.isFinite)||(args.length===4&&(x<0||y<0)))throw Error('invalid source');if(args.length===4&&src.src){let dim=src.src.match(/seals|vandu|skill_proofs|battle_fx/)?1024:src.src.match(/hero|azure/)?2048:src.src.match(/arrow|shrine/)?128:768;if(x+w>dim||y+h>(src.src.match(/spirits2|beasts|lords|skill_proofs|battle_fx/)?512:dim))throw Error('frame outside '+src.src)}},createLinearGradient(){return canvas},createRadialGradient(){return canvas}},{get:(o,k)=>o[k]||(()=>{})});
 function elem(){return {children:[],style:{setProperty(){}},getContext(){return canvas},append(b){this.children.push(b)},replaceChildren(){this.children=[]},querySelectorAll(){return []}}}
-const document={createElement:elem,getElementById(id){return nodes[id]??=elem()}};
-class Image{decode(){if(!readFile(this.src,'binary').byteLength)throw Error(this.src);return Promise.resolve()}}
+const window=globalThis;
+const document={addEventListener(){},createElement:elem,getElementById(id){return nodes[id]??=elem()}};
+class Image{get naturalWidth(){return /skill_proofs|battle_fx/.test(this.src)?1024:0}decode(){if(!readFile(this.src,'binary').byteLength)throw Error(this.src);return Promise.resolve()}}
 function requestAnimationFrame(fn){frames.push(fn)}
 load('js/systems.js');
 load('js/game.js');

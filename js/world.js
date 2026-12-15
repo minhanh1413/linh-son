@@ -18,7 +18,48 @@ const need=()=>25+35*p.lv+5*p.lv*p.lv
 const sense=()=>p.lv>=10&&p.lv<=13?250:[50,100,500,1000,5000,10000][rank()]
 const reach=()=>p.lv>=10&&p.lv<=13?100:[30,50,250,500,1000,3000][rank()]
 const art=(i,size=42)=>`<i class="wood" style="--s:${size}px;background-position:${i%6*20}% ${Math.floor(i/6)*20}%"></i>`
-const face=(file='hero',row=0,size=58,cols=6)=>`<i class="actor" style="--s:${size}px;--n:${cols};background-image:url(assets/sprites/${file}.png);background-position-y:-${row*size}px"></i>`
+const face=(file='hero',row=0,size=58,cols=6,count=cols,ms=1000)=>`<i class="actor" style="--s:${size}px;--n:${cols};--count:${count};--duration:${cols===16?2286:ms}ms;background-image:url(assets/sprites/${file}.png);background-position-y:-${row*size}px"></i>`
+const bossFace=id=>id===0?face('demons',3,58):face('lords',id-1,58,6,2,400)
+const avatar=()=>Math.max(...p.schools.map((v,i)=>p.builds[p.slot][i]?v:0))>=4?'azure':'hero'
+const reduced=()=>p.quiet||p.low||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+const experiments=[
+ ['fx_sword','Kiếm lao','Phân quang','Trúc vũ','Tàng phong'],
+ ['fx_paper','Lôi phù','Định thân phù','Liên hỏa','Phong phù'],
+ ['fx_puppet','Kết giáp','Dẫn tuyến','Linh hạch','Thế thân'],
+ ['fx_body','Hộ thể','Tẩy tủy','Liên tâm','Địa chấn quyền']
+]
+function playPreview(clip){
+ const canvas=$('skillStage')
+ if(!canvas||!clip)return
+ const fallback=$('skillFallback')
+ const ctx=canvas.getContext('2d')
+ const run=canvas.run=(canvas.run||0)+1
+ const current=()=>run===canvas.run&&canvas.isConnected&&!($('shade').hidden)
+ LinhAnimation.load('assets/sprites/'+clip.sheet+'.png').then(img=>{
+  if(!current())return
+  fallback.hidden=true;canvas.hidden=false
+  const start=performance.now()
+  function drawFrame(t){
+   if(!current())return
+   const still=reduced(),f=LinhAnimation.sampleClip(clip,still?clip.ms*.44:t-start)
+   ctx.clearRect(0,0,256,256)
+   LinhAnimation.paintCanvas(ctx,img,clip,f,128,128,256)
+   if(!still&&!f.done)requestAnimationFrame(drawFrame)
+  }
+  drawFrame(start)
+ }).catch(()=>{if(current()){canvas.hidden=true;fallback.hidden=false}})
+}
+function stageMarkup(label,fallback){
+ return '<button class="skill-stage" data-do="replay" aria-label="Phát lại '+label+'"><span id="skillFallback">'+fallback+'</span><canvas id="skillStage" width="256" height="256" hidden></canvas><small>'+(reduced()?'Ảnh chiêu thức':'Chạm để phát lại')+'</small></button>'
+}
+let activeClip
+function experiment(i){
+ const [sheet,...names]=experiments[branch]
+ activeClip={sheet,row:i,rows:4,cols:8,ms:500}
+ modal('experiment',title(names[i],'Hiệu ứng thử nghiệm · Chưa mở học')+stageMarkup(names[i],engine.glyph(branch*6))+
+  '<div class="offer">'+names.map((n,j)=>btn('experiment:'+j,n,j===i?'chosen':'')).join('')+'</div>')
+ playPreview(activeClip)
+}
 const btn=(a,label,cl='',disable=false)=>`<button data-do="${a}" class="${cl}" ${disable?'disabled':''}>${label}</button>`
 const line=(label,value)=>`<div class="pair"><span>${label}</span><b>${value}</b></div>`
 const title=(a,b='')=>`<h2>${a}</h2><small>${b}</small>`
@@ -126,7 +167,7 @@ function paint(){
   const {type,i,h,at}=item,[a,b]=distance(item)
   if(at>now()||Math.hypot(a,b)>d||p.filter===1&&!['ore','herb'].includes(type)||p.filter===2&&['ore','herb'].includes(type))continue
   const name=type==='gate'?chapters[Math.min(7,p.chapter)]:type==='boss'?bosses[rank()%4]:type==='mob'?'Yêu thú':type==='ore'?'Linh quặng':herbs[h]
-  const pic=type==='gate'?art(27,51):type==='boss'?face('demons',3,58):type==='mob'?face('spirits',0,46):art(type==='ore'?26:12+h,38)
+  const pic=type==='gate'?art(27,51):type==='boss'?bossFace(rank()%4):type==='mob'?face('spirits',0,46):art(type==='ore'?26:12+h,38)
   put(a,b,btn('pick:'+i,pic+`<small>${name}</small>`,type+(type==='herb'&&h===p.target?' hunt':'')),Math.hypot(a,b)>reach()?'far':'')
  }
  for(const [j,m] of p.marks.entries())if(m.real===real)put(...distance(m),btn('unmark:'+j,art(28,35),'hut'))
@@ -135,7 +176,7 @@ function paint(){
   if(Math.hypot(hx,hy)*s>45)put(hx,hy,btn('tab:0',art(0,48)+'<small>Động phủ</small>','hut'))
   else put(0,0,btn('tab:0',art(0,29),'hut'),'house')
  }
- put(0,0,btn('profile',face('hero',0,68,16),'me'))
+ put(0,0,btn('profile',face(avatar(),0,68,16),'me'))
  $('points').innerHTML=markup
 }
 function pick(i,automatic=false){
@@ -146,24 +187,36 @@ function pick(i,automatic=false){
   if(type==='herb'){p.herbs[h]++;p.seeds[h]++;item.h=(h+5)%12}else p.ore+=3
   item.at=now()+(type==='herb'?15:30)*minute
   if(!automatic)note(type==='herb'?herbs[h]+' +1 · Hạt +1':'Linh quặng +3')
-  burst(6,$('points').querySelector('[data-do="pick:'+i+'"]'));LS.sound('loot');save();paint();hud();return
+  if(!automatic)burst(0,$('points').querySelector('[data-do="pick:'+i+'"]'),'world_fx',94);LS.sound('loot');save();paint();hud();return
  }
  const story=type==='gate',boss=type==='boss',level=story?Math.min(7,p.chapter):rank(),lord=level%4
  scene={id:type+level,story,boss:boss||story,level,lord,name:story?chapters[level]:boss?bosses[lord]:'Rừng yêu thú'}
  modal('encounter',title(scene.name,fmt(dist)+' · 5 đợt · '+bosses[lord])+`<div class="offer">${art(29,65)}${art(11)}${art(26)}${art(12+h)}</div>`+line('Linh thạch',12+4*level)+line('Tu vi',20+8*level)+btn('fight','Khiêu chiến','solid')+(boss?'<p>Hồi sau 4 giờ</p>':btn('repeat','Tự động lặp','plain')))
 }
 
-function burst(row=6,origin){
- if(p.quiet||p.low)return
+function afterPaint(sheet,row,selector,size=100){
+ queueMicrotask(()=>{
+  const origin=document.querySelector(selector)
+  if(origin&&origin.getClientRects().length)burst(row,origin,sheet,size)
+ })
+}
+function burst(row=6,origin,sheet='seals',size=128){
+ if(reduced()||document.hidden)return
+ const ms=sheet==='world_fx'?[500,500,500,800,1000,500,400,800][row]:sheet==='ui_fx'?[500,500,400,500][row]:700
  const el=document.createElement('div'),r=$('realm').getBoundingClientRect(),a=origin?.getBoundingClientRect()
  el.className='flare';el.style.left=(a?a.left+a.width/2-r.left:r.width/2)+'px'
  el.style.top=(a?a.top+a.height/2-r.top:r.height*.48)+'px'
- el.style.backgroundPositionY=-128*row+'px';$('realm').append(el);setTimeout(()=>el.remove(),730)
+ Object.assign(el.style,{width:size+'px',height:size+'px',backgroundImage:'url(assets/sprites/'+sheet+'.png)',backgroundSize:'800% auto',backgroundPositionY:-size*row+'px',animationDuration:ms+'ms'})
+ el.style.setProperty('--end',-8*size+'px')
+ $('realm').append(el);setTimeout(()=>el.remove(),ms+40)
 }
 function sync(id,html){const e=$(id);if(e._html!==html){e._html=html;e.innerHTML=html}}
+let lastGold=p.gold
 function hud(){
- const full=p.xp>=need(),hero='<img src="assets/frames/hero/01-01.png"><span>Hàn Lập<small>'+stage()+'</small><i style="width:'+100*p.xp/need()+'%"></i></span>'
+ const full=p.xp>=need(),hero='<img src="assets/frames/'+avatar()+'/01-01.png"><span>Hàn Lập<small>'+stage()+'</small><i style="width:'+100*p.xp/need()+'%"></i></span>'
  sync('crown',btn('profile',hero,'player'+(full?' ready':''))+btn('tab:4','<img src="assets/frames/jade/06-01.png">'+p.gold,'jade')+btn('settings','☰','more'))
+ if(p.gold>lastGold&&!$('crown').hidden)afterPaint('ui_fx',0,'#crown .jade img',36)
+ lastGold=p.gold
  $('ticker').innerHTML=btn(full&&!playing&&!tower&&!next?'profile':'tab:3',playing?'◉　'+p.farm.name+'　'+engine.wave()+'/5':next?'↻　Lượt tiếp · '+clock(next):tower?'Thí Luyện Tháp':full?'◆　Có thể đột phá':'◌　Tĩnh tu　'+Math.floor(p.xp)+' / '+need(),'status')
  sync('routes',tabs.map((n,i)=>btn('tab:'+i,art(icons[i],i===2?42:31)+'<span>'+n+'</span>',(i===tab?'on ':'')+(i===0&&p.plants.some(g=>g&&g.end<=now())?'ready':''))).join(''))
  if(playing||next)$('ticker').innerHTML+=btn('rest','Dừng','halt')
@@ -174,10 +227,10 @@ function hud(){
 const slots=['Phi kiếm','Hộ phù','Pháp ấn'],gearIcon=i=>engine.glyph([0,6,24][i])
 function profile(){
  const gate=[14,18,22,26].indexOf(p.lv+1),cost=gate<0?0:100*(gate+1)
- modal('profile',title('Hàn Lập',stage())+face('hero',0,102,16)+line('Tu vi',Math.floor(p.xp)+' / '+need())+line('Thần thức',fmt(sense()))+line('Sát thương trang bị','+'+equipPower()+'%')+`<div class="offer">${slots.map((n,i)=>btn('tab:4',gearIcon(i)+n+' +'+(p.gear[i]?.power||0))).join('')}</div>`+(gate<0?'':line(recipes[gate+2]+' ×1',cost+' thạch'))+btn('rise',p.lv>=29?'Viên mãn':'Đột phá','solid',p.lv>=29||p.xp<need()||gate>=0&&(!p.pills[gate+2]||p.gold<cost)))
+ modal('profile',title('Hàn Lập',stage())+face(avatar(),0,102,16)+line('Tu vi',Math.floor(p.xp)+' / '+need())+line('Thần thức',fmt(sense()))+line('Sát thương trang bị','+'+equipPower()+'%')+`<div class="offer">${slots.map((n,i)=>btn('tab:4',gearIcon(i)+n+' +'+(p.gear[i]?.power||0))).join('')}</div>`+(gate<0?'':line(recipes[gate+2]+' ×1',cost+' thạch'))+btn('rise',p.lv>=29?'Viên mãn':'Đột phá','solid',p.lv>=29||p.xp<need()||gate>=0&&(!p.pills[gate+2]||p.gold<cost)))
 }
 function settings(){
- modal('settings',title('Thiết lập',broken?'Không thể lưu trên trình duyệt này':'Tiến độ lưu trên thiết bị này')+['collect','salvage','quiet','low'].map((k,i)=>btn('option:'+i,['Tự nhặt gần mình','Phân giải đồ yếu mới nhặt','Giảm chuyển động','Tiết kiệm pin'][i]+' · '+(p[k]?'Bật':'Tắt'),'plain')).join('')+btn('gps','Cập nhật GPS','plain')+(real?btn('nogps','Tắt GPS','plain'):'')+btn('relocate','Đặt lại động phủ tại đây','plain',!p.home)+btn('journal','Nhật ký thu hoạch','plain'))
+ modal('settings',title('Thiết lập',broken?'Không thể lưu trên trình duyệt này':'Tiến độ lưu trên thiết bị này')+['collect','salvage','quiet','low'].map((k,i)=>btn('option:'+i,['Tự nhặt gần mình','Phân giải đồ yếu mới nhặt','Giảm chuyển động','Tiết kiệm pin'][i]+' · '+(p[k]?'Bật':'Tắt'),'plain')).join('')+btn('gps','Cập nhật GPS','plain')+(real?btn('nogps','Tắt GPS','plain'):'')+btn('relocate','Đặt lại động phủ tại đây','plain',!p.home)+btn('journal','Nhật ký thu hoạch','plain')+'<p><a href="animation-preview.html" target="_blank" rel="noopener">Sân duyệt hoạt ảnh</a></p>')
 }
 function garden(){
  return title('Dược viên','Chọn hạt rồi chạm ô đất trống')+`<div class="strip">${herbs.map((n,i)=>btn('seed:'+i,art(12+i,36)+p.seeds[i],seed===i?'chosen':'')).join('')}</div>`+line(herbs[seed],time(grow(seed)))+`<div class="plots">${p.plants.map((g,i)=>btn('plot:'+i,g?art(g.end-now()>grow(g.id)*.6?24:12+g.id,54)+(g.end<=now()?'Thu hoạch':clock(g.end)):art(25)+'Trồng',g&&g.end<=now()?'ripe':'')).join('')}</div>`+line('Lục dịch · −2 giờ',p.dew+' / '+(5+rank()))+btn('harvest','Thu hoạch tất cả','plain')+btn('plant','Gieo ô trống','plain')+btn('expand','Thêm 3 ô · 120 thạch','plain',p.gold<120||p.plants.length>=15)
@@ -185,7 +238,7 @@ function garden(){
 function residence(){
  if(!p.home)return title('Động phủ','Chọn nơi an cư')+art(0,172)+`<p>${real?'Theo vị trí hiện tại':'Đang dùng vị trí mô phỏng'} · Lưu riêng trên máy</p>`+btn('create','Khai mở động phủ','solid')+(!real?btn('gps','Dùng GPS','plain'):'')
  if(view==='garden')return garden()
- if(view==='brew')return title('Luyện đan phòng',p.queue.length+' / 3 mẻ đang chờ')+p.queue.map(q=>line(recipes[q.id],clock(q.end))).join('')+recipes.map((n,i)=>btn('formula:'+i,art(30+i,54)+n+'<small>'+(p.books[i]?'Đã học':p.pages[i]+'/'+req[i]+' mảnh')+'</small>','listrow')).join('')
+ if(view==='brew')return title('Luyện đan phòng',p.queue.length+' / 3 mẻ đang chờ')+(p.queue.length?'<div class="kiln">'+art(3,72)+(reduced()?'':face('world_fx',4,92,8))+'</div>':'')+p.queue.map(q=>line(recipes[q.id],clock(q.end))).join('')+recipes.map((n,i)=>btn('formula:'+i,art(30+i,54)+n+'<small>'+(p.books[i]?'Đã học':p.pages[i]+'/'+req[i]+' mảnh')+'</small>','listrow')).join('')
  if(view==='forge')return title('Luyện khí','10 linh quặng · 20 linh thạch')+art(4,100)+line('Linh quặng',p.ore)+slots.map((n,i)=>btn('forge:'+i,gearIcon(i)+n+' +'+(p.gear[i]?.power||0)+' → +'+((p.gear[i]?.power||0)+2),'listrow',p.ore<10||p.gold<20)).join('')
  return title('Động phủ',p.home.real?'An cư · Đã lưu vị trí':'An cư · Vùng mô phỏng')+`<div class="yard">${['Tĩnh tu','Dược viên','Luyện đan','Luyện khí','Tàng kinh'].map((n,i)=>btn(['tab:3','garden','brew','forge','tab:1'][i],art(i+1,i===0?105:81)+'<b>'+n+'</b>')).join('')}</div>`+btn('garden',art(10,48)+'Lục dịch　'+p.dew+' / '+(5+rank()),'plain')
 }
@@ -195,11 +248,13 @@ function formula(i){
 }
 function skills(){
  const build=p.builds[p.slot],lv=p.schools[branch]
- return title('Công pháp','Tối đa 2 hệ · Áp dụng từ lượt tiếp theo')+`<div class="offer">${p.builds.map((b,i)=>btn('slot:'+i,'Bộ '+(i+1),i===p.slot?'chosen':'')).join('')}</div><div class="offer">${engine.names.map((n,i)=>btn('branch:'+i,engine.glyph(i*6)+n+(build[i]?' •':''),branch===i?'chosen':'')).join('')}</div>`+line(engine.names[branch],ranks[lv])+btn('equip',build[branch]?'Gỡ hệ':'Trang bị','plain')+btn('school','Tiến giai · '+lv*40+' thạch','plain',lv>=5||p.gold<lv*40||rank()<lv)+`<div class="tree">${engine.arts.map(([n,r],i)=>Math.floor(i/6)===branch?btn('skill:'+i,engine.glyph(i)+n+'<small>'+(r>lv?ranks[r]:'Cấp '+p.learn[i])+'</small>',r>lv?'dim':''):'').join('')}</div>`
+ return title('Công pháp','Tối đa 2 hệ · Áp dụng từ lượt tiếp theo')+`<div class="offer">${p.builds.map((b,i)=>btn('slot:'+i,'Bộ '+(i+1),i===p.slot?'chosen':'')).join('')}</div><div class="offer">${engine.names.map((n,i)=>btn('branch:'+i,engine.glyph(i*6)+n+(build[i]?' •':''),branch===i?'chosen':'')).join('')}</div>`+line(engine.names[branch],ranks[lv])+btn('equip',build[branch]?'Gỡ hệ':'Trang bị','plain')+btn('school','Tiến giai · '+lv*40+' thạch','plain',lv>=5||p.gold<lv*40||rank()<lv)+`<div class="tree">${engine.arts.map(([n,r],i)=>Math.floor(i/6)===branch?btn('skill:'+i,engine.glyph(i)+n+'<small>'+(r>lv?ranks[r]:'Cấp '+p.learn[i])+'</small>',r>lv?'dim':''):'').join('')}</div>`+btn('experiment:0','Xem thử 4 hiệu ứng · '+engine.names[branch],'plain')
 }
 function skill(i){
  const [n,r,c,desc]=engine.arts[i],v=p.learn[i],fee=c+v*13+v*v*3,cap=Math.min(6-r,p.schools[Math.floor(i/6)]-r+2)
- modal('skill',title(n,ranks[r])+[face('jade',i===3?1:0,92),face('magic',i===6?1:2,92),face('dolls',i%2?4:1,92),face('jade',2,92)][Math.floor(i/6)]+`<p>${desc(Math.min(v+1,6-r))}</p>`+line('Hiện tại','Cấp '+v)+btn('learn:'+i,p.schools[Math.floor(i/6)]<r?'Cần tiến giai':v>=cap?'Đã tối đa':(v?'Nâng':'Học')+' · '+fee+' thạch','solid',p.schools[Math.floor(i/6)]<r||v>=cap||p.gold<fee))
+ activeClip=window.LinhSkillPreviews?.find(c=>c.id===i)
+ modal('skill',title(n,ranks[r])+stageMarkup(n,engine.glyph(i))+`<p>${desc(Math.min(v+1,6-r))}</p>`+line('Hiện tại','Cấp '+v)+btn('learn:'+i,p.schools[Math.floor(i/6)]<r?'Cần tiến giai':v>=cap?'Đã tối đa':(v?'Nâng':'Học')+' · '+fee+' thạch','solid',p.schools[Math.floor(i/6)]<r||v>=cap||p.gold<fee))
+ playPreview(activeClip)
 }
 function bag(){
  let items=[]
@@ -209,9 +264,10 @@ function bag(){
  return title('Túi trữ vật',p.bag.length+' / 60 món trang bị · Dư chuyển thành quặng')+btn('best','Mặc nhanh','plain')+btn('recycle','Rã đồ yếu','plain')+`<div class="pockets">${p.bag.map(({type,power},i)=>btn('item:'+i,gearIcon(type)+'<small>+'+power+'</small>',power>(p.gear[type]?.power||0)?'better':'')).join('')}${items.join('')}</div>`
 }
 function training(){
- return title('Tu luyện',p.training?'Tĩnh tu · Tích lũy tối đa 8 giờ':p.farm?.name||'Thí luyện')+face('hero',0,110,16)+line('Tu vi',Math.floor(p.xp)+' / '+need())+line('Lịch luyện',p.runs+' lượt thắng')+(playing||next?btn('watch','Xem trận','solid')+btn('rest','Dừng và tĩnh tu','plain'):btn('tab:2','Đi lịch luyện','solid')+(p.farm&&(!p.farm.boss||p.farm.story)?btn('again','Tự động · '+p.farm.name,'plain'):'' )+btn('tower','Thí Luyện Tháp · 20 đợt','plain')+p.history.map((f,i)=>f.boss&&!f.story?'':btn('known:'+i,art(f.story?27:28,40)+f.name+' · Auto','listrow',!engine.ready())).join(''))+btn('journal','Nhật ký','plain')
+ return title('Tu luyện',p.training?'Tĩnh tu · Tích lũy tối đa 8 giờ':p.farm?.name||'Thí luyện')+('<div class="cultivator">'+(p.training&&!reduced()?face('meditate',3,144,8,8,2000):'')+face(avatar(),0,110,16)+'</div>')+line('Tu vi',Math.floor(p.xp)+' / '+need())+line('Lịch luyện',p.runs+' lượt thắng')+(playing||next?btn('watch','Xem trận','solid')+btn('rest','Dừng và tĩnh tu','plain'):btn('tab:2','Đi lịch luyện','solid')+(p.farm&&(!p.farm.boss||p.farm.story)?btn('again','Tự động · '+p.farm.name,'plain'):'' )+btn('tower','Thí Luyện Tháp · 20 đợt','plain')+p.history.map((f,i)=>f.boss&&!f.story?'':btn('known:'+i,art(f.story?27:28,40)+f.name+' · Auto','listrow',!engine.ready())).join(''))+btn('journal','Nhật ký','plain')
 }
 function render(){
+ engine.lowMotion=p.low||p.quiet
  const combat=tab===3&&(tower||playing&&showFight)
  $('realm').className=(combat?(tower?'tower':'battle'):'')+(p.low?' eco':'')+(p.quiet?' calm':'')
  main.hidden=!combat;$('atlas').hidden=tab!==2;$('screen').hidden=tab===2||combat
@@ -272,55 +328,62 @@ function act(cmd){
   const k=['collect','salvage','quiet','low'][i];p[k]=!p[k];settings();break
  }
  case 'relocate':return modal('move',title('Di chuyển động phủ',real?'Chuyển đến vị trí GPS hiện tại':'Chuyển đến bản đồ mô phỏng')+btn('create','Xác nhận','solid'))
- case 'create':p.home={...pos,real,id:p.home?.id||p.born,level:1};go(0);break
+ case 'create':p.home={...pos,real,id:p.home?.id||p.born,level:1};go(0);burst(7,null,'world_fx',172);break
  case 'garden':case 'brew':case 'forge':
   if(a==='forge'&&b!==undefined){
    if(p.ore<10||p.gold<20)return
-   p.ore-=10;p.gold-=20;p.gear[i]??={type:i,power:0};p.gear[i].power+=2;LS.sound('buy')
+   p.ore-=10;p.gold-=20;p.gear[i]??={type:i,power:0};p.gear[i].power+=2;afterPaint('world_fx',6,'[data-do="forge:'+i+'"]');LS.sound('buy')
   }
   go(0,a);break
  case 'seed':seed=i;break
  case 'plant':case 'plot':{
   const g=p.plants[i]
   if(g){
-   if(g.end<=now())harvest(i)
+   if(g.end<=now()){harvest(i);afterPaint('world_fx',0,'[data-do="plot:'+i+'"]')}
    else return modal('plant',title(herbs[g.id],clock(g.end))+art(12+g.id,88)+btn('water:'+i,'Dùng 1 giọt · −2 giờ','solid',!p.dew))
   }else if(!p.seeds[seed])return note('Cần hạt giống · Thu thập trên bản đồ')
-  else p.plants.forEach((v,j)=>{if(!v&&p.seeds[seed]&&(a==='plant'||j===i)){p.seeds[seed]--;p.plants[j]={id:seed,end:now()+grow(seed)}}})
+  else {
+   const first=p.plants.findIndex((v,j)=>!v&&(a==='plant'||j===i))
+   if(first<0)return
+   afterPaint('world_fx',1,'[data-do="plot:'+first+'"]')
+   p.plants.forEach((v,j)=>{if(!v&&p.seeds[seed]&&(a==='plant'||j===i)){p.seeds[seed]--;p.plants[j]={id:seed,end:now()+grow(seed)}}})
+  }
   break
  }
- case 'water':if(p.dew&&p.plants[i]){p.dew--;p.plants[i].end-=2*hour;burst(5);LS.sound('rise');go(0,'garden')}break
- case 'harvest':p.plants.forEach((_,j)=>harvest(j));break
+ case 'water':if(p.dew&&p.plants[i]){p.dew--;p.plants[i].end-=2*hour;afterPaint('world_fx',2,'[data-do="plot:'+i+'"]');LS.sound('rise');go(0,'garden')}break
+ case 'harvest':if(p.plants.some(g=>g&&g.end<=now()))burst(0,null,'world_fx');p.plants.forEach((_,j)=>harvest(j));break
  case 'expand':if(p.gold>=120&&p.plants.length<15){p.gold-=120;p.plants.push(0,0,0)}break
  case 'formula':if(!p.home)return go(0);return formula(i)
  case 'track':return modal('herb',title(herbs[i],p.herbs[i]+' cây · '+p.seeds[i]+' hạt')+art(12+i,85)+btn('target:'+i,'Theo dõi trên bản đồ','solid')+btn('sow:'+i,'Đến dược viên','plain'))
  case 'target':p.target=p.target===i?-1:i;p.filter=0;go(2);break
  case 'sow':seed=i;go(0,'garden');break
- case 'book':if(p.pages[i]>=req[i]){p.pages[i]-=req[i];p.books[i]=1;formula(i)}break
+ case 'book':if(p.pages[i]>=req[i]){p.pages[i]-=req[i];p.books[i]=1;formula(i);afterPaint('ui_fx',1,'#popup .wood')}break
  case 'mix':{
   const fee=10*(i+1)
   if(!p.books[i]||p.gold<fee||p.queue.length>=3||materials[i].some(h=>p.herbs[h]<1))return
   p.gold-=fee;materials[i].forEach(h=>p.herbs[h]--)
   p.queue.push({id:i,end:(p.queue.at(-1)?.end||now())+2*(i+1)*minute,n:Math.random()<.15?2:1})
-  go(0,'brew');burst(6);LS.sound('buy');break
+  go(0,'brew');LS.sound('buy');break
  }
- case 'pill':if(i>=2)return profile();if(p.pills[i]&&p.xp<need()){p.pills[i]--;gain(i?150:50);note('Đã dùng '+recipes[i])}break
+ case 'pill':if(i>=2)return profile();if(p.pills[i]&&p.xp<need()){p.pills[i]--;gain(i?150:50);burst(5);note('Đã dùng '+recipes[i])}break
  case 'branch':branch=i;break
  case 'slot':p.slot=i;break
  case 'equip':{
   const n=build.filter(Boolean).length
   if(build[branch]&&n===1)return note('Giữ ít nhất một hệ')
   if(!build[branch]&&n===2)return note('Gỡ một hệ trước')
-  build[branch]=1-build[branch];break
+  build[branch]=1-build[branch];afterPaint('ui_fx',2,'[data-do="branch:'+branch+'"]');break
  }
- case 'school':p.gold-=p.schools[branch]++*40;LS.sound('rise');break
+ case 'school':p.gold-=p.schools[branch]++*40;afterPaint('ui_fx',1,'[data-do="branch:'+branch+'"]');LS.sound('rise');break
+ case 'experiment':return experiment(i)
+ case 'replay':return playPreview(activeClip)
  case 'skill':return skill(i)
- case 'learn':{const n=p.learn[i];p.gold-=engine.arts[i][2]+n*13+n*n*3;p.learn[i]++;LS.sound('buy');close();break}
+ case 'learn':{const n=p.learn[i];p.gold-=engine.arts[i][2]+n*13+n*n*3;p.learn[i]++;afterPaint('ui_fx',1,'[data-do="skill:'+i+'"]');LS.sound('buy');close();break}
  case 'item':{const g=p.bag[i];return modal('item',title(slots[g.type],'Sát thương')+gearIcon(g.type)+line('Đang mặc → Món mới','+'+(p.gear[g.type]?.power||0)+'% → +'+g.power+'%')+btn('wear:'+i,'Trang bị','solid')+btn('scrap:'+i,'Phân giải · +2 quặng','plain'))}
- case 'wear':install(i);close();break
- case 'scrap':p.ore+=2;p.bag.splice(i,1);close();break
+ case 'wear':install(i);afterPaint('ui_fx',2,'[data-do="best"]');close();break
+ case 'scrap':p.ore+=2;afterPaint('ui_fx',3,'[data-do="recycle"]');p.bag.splice(i,1);close();break
  case 'best':for(let j=p.bag.length-1;j>=0;j--){let g=p.bag[j];if(g.power>(p.gear[g.type]?.power||0))install(j)}break
- case 'recycle':p.bag=p.bag.filter(g=>{if(g.power>(p.gear[g.type]?.power||0))return true;p.ore+=2;return false});break
+ case 'recycle':if(p.bag.some(g=>g.power<=(p.gear[g.type]?.power||0)))afterPaint('ui_fx',3,'[data-do="recycle"]');p.bag=p.bag.filter(g=>{if(g.power>(p.gear[g.type]?.power||0))return true;p.ore+=2;return false});break
  }
  save();render()
 }
@@ -367,7 +430,11 @@ function tick(){
  }
  let done=false
  document.querySelectorAll('#realm [data-end]').forEach(el=>{const d=+el.dataset.end-now();if(d<=0&&el.textContent!=='0′ 0″')done=true;el.textContent=time(d)})
- if((done||n!==p.queue.length)&&tab===0&&$('shade').hidden)render()
+ if((done||n!==p.queue.length)&&tab===0&&$('shade').hidden){
+  render()
+  if(view==='brew'&&n>p.queue.length)afterPaint('world_fx',5,'#screen h2')
+  if(view==='garden'&&done)afterPaint('world_fx',3,'.plots .ripe')
+ }
  hud()
 }
 window.addEventListener('pagehide',save)

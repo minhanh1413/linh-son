@@ -4,8 +4,8 @@ body{background:#e2e6e0;color:#233930}
 #realm :is(#shade,#routes,#crown,#ticker,#screen,#kit,#atlas) button:active{scale:.93}
 #realm :is(#shade,#routes,#crown,#ticker,#screen,#kit,#atlas) button:hover{color:var(--jade)}
 #realm .wood,#realm .actor{display:block;width:var(--s);height:var(--s);background:url(../assets/sprites/world.png) no-repeat;background-size:600% 600%;flex:none;margin:auto;filter:saturate(.64)}
-#realm .actor{background-size:calc(var(--s)*var(--n)) auto;animation:frames 1s steps(6) infinite}
-@keyframes frames{to{background-position-x:calc(-6 * var(--s))}}
+#realm .actor{background-size:calc(var(--s)*var(--n)) auto;animation:frames var(--duration) steps(var(--count)) infinite}
+@keyframes frames{to{background-position-x:calc(-1 * var(--count) * var(--s))}}
 #atlas,#ground,#points,#shade{position:absolute;inset:0}
 #atlas{touch-action:none;overflow:hidden;user-select:none;-webkit-user-select:none}
 #ground{filter:sepia(.14) contrast(.95) saturate(.66);opacity:.9}
@@ -24,7 +24,7 @@ body{background:#e2e6e0;color:#233930}
 .halo:before,.gate:before,.me:before{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #438c72;animation:ring 4s infinite}
 @keyframes ring{from{scale:.35;opacity:.7}to{scale:1.1;opacity:0}}
 .pin .herb i{animation:sway 3s ease-in-out infinite alternate;transform-origin:bottom}
-.pin .herb:after,.ripe:after,.jade:after{content:"✦";position:absolute;top:0;right:5%;color:#3c9e7f;text-shadow:0 0 4px white;animation:glint 2s infinite}
+.pin .herb:after,.ripe:after{content:"✦";position:absolute;top:0;right:5%;color:#3c9e7f;text-shadow:0 0 4px white;animation:glint 2s infinite}
 @keyframes sway{to{rotate:7deg}}
 @keyframes glint{0%,80%,100%{opacity:.12;scale:.6}90%{opacity:1;scale:1.4}}
 #crown,#routes,#ticker,.dock,.location,.credits{position:absolute;z-index:5}
@@ -100,4 +100,14 @@ body{background:#e2e6e0;color:#233930}
 #realm #screen .actor,#popup .actor{margin:22px auto}
 #realm #routes button:focus-visible{outline:2px solid var(--jade)}
 .flare{pointer-events:none;position:absolute;z-index:65;transform:translate(-50%,-50%);width:128px;height:128px;background:url(../assets/sprites/seals.png) no-repeat;animation:flashWorld .7s steps(8) forwards}
-@keyframes flashWorld{to{background-position-x:-1024px}}
+@keyframes flashWorld{to{background-position-x:var(--end,-1024px)}}
+
+#realm #popup .skill-stage{display:block;margin:0 auto;min-width:136px}
+#skillStage{width:clamp(116px,21vh,168px);height:auto;vertical-align:middle}
+#popup .skill-stage small{margin:0 auto 5px}
+#popup a{color:var(--jade)}
+#screen :is(.kiln,.cultivator){display:grid;place-items:center;isolation:isolate}
+#realm #screen :is(.kiln,.cultivator) :is(.actor,.wood){grid-area:1/1;margin:0}
+#screen .kiln .actor{translate:0 -23px}
+#screen .cultivator .actor:last-child{z-index:1}
+#realm.eco .actor{animation:none}
