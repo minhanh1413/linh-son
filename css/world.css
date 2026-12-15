@@ -148,3 +148,7 @@ body{background:#e2e6e0;color:#233930}
 @media(prefers-reduced-motion:reduce){#realm *,#realm #atlas:after{transition:none!important}}
 #realm main.duel .health{grid-template-columns:1fr}
 #realm main.duel :is(.health>span:nth-child(2),.health>.gauge:last-child,#pot){display:none}
+
+#fieldBar #fieldCombo[hidden]{display:none} #fieldBar #fieldCombo:not([hidden]){font-size:11px;font-weight:800;border:1px solid var(--jade);width:36px;height:36px;margin:0 3px;color:var(--jade)} #fieldBar #fieldCombo:disabled{opacity:.58} #fieldBar #fieldCombo:enabled{background:var(--jade);color:white}
+
+.item-sprite{display:inline-block;vertical-align:middle;width:var(--s);height:var(--s);background-image:url(../assets/sprites/items.png);background-size:calc(var(--s)*6) auto;background-repeat:no-repeat;flex:none}
