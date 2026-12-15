@@ -2,12 +2,38 @@
 
 Bàn giao cho họa sĩ 2D và lập trình viên · 15/12/2026 · mốc rà soát [8b94304](https://github.com/minhanh1413/linh-son/tree/8b94304). Đã đối chiếu ảnh trong kho, mã vẽ Canvas, DOM, CSS và công cụ xuất ảnh. Các thông số đề xuất dưới đây là tiêu chí cho đợt sửa tới. Chưa nghiệm thu chuyển động trên điện thoại.
 
-**Giao thợ làm ngay theo thứ tự bên dưới.** Giữ nguyên nhân vật V5 và ID hiện tại. Chỉ sản xuất hình và animation, chưa đưa kỹ năng mới vào gameplay.
+## Việc giao sau review [8681083](https://github.com/minhanh1413/linh-son/commit/8681083) · làm từ trên xuống
 
-1. **24 skill đang có** · xem [bảng từng chiêu](#skills). Duyệt trước Kiếm thuẫn, Hỏa điểu, Hộ chủ và Cải tử hoàn sinh. Dùng lại thân nhân vật và FX có sẵn. Vẽ lớp còn thiếu trước khi làm biến thể.
-2. **16 hiệu ứng kỹ năng bổ sung** · bảng ngay dưới. Ưu tiên làm đủ 4 hệ trước khi làm nhân vật mới.
-3. **24 item và dấu trạng thái** · [bảng chia ô](#items). Duyệt Phi kiếm, Hộ phù, Pháp ấn cạnh icon kỹ năng ở 32 px. Sau đó làm hạt, tàn quyển và hiệu ứng nhận đồ.
-4. **6 nhân vật mẫu** · mục 0, để sau. Quy cách nét ở mục 1, code cắt ở mục 8. Dev xem danh sách lỗi mục 2.
+Đã nhận 19 sheet, 792 ô, cutter và trang preview. Giữ bộ công cụ. **Đợt này ưu tiên chất lượng skill, chỉ sửa 6 nhân vật hiện có.** Chưa thay đổi gameplay, chỉ số, ID, save hoặc đưa asset chưa duyệt vào trận. Mục bên dưới là đặc tả tham chiếu. Danh sách này thay cho yêu cầu tạo mới những sheet đã nộp.
+
+### P0 · Bàn giao trước phần skill
+
+- [ ] **S01 · Duyệt 4 chiêu mẫu.** Sửa [draw_skill_gallery.py](tools/draw_skill_gallery.py) và [draw_approval_fx.py](tools/draw_approval_fx.py). Kiếm thuẫn phải thấy kiếm trúc xếp thành cung và điểm đỡ. Hỏa điểu bay xuyên lần lượt hai mục tiêu. Hộ chủ có đường truyền từ người sang khôi lỗi, khôi lỗi lóe khi nhận thay. Cải tử hoàn sinh phải gục hẳn, ấn mở, đứng lại với thanh máu 60%. Nộp một đoạn quay 4 chiêu ở tốc độ thật và 0,5× trên nền giấy. Giữ nguyên thân V5.
+- [ ] **S02 · Rà đủ 24 preview theo [bảng từng chiêu](#skills).** Ưu tiên sửa Đại kiếm thuật để bốn kiếm nhỏ biến mất khi hợp, Hồi phong chỉ lóe trên lượt về, Niết bàn để lại lửa đủ 2 giây sau khi địch gục. Hiện cả clip Niết bàn chỉ dài 2 giây. Chỉnh thời lượng và thứ tự frame trong bộ sinh catalog. So Tự sửa chữa với Hồi xuân để thấy rõ ai được hồi. Ghi ID đã sửa trong PR.
+- [ ] **S03 · Hoàn thiện 16 FX mới.** Sửa [draw_effect_atlases.py](tools/draw_effect_atlases.py) theo bảng 4 hệ phía dưới. Trúc Vũ phải có dấu rơi, Định Thân Phù khép tại chân, Thế Thân có hai vị trí đổi chỗ, Liên Tâm có hai đầu nối rõ. Ghép thử lên sprite V5 trong sân duyệt. Xem riêng FX và xem ghép được bằng cùng một nút chuyển. Không vẽ dính người vào sheet FX.
+- [ ] **S04 · Thay 6 hàng mượn sai chiêu.** Bỏ bảng refs ở [draw_cast_atlases.py dòng 115](tools/draw_cast_atlases.py#L115). Giữ ID và lưới cast01_fx. Mỗi chiêu có nét riêng như bảng dưới. Cho sân duyệt phát đồng thời thân và FX theo cast01_manifest.json. Đánh dấu c4 và điểm phát khi bật tâm neo.
+
+| Hàng | Thay hình đang mượn | Hình phải thấy | Mốc phát |
+| --- | --- | --- | --- |
+| 0 · K01 Đạp Trúc | Trúc Vũ | Chân bật, hai lá trúc văng tại điểm đáp | 320 ms |
+| 1 · K02 Mặc Vũ | Lôi Phù | Lông đen bay từ mỏ, chạm đích vỡ ba giọt mực | 400 ms |
+| 2 · K03 Thạch Giáp | Kết Giáp | Ba phiến đá khóa quanh mai rùa | 480 ms |
+| 3 · K04 Hồi Diệp | Cây chín | Lá bay từ tay tới đồng minh rồi nở vòng hồi | 480 ms |
+| 4 · K05 Trúc Tiên | Dẫn Tuyến | Cánh tay quét ngang, vệt cong chia đốt trúc | 400 ms |
+| 5 · K06 Băng Nham | Địa Chấn Quyền | Hai tay nện đất, ba đường nứt hình quạt | 720 ms |
+
+Mốc phát là thời điểm hành động c4. Với đạn bay, chỉ phát phần vỡ khi tới đích. Với đòn tại chỗ, canh đỉnh FX trùng tiếp xúc. Kiểm tra cả hướng trái và phải. Thêm kiểm tra phát hiện cả hàng trùng pixel với sáu hàng mượn cũ, kèm duyệt hình thủ công.
+
+### P1 · Chỉnh hình sau khi nộp skill
+
+- [ ] **A01 · Item.** Trong [draw_support_atlases.py](tools/draw_support_atlases.py), sửa [items](#items) r0 c0–2 trước. Kiếm thẳng có đốt, hộ phù giấy ngà có nét son và dây buộc, pháp ấn vuông có mặt triện. Giảm nền vàng be. Tách 12 hạt bằng hình lá đặc trưng và 6 tàn quyển bằng dấu đan tương ứng. Nộp bảng so với jade và ui_skills ở 32 px, cả bản xám.
+- [ ] **A02 · Tĩnh tu.** Bỏ ba hình người hình học trong meditate. Dùng đầu, tóc, áo và màu đúng hero, azure, vandu. Duyệt một tư thế ngồi trước khi làm 8 khung. Nếu chưa đạt, giữ idle V5 và chỉ ghép vòng khí. Không tạo nhân vật thay thế.
+- [ ] **A03 · Sáu nhân vật.** Sửa C01, C04, C06 trước. Thay cách xoay cả ảnh khi chết ở [draw_cast_atlases.py](tools/draw_cast_atlases.py#L96) bằng bốn tư thế mất trụ, khuỵu, chạm đất, nằm yên. Bỏ cắt ép viền để che phần vượt ô. Căn lại toàn chuỗi để không cụt chi. Sau đó áp dụng cho ba mẫu còn lại.
+
+### P1 · Bàn giao để Ryan xem trên điện thoại
+
+- [ ] **D01 · Sân duyệt.** [build.sh](build.sh) cần chép [animation-preview.html](animation-preview.html) và metadata mà trang sử dụng vào dist. Hỗ trợ mở trực tiếp offline và đường dẫn /animation-preview.html trên bản build. Giữ trang tách khỏi save. Thay “Ô 1…” bằng tên vật phẩm. Khi đổi sheet phải xóa hình cũ ngay cả khi ảnh mới tải lỗi.
+- [ ] **D02 · Bằng chứng.** Chạy tests/animation.test.cjs và tests/verify_sheets.py. Ghi kết quả thật, lệnh tái tạo, danh sách sheet đổi và clip quay ở chiều rộng 390 px vào PR. Kiểm tra nút bước khung, lật, tốc độ, tâm neo và nền sáng/tối. Chia lần nộp theo S01–S04, A01–A03 và D01–D02 để duyệt riêng. Chỉ đánh dấu hoàn thành khi đã có bằng chứng.
 
 ### Phiếu vẽ kỹ năng · 4 sheet × 4 hàng
 
