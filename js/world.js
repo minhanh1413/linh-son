@@ -9,7 +9,7 @@ const bosses=['Sơn Nhạc','Cửu Vĩ','Thiên Độc','Ma Tôn'],ranks=['Phàm
 const recipes=['Tụ Khí Đan','Bồi Nguyên Đan','Trúc Cơ Đan','Kết Kim Đan','Ngưng Anh Đan','Hóa Thần Đan']
 const materials=[[0,2],[1,6],[3,4,5],[7,8,6],[9,10,5],[11,4,10]],req=[0,2,4,6,8,10]
 const zeros=n=>Array(n).fill(0),fmt=n=>n>=1000?+(n/1000).toFixed(2)+' km':Math.round(n)+' m'
-let p={born:now(),last:now(),dewTime:now(),xp:0,lv:0,gold:45,chapter:0,home:null,dew:3,plants:zeros(6),seeds:Array(12).fill(1),herbs:zeros(12),pills:zeros(6),pages:zeros(6),books:[1,0,0,0,0,0],queue:[],ore:0,bag:[],gear:[null,null,null],learn:zeros(24),builds:[[1,0,0,0],[0,1,0,0],[0,0,1,0]],comboByPair:{},autoCombo:false,slot:0,schools:[1,1,1,1],area:null,farm:null,auto:false,training:true,wins:{},runs:0,quiet:false,low:false,collect:false,salvage:false,filter:0,log:[],target:-1,history:[],marks:[],useGPS:false,restored:0,lastBattle:null,huntWins:{},patrolLoot:[],patrolRewardVersion:0}
+let p={born:now(),last:now(),dewTime:now(),xp:0,lv:0,gold:45,chapter:0,home:null,dew:3,plants:zeros(6),seeds:Array(12).fill(1),herbs:zeros(12),pills:zeros(6),pages:zeros(6),books:[1,0,0,0,0,0],queue:[],ore:0,bag:[],gear:[null,null,null],learn:zeros(24),builds:[[1,0,0,0],[0,1,0,0],[0,0,1,0]],comboByPair:{},autoCombo:false,slot:0,manualSeals:false,schools:[1,1,1,1],area:null,farm:null,auto:false,training:true,wins:{},runs:0,quiet:false,low:false,collect:false,salvage:false,filter:0,log:[],target:-1,history:[],marks:[],useGPS:false,restored:0,lastBattle:null,huntWins:{},patrolLoot:[],patrolRewardVersion:0}
 function activeLevels(){return p.builds[p.slot].map((on,i)=>on?p.schools[i]:0)}
 const huntAPI=window.LinhHunts,resonanceAPI=window.LinhResonance,gearAPI=window.LinhFieldGear
 const comboCatalog=window.LinhComboSkills||[]
@@ -131,7 +131,7 @@ function begin(f,intro=0){
  if(!engine.ready())return note('Đang nạp sprite…')
  p.training=false;p.farm=f;playing=true;started=now();next=0
  const l=activeLevels()
- engine.run({...f,worn:p.gear,resonance:equippedCombo(),scale:(.55+f.level*.28)*(f.boss?1.3:1),power:1.35+p.lv*.09+equipPower()/100},l,p.learn.map((v,i)=>l[Math.floor(i/6)]?v:0),intro)
+ engine.run({...f,autoSeal:!p.manualSeals,worn:p.gear,resonance:equippedCombo(),scale:(.55+f.level*.28)*(f.boss?1.3:1),power:1.35+p.lv*.09+equipPower()/100},l,p.learn.map((v,i)=>l[Math.floor(i/6)]?v:0),intro)
  save()
 }
 function stop(){if(playing||tower||next)engine.leave();playing=tower=showFight=false;p.auto=false;next=0;p.training=true}
@@ -314,7 +314,7 @@ function patrolBoard(){
  if(!list.length)return note('Chưa tải được bảng dị thú');
  const total=list.filter(h=>p.huntWins[h.id]).length;
  modal('patrol',title('Tuần tra dị thú',total+' / '+list.length+' đã thu phục · Không cần GPS')+
-  '<p>Mỗi cuộc tuần tra có ba đợt. Hạ dị thú cuối để nhận thưởng thêm lần đầu.</p>'+
+  '<p>Mỗi cuộc tuần tra có ba đợt. Tinh anh có một đòn tụ lực: dùng Lôi ấn để ngắt, hoặc Hộ ấn để chắn.</p>'+
   list.map(h=>btn('hunt:'+h.id,face(h.sheet,h.moveRow,50,8,8,720)+
    '<span>'+h.name+'<small>'+h.skill+' · '+h.tip+'</small><small>'+
    (p.lv<h.level?'Mở ở Luyện Khí '+h.level:p.huntWins[h.id]?'Đã thắng':'Thắng đầu +'+h.bonus+' thạch')+
@@ -388,7 +388,7 @@ function journeyBoard(){
   [...goals.filter(g=>!g.done),...goals.filter(g=>g.done)].map(goalRow).join(''));
 }
 function settings(){
- modal('settings',title('Thiết lập',broken?'Không thể lưu trên trình duyệt này':'Tiến độ lưu trên thiết bị này')+['collect','salvage','quiet','low'].map((k,i)=>btn('option:'+i,['Tự nhặt gần mình','Phân giải đồ yếu mới nhặt','Giảm chuyển động','Tiết kiệm pin'][i]+' · '+(p[k]?'Bật':'Tắt'),'plain')).join('')+btn('gps','Cập nhật GPS','plain')+(real?btn('nogps','Tắt GPS','plain'):'')+btn('relocate','Đặt lại động phủ tại đây','plain',!p.home)+btn('journey','Hành trình','plain')+btn('journal','Nhật ký thu hoạch','plain')+(backupAPI?btn('backup','Sao lưu Thiên Địa','plain'):'')+(huntAPI?btn('patrol','Tuần tra dị thú','plain'):'')+(!showTraining&&!tower&&!playing&&!next?btn('tower','Thí Luyện Tháp','plain')+p.history.filter(f=>!f.boss||f.story).map(f=>btn('known:'+p.history.indexOf(f),art(f.story?27:28,36)+f.name+' · Auto','listrow')).join(''):'')+'<p><a href="animation-preview.html" target="_blank" rel="noopener">Sân duyệt hoạt ảnh</a></p>')
+ modal('settings',title('Thiết lập',broken?'Không thể lưu trên trình duyệt này':'Tiến độ lưu trên thiết bị này')+['collect','salvage','quiet','low'].map((k,i)=>btn('option:'+i,['Tự nhặt gần mình','Phân giải đồ yếu mới nhặt','Giảm chuyển động','Tiết kiệm pin'][i]+' · '+(p[k]?'Bật':'Tắt'),'plain')).join('')+btn('toggle-field-seal','Trận ấn Thiên Địa · '+(p.manualSeals?'Thủ công':'Tự động'),'plain')+btn('gps','Cập nhật GPS','plain')+(real?btn('nogps','Tắt GPS','plain'):'')+btn('relocate','Đặt lại động phủ tại đây','plain',!p.home)+btn('journey','Hành trình','plain')+btn('journal','Nhật ký thu hoạch','plain')+(backupAPI?btn('backup','Sao lưu Thiên Địa','plain'):'')+(huntAPI?btn('patrol','Tuần tra dị thú','plain'):'')+(!showTraining&&!tower&&!playing&&!next?btn('tower','Thí Luyện Tháp','plain')+p.history.filter(f=>!f.boss||f.story).map(f=>btn('known:'+p.history.indexOf(f),art(f.story?27:28,36)+f.name+' · Auto','listrow')).join(''):'')+'<p><a href="animation-preview.html" target="_blank" rel="noopener">Sân duyệt hoạt ảnh</a></p>')
 }
 function garden(){
  return title('Dược viên','Chọn hạt rồi chạm ô đất trống')+`<div class="strip">${herbs.map((n,i)=>btn('seed:'+i,itemArt(6+i,36)+p.seeds[i],seed===i?'chosen':'')).join('')}</div>`+line(herbs[seed],time(grow(seed)))+`<div class="plots">${p.plants.map((g,i)=>btn('plot:'+i,g?art(g.end-now()>grow(g.id)*.6?24:12+g.id,54)+(g.end<=now()?'Thu hoạch':clock(g.end)):art(25)+'Trồng',g&&g.end<=now()?'ripe':'')).join('')}</div>`+line('Lục dịch · −2 giờ',p.dew+' / '+(5+rank()))+btn('harvest','Thu hoạch tất cả','plain')+btn('plant','Gieo ô trống','plain')+btn('expand','Thêm 3 ô · 120 thạch','plain',p.gold<120||p.plants.length>=15)
@@ -549,6 +549,7 @@ function act(cmd){
  case 'backup-download':return downloadBackup()
  case 'backup-pick':return chooseBackup()
  case 'backup-apply':return restoreBackup()
+ case 'toggle-field-seal':p.manualSeals=!p.manualSeals;engine.setFieldSeals?.(!p.manualSeals);save();return settings()
  case 'option':{
   const k=['collect','salvage','quiet','low'][i];p[k]=!p[k];settings();break
  }

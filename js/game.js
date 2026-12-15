@@ -501,8 +501,8 @@ function shielded(target){
  return true
 }
 function castSeal(kind){
- if(!S||S.mode!=='play'||drawer||viewing||paused||!S.charge)return;
- const enemies=near(S.duel?S.hero:home).filter(e=>e.y>50).sort((a,b)=>Number(!!b.b)-Number(!!a.b));
+ if(!S||S.mode!=='play'||S.intro>0||drawer||viewing||paused||!S.charge)return;
+ const enemies=near(S.duel?S.hero:home).filter(e=>e.y>50).sort((a,b)=>Number(!!(b.b||b.elite))-Number(!!(a.b||a.elite)));
  if(kind===2&&!enemies.length)return;
  S.charge=false;
  if(kind===3)S.ward=S.t+4;
@@ -519,12 +519,15 @@ function sealHud(){
  $('ward').disabled=!s.charge;
  $('sealState').textContent=s.ward>s.t?Math.ceil(s.ward-s.t)+'s':s.charge?'1/1':'0/1';
  $('autoSeal').textContent=s.autoSeal?'Tự động':'Thủ công';
- const boss=s.m.find(e=>e.b&&e.h>0);
+ const boss=s.m.find(e=>(e.b||e.elite)&&e.h>0);
  $('bossHud').hidden=!active||!boss;
  if(boss){
   $('bossLife').style.width=100*boss.h/boss.max+'%';
-  $('bossName').textContent=boss.wind>0?['Địa chấn ','Phân thân ','Độc trận ','Ma chấn '][boss.lord]+boss.wind.toFixed(1)+'s':boss.stunned>s.t?'Choáng':bosses[boss.lord];
-  $('bossHud').className=boss.wind>0?'danger':''
+  const charged=patrolCharge(boss);
+  $('bossName').textContent=charged?boss.hunt.skill+' · '+max(0,charged.duration*charged.impact-charged.t).toFixed(1)+'s':
+   boss.wind>0?['Địa chấn ','Phân thân ','Độc trận ','Ma chấn '][boss.lord]+boss.wind.toFixed(1)+'s':
+   boss.stunned>s.t?'Choáng':boss.hunt?boss.hunt.name+' · Tinh anh':bosses[boss.lord];
+  $('bossHud').className=charged||boss.wind>0?'danger':''
  }
 }
 $('autoSeal').onclick=()=>{S.autoSeal=!S.autoSeal;sealHud()};
@@ -713,12 +716,14 @@ function extraDraw(s,t){
  if(!s.duel&&s.hp<=0)sealTile(1,clamp((clock-s.end)*1.4,0,1),home.x,home.y,170)
 }
 
+const patrolCharge=e=>e.h>0&&e.swing?.heavy&&!e.swing.fired?e.swing:null;
 function autoCast(){
  const s=S;
  if(!s.charge||!s.autoSeal)return;
  if(s.m.some(e=>e.h>0&&e.wind>0&&e.wind<=.8))castSeal(3);
+ else if(s.m.some(e=>{const a=patrolCharge(e);return a&&a.duration*a.impact-a.t<=.42}))castSeal(3);
  else if(s.life<lifeMax()*.3&&s.m.some(e=>e.h>0&&dist(e,s.hero)<90))castSeal(3);
- else if(s.w%5&&s.m.filter(e=>e.h>0&&e.y>330).length>=5)castSeal(2)
+ else if(!(s.hunt&&s.w===waveCap(s))&&s.w%5&&s.m.filter(e=>e.h>0&&e.y>330).length>=5)castSeal(2)
 }
 
 function enemiesMove(dt){
@@ -743,7 +748,7 @@ function enemiesMove(dt){
      if(patient){const amount=min(patient.max-patient.h,Math.ceil(patient.max*.12));patient.h+=amount;fx(patient,20,60,.46,0,'+'+amount)}
     }
     if((target===home||target.h>0)&&dist(e,target)<reach+26){
-     const amount=(e.elite?18:9)+floor(s.w*.8);
+     const amount=((e.elite?18:9)+floor(s.w*.8))*(e.swing.heavy?2.15:1);
      if(target===s.hero)heroDamage(e,amount);else hurt(target,amount);
     }
     return;
@@ -761,7 +766,13 @@ function enemiesMove(dt){
   e.flip=target.x<e.x;e.walk=best>reach||(s.duel&&e.y<(e.b?86:56));
   if(e.walk&&!(e.type===7&&e.y>265))travel(e,target,e.v*dt*(e.slow>s.t?.6:1));
   else if(!e.walk&&e.cd<=0){
-   if(e.hunt){strike(e,target,e.hunt.durationMs/1000,e.hunt.releaseMs/e.hunt.durationMs);e.cd=1.6+e.hunt.durationMs/1000}
+   if(e.hunt){
+    const heavy=e.elite&&!e.furyUsed&&e.h<=e.max*.58;
+    const duration=e.hunt.durationMs/1000*(heavy?2.25:1);
+    strike(e,target,duration,e.hunt.releaseMs/e.hunt.durationMs);
+    e.swing.heavy=heavy;if(heavy)e.furyUsed=true;
+    e.cd=1.6+duration;
+   }
    else{strike(e,target,[.53,.68,.48,.94][e.type]||.64,e.type===1?.68:.52);e.cd=e.b?1.55:.99}
   }
  }
@@ -982,7 +993,7 @@ function paintPatrol(m,death){
  if(!h||!A||!imgs?.body)return false;
  const a=m.swing,quiet=stillFX(),size=m.elite?124:92,x=m.x,y=m.y+(h.pivot[1]===64?0:size*.33);
  const clip=death>=0?h.fall:a?h.attack:m.flash>.08?h.hurt:h.move;
- const ms=death>=0?death*1000:a?a.t*1000:clip===h.hurt?(1-m.flash/.18)*240:!quiet&&m.walk?((S.t*1000+m.seed*31)%h.move.ms):0;
+ const ms=death>=0?death*1000:a?a.t/a.duration*h.durationMs:clip===h.hurt?(1-m.flash/.18)*240:!quiet&&m.walk?((S.t*1000+m.seed*31)%h.move.ms):0;
  ctx.save();ctx.globalAlpha=death>=0?clamp((.68-death)*6,0,1):m.spawn>0?clamp(1-m.spawn*2,0,1):1;
  A.paintCanvas(ctx,imgs.body,clip,A.sampleClip(clip,ms),x,y,size,m.flip);
  if(a&&imgs.fx&&ms>=h.durationMs*3/8&&(!quiet||a.fired)){
@@ -1064,6 +1075,12 @@ for(const m of s.m)if(m.wind>0){
   if(s.duel||m.lord===2||m.lord===3)sealTile(0,progress,s.hero.x,s.hero.y,diameter)
  }
  sealTile(0,progress,m.x,m.y-69,45)
+}
+for(const m of s.m){
+ const a=patrolCharge(m);if(!a)continue;
+ const progress=clamp(a.t/(a.duration*a.impact),0,.999),target=a.target;
+ battleTile(0,progress,target.x,target.y+18,147,5);
+ if(s.charge)label(s.autoSeal?'Hộ ấn đang chờ':'Q: Ngắt · E: Chắn',target.x,target.y-67,'#ffe09e',14);
 }
 for(const m of s.dead)unit(m,false,m.age);
 for(const m of s.m)unit(m,false);
@@ -1377,6 +1394,7 @@ function loop(ms){
 let loaded=false;
 window.fieldEngine={
  names,arts,glyph,ready:()=>loaded,
+ setFieldSeals(value){if(S?.field){S.autoSeal=!!value;sealHud()}},
  status:()=>S?.mode,wave:()=>S?.w||0,totalWaves:()=>S?waveCap(S):5,resonanceStatus,castResonance,
  tower(){reset();rate=1;$('speed').textContent='1×';ui()},
  leave(){if(!S?.field)checkpoint();reset();rate=1},
@@ -1389,7 +1407,7 @@ window.fieldEngine={
   }
   // World-only passives are snapshotted at battle entry; tower keeps its own gear.
   S.fieldGear=window.LinhFieldGear?.stats(Array.isArray(field.worn)?field.worn:[]);
-  S.gear=[];S.map=0;S.life=lifeMax();S.money=0;resonanceAtlas=null;
+  S.autoSeal=field.autoSeal!==false;S.gear=[];S.map=0;S.life=lifeMax();S.money=0;resonanceAtlas=null;
   const pick=window.LinhResonance?.resolve(S.l,field.resonance,window.LinhComboSkills);
   if(pick){
    S.resonance={pick,meter:0,used:false,pending:null};
