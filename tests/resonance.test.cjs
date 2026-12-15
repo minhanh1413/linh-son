@@ -12,7 +12,7 @@ assert(!rules.takeImpact(p,1.319)); assert(rules.takeImpact(p,1.32)); assert(!ru
 const context=vm.createContext({console,print:console.log,readFile:(p,enc)=>enc==='binary'?new Uint8Array(fs.readFileSync(p)):fs.readFileSync(p,'utf8')});
 context.load=p=>vm.runInContext(fs.readFileSync(p,'utf8'),context,{filename:p});
 const pre=fs.readFileSync('tests/smoke.js','utf8').split("load('js/game.js')")[0];
-vm.runInContext(pre,context);context.load('js/resonance.js');context.load('js/animation.js');context.load('js/combo-skill-catalog.js');context.load('js/cast-preview-catalog.js');context.load('js/hunts.js');context.load('js/field-gear.js');
+vm.runInContext(pre,context);vm.runInContext('let rng=24691; Math.random=()=>((rng=(Math.imul(rng,1664525)+1013904223)>>>0)/4294967296)',context);context.load('js/resonance.js');context.load('js/animation.js');context.load('js/combo-skill-catalog.js');context.load('js/cast-preview-catalog.js');context.load('js/hunts.js');context.load('js/field-gear.js');
 const engine=fs.readFileSync('js/game.js','utf8');
 const end=engine.lastIndexOf('Promise.all(pics.map');
 assert(end>0);
@@ -83,6 +83,15 @@ window._resonanceTests=()=>{
  S.m=[{...hitTarget,h:999,y:500}];tickResonance(1);
  check(S.resonance.meter===10,'seal accelerates charge');
  reset();check(!S.fieldGear,'world passives do not leak to tower');
+ // Complete the entry battle four ways with real movement and attacks, without
+ // manually clearing waves, equipping gear, learning extra skills or using Liên kích.
+ for(let i=0;i<4;i++){
+  const starter=[0,0,0,0];starter[i]=1;
+  let result=null;window.journey={finish(win,k){result={win,k}}};
+  window.fieldEngine.run({level:0,scale:.55,power:1.35,hunt:'C01'},starter,learn);
+  for(let frames=0;frames<7200&&S.mode==='play';frames++)update(1/60);
+  check(S.mode==='won'&&result?.win&&result.k===42,'starter '+i+' can finish without upgrades');
+ }
 };
 })();`,context,{filename:'js/game.js'});
 vm.runInContext('window._resonanceTests()',context);

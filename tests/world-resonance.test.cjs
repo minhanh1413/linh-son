@@ -19,6 +19,9 @@ ctx.fieldEngine={names:['Kiếm','Phù','Khôi','Thể'],glyph:()=>'',arts:[],
 for(const p of ['js/resonance.js','js/combo-skill-catalog.js','js/cast-preview-catalog.js','js/hunts.js','js/field-gear.js','js/world-backup.js','js/world.js'])vm.runInContext(fs.readFileSync(p,'utf8'),ctx,{filename:p});
 events.DOMContentLoaded();
 const command=cmd=>events.click({target:{closest:()=>({dataset:{do:cmd}})}});
+assert.match(nodes.ticker.innerHTML,/Hành trình/);
+command('journey');assert.match(nodes.popup.innerHTML,/0 \/ 6 mốc/);
+command('journey-map');assert.equal(current.filter,2);
 command('tab:1');command('combo');assert.match(nodes.popup.innerHTML,/Kiếm · Phù/);
 assert.equal(current.comboByPair['01'],undefined);
 command('equip-combo:0');assert.equal(current.comboByPair['01'],'LS-COMB-001');
@@ -46,6 +49,8 @@ assert(!current.history.some(f=>f.hunt));assert.equal(current.wins['patrol-C01']
 command('hunt:C01');ctx.journey.finish(true,9);
 assert.equal(current.lastBattle.firstPatrol,0);assert.equal(current.huntWins.C01,true);
 assert.equal(current.patrolLoot.join(','),'C01');
+command('journey');assert.match(nodes.popup.innerHTML,/Nhận pháp bảo đang chờ/);
+assert.match(nodes.popup.innerHTML,/3 \/ 6 mốc/);
 command('tab:4');assert.match(nodes.screen.innerHTML,/Mặc Trúc Kiếm/);
 command('claim-relic:C01');
 const sword=current.bag.findIndex(g=>g.relic==='C01');
