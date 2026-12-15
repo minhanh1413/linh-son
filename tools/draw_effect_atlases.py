@@ -67,8 +67,10 @@ def frame(group,row,k):
   elif row==2:
    for j in range(3):
     x=42+j*21
-    if k<3:leaf(x,91,j*18-20,.5)
-    else:sword(x,27+(k-2)*11-j*6,90,.67)
+    if k<5:
+     arc(x,92,7+k//2,4,12+k*9,315,J if k<3 else P,1.6)
+     line([(x,75),(x,85),(x-3,82),(x,85),(x+3,82)],D,1.2)
+    if k>=2:sword(x,29+(k-2)*14-j*4,90,.63)
    if k>=4:petals(64,91,6,8+(k-4)*5)
   else:
    sword(46+k*5,78,-17+k*10,.72)
@@ -85,8 +87,8 @@ def frame(group,row,k):
   elif row==1:
    for j in (-1,1):seal(64+j*(6+k*3),60+k*.9,.72,j*(.21+k*.025))
    if k>=3:
-    r=12+k
-    pts=[(64-r,88-r),(64+r,88-r),(64+r,88+r*.55),(64-r,88+r*.55),(64-r,88-r)]
+    r=[0,0,0,22,18,14,12,10][k]
+    pts=[(64-r,104-r*.50),(64+r,104-r*.50),(64+r,104+r*.29),(64-r,104+r*.29),(64-r,104-r*.50)]
     line(pts,I,4);line(pts,R,2)
   elif row==2:
    for j in range(1+min(2,k//2)):flame(32+22*j+k*3,81-j*5,14+3*(k+j)%19,(-1)**j)
@@ -113,10 +115,14 @@ def frame(group,row,k):
    if k>=2:arc(64,64,9+k*5,8+k*4,k*12,315+k*12,D,3)
    if k>=3:petals(64,64,3,20+3*k)
   else:
-   for j,x in enumerate((43,83)):
-    z=k*2*(1 if j==0 else -1)
-    for y in (51,64,79):tile(x+z,y+(k%3)*2,7+(y%3),D,18*j+k*9)
-   a0=40+k*9;arc(64,86,28+k,9,a0,a0+240,I,2.4)
+   for j,x in enumerate((36,92)):
+    arc(x,92,13,5,12+k*8,338+k*8,D,2)
+    to=92 if j==0 else 36
+    u=[0,0,.12,.31,.69,.88,1,1][k]
+    z=x+(to-x)*u
+    seq=(46,59,75) if j==0 else (59,70,81)
+    for y in seq:tile(z,y+(k%3)*2,7+(y%3),J if j==0 else P,18*j+k*9)
+    if k in (2,3,4,5):arc(64,57+j*18,29,12,10 if j else 190,165 if j else 344,J if j==0 else P,2.1)
  elif group=='fx_body':
   if row==0:
    arc(64,78,15+k*4,17+k*4,168+k*8,360+k*2,I,5)
@@ -131,7 +137,11 @@ def frame(group,row,k):
    for j in (-1,1):
     x=64+j*(12+k*3);tile(x,63,9-q*4, J,j*k*12)
     arc(x,65,10+k,8+k,20+k*17,267+k*17,L,1.8)
-   line([(50-k*2,64),(61,65-7*math.sin(k)),(69,67+5*math.sin(k)),(78+k*2,64)],D,2.4)
+   spread=12+k*3
+   wave=[(64-spread+j,64+math.sin(j*.22-k*.9)*min(j,2*spread-j,6)) for j in range(2*spread+1)]
+   line(wave,I,3.4);line(wave,L,1.2)
+   for xx in (64-spread,64+spread):
+    arc(xx,64,8+k//2,8+k//2,20+k*7,343+k*7,J,1.6)
   else:
    if k<3:petals(64,78-k*8,5,12+k*4,R)
    else:

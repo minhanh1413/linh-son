@@ -20,7 +20,7 @@ def pose(n,r,k):
  def poly(v,c,w=3):d.polygon(v,fill=c);d.line(v+[v[0]],I,w,joint='curve')
  def ell(v,c,w=3):d.ellipse(v,fill=c,outline=I,width=w)
  def l(v,c=I,w=3):d.line(v,c,w,joint='curve')
- fall=max(0,4-k)*0 if r!=2 else max(0,k-3)
+ if r==2 and k>=4:return fall_pose(n,k-4)
  if n==0: # squat ink rabbit, ragged brush tips
   y=86-bob;h=73-bob-tilt//2; x=57+f//4
   ell((33,y-5,71,y+22),D);ell((x-19,y-17,x+16,y+13),W)
@@ -93,17 +93,133 @@ def pose(n,r,k):
   poly([(xx-12,y-29),(xx+22,y-26),(xx+20,y-19),(xx+8,y-18),(xx+3,y-22),(xx-10,y-21)],W,2)
   ell((xx+4,y-20,xx+8,y-15),I,1);ell((xx+17,y-19,xx+21,y-14),I,1)
   ell((xx+4,y-9,xx+25,y+5),P,2);l([(xx+9,y-2),(xx+19,y-2)],I,2)
- if fall:
-  # Spin about a grounded contact zone, not individual-frame trimming.
-  z=im.rotate(fall*19,resample=Image.Resampling.BICUBIC,center=(64,83))
-  b=z.getchannel('A').getbbox(); shift=112-b[3]
-  im=Image.new('RGBA',(128,128));im.paste(z,(0,shift))
-  # Explicit shrinking ink fleck stays above fixed floor.
-  ImageDraw.Draw(im).line([(16+fall*4,111),(23+fall*4,111)],D,2)
- # Padding is by fixed tile, never a per-frame resize. Mask extreme spin overshoot.
- cropped=im.crop((4,4,124,124)); result=Image.new('RGBA',(128,128));result.paste(cropped,(4,4))
- if r==3 and k<3:result.putalpha(result.getchannel('A').point(lambda a:a*[.45,.62,.83][k]))
- return result
+ if r==3 and k<3:im.putalpha(im.getchannel('A').point(lambda a:a*[.45,.62,.83][k]))
+ return im
+
+def fall_pose(n,k):
+ # Four separately articulated loss-of-balance, kneel, contact, and rest keys.
+ im=Image.new('RGBA',(128,128));d=ImageDraw.Draw(im)
+ def shape(a,c):
+  d.polygon(a,fill=c)
+  d.line(a+[a[0]],I,3,joint='curve')
+ def ellipse(b,c,w=3):d.ellipse(b,fill=c,outline=I,width=w)
+ def line(a,c=I,w=3):d.line(a,c,w,joint='curve')
+ # head centre, torso endpoints, far limb elbow/foot, near limb elbow/foot.
+ keys=[
+ [(62,67),(49,86),(78,85),(45,94),(35,108),(70,94),(77,109)],
+ [(70,78),(50,81),(71,97),(43,97),(31,108),(76,99),(92,110)],
+ [(84,91),(45,92),(70,98),(40,96),(27,108),(77,103),(111,109)],
+ [(94,99),(48,96),(65,101),(31,98),(20,108),(80,109),(113,109)]]
+ (x,y),(bx,by),(ex,ey),el1,end1,el2,end2=keys[k]
+ W0=[15,16,25,15,14,24][n]; H0=[13,11,10,14,13,17][n]
+ col=[W,G,J,W,D,G][n]; body=[W,D,D,D,J,D][n]
+ # Grounded contact stays at 109–113. Endpoints are individualized per species.
+ if n in (3,4,5):
+  line([(bx,by+3),el1,end1],I,12 if n==5 else 7)
+  line([(bx,by+3),el1,end1],G,6 if n==5 else 3)
+  line([(ex,ey+3),el2,end2],I,12 if n==5 else 8)
+  line([(ex,ey+3),el2,end2],J,6 if n==5 else 4)
+  ellipse((end1[0]-6,end1[1]-4,end1[0]+7,end1[1]+3),D,2)
+  shape([(bx-11,by-9),(ex+13,ey-9),(ex+12,ey+9),(bx-12,by+12)],body)
+  line([(bx-3,by-3),(bx+4,by+4),(ex+6,ey-5)],W,2)
+ else:
+  ellipse((bx-17,by-13,ex+17,min(110,ey+14)),body)
+  ellipse((end1[0]-8,101,end1[0]+9,112),G,2)
+  if n==0:
+   ellipse((bx-22,by,bx-9,by+10),W,2)
+  if n==1:
+   tip=[(25,89),(22,93),(19,97),(16,103)][k]
+   shape([(bx+6,by-6),tip,(tip[0]+11,tip[1]+10),(ex-6,ey+7),(ex+3,ey-2)],G)
+   line([(bx+7,by),(tip[0]+5,tip[1]+5)],W,2)
+  if n==2:
+   line([(bx-5,by-9),(bx+3,by),(ex-6,ey-6)],J,3)
+   line([(bx-2,by-10),(bx-6-k*4,by-21),(bx-3-k*4,by-26)],D,3)
+ exr=min(x+W0,120)
+ ellipse((x-W0,y-H0,exr,min(113,y+H0)),col)
+ if n==0:
+  ears=[[(49,59),(38,30),(43,26),(52,39),(55,61)],[(59,71),(43,48),(48,42),(58,48),(66,71)],[(68,88),(47,72),(50,65),(61,69),(76,87)],[(76,96),(49,85),(47,77),(58,78),(83,96)]]
+  shape(ears[k],W)
+  e=ears[k][2]
+  ellipse((e[0]-3,e[1]-2,e[0]+6,e[1]+4),I,1)
+ elif n==1:
+  shape([(x+12,y-4),(min(121,x+27),y+2),(x+10,y+6)],P)
+ elif n==3:
+  ellipse((x-15,y-19,x-2,y-7),I,2);ellipse((x+2,y-20,x+15,y-8),I,2)
+  shape([(bx-19,by-8),(bx-7,by-13),(bx+1,by+5),(bx-17,by+10)],P)
+  line([(bx-17,by),(bx-7,by-4)],D,2)
+ elif n==4:
+  line([(x-9,y-7),(x+10,y-10)],W,3)
+  line([(x-9,y+1),(x+10,y-2)],I,2)
+ elif n==5:
+  line([(x-13,y-5),(x+16,y-6)],W,4)
+  for j in range(3):ellipse((bx-5+j*8,by+5,bx+2+j*8,by+12),P,2)
+ expt=min(114,x+6)
+ if k<3:ellipse((expt,y-1,expt+4,y+3),R if n==1 else I,1)
+ else:line([(expt-2,y),(expt+3,y+2)],I,2)
+ return im
+
+def cast_fx(i,k):
+ im=Image.new('RGBA',(128,128));d=ImageDraw.Draw(im)
+ alpha=[88,124,162,211,255,201,150,88][k]
+ dark=(35,56,47,alpha);leaf=(119,170,111,alpha);light=(233,224,170,alpha);rust=(162,91,69,alpha)
+ def wave(p,c,w=3):d.line(p,fill=c,width=w,joint='curve')
+ def poly(p,c):d.polygon(p,fill=c);wave(p+[p[0]],dark,2)
+ def ellipse(bb,c,w=2):d.ellipse(bb,outline=c,width=w)
+ def arc(bb,l,h,c,w=2):d.arc(bb,l,h,c,w)
+ if i==0: # landing sends two real bamboo leaves away from contact
+  r=7+3*k
+  arc((64-r,91-r*.30,64+r,91+r*.30),21,336,dark,2)
+  for j in (-1,1):
+   x=64+j*(4+4*k); y=90-(k-2 if k<4 else 8-k)*5
+   poly([(x-2*j,y+6),(x+6*j,y-7),(x+15*j,y-10),(x+10*j,y+2)],leaf)
+   wave([(x-3*j,y+6),(x+12*j,y-8)],light,1)
+ elif i==1: # feather flies from beak, impact is not visible until arrival
+  x=22+12*k;y=65-2*k
+  if k<6:
+   poly([(x-14,y+7),(x-6,y-3),(x+11,y-8),(x+18,y-5),(x+5,y+3)],dark)
+   wave([(x-15,y+9),(x+14,y-6)],light,1)
+  else:
+   for j in (-1,0,1):
+    z=102+j*(5+3*(k-6));h=58+abs(j)*9+4*(k-6)
+    poly([(z,h-6),(z-3,h+2),(z,h+7),(z+4,h+2)],dark)
+ elif i==2: # distinct stone plates close around shell
+  r=[29,25,21,17,12,13,15,18][k]
+  for j,a in enumerate((205,270,335)):
+   t=math.radians(a)
+   x=64+math.cos(t)*r;y=77+math.sin(t)*r*1.08
+   poly([(x-12,y-3),(x-6,y-11),(x+9,y-9),(x+13,y+5),(x+4,y+10),(x-10,y+6)],leaf if j==1 else light)
+   wave([(x-5,y-7),(x-1,y-2),(x+5,y-3)],dark,1)
+ elif i==3: # leaf delivery opens as ring at the recipient
+  x=36+8*k;y=62-int(math.sin(k*.54)*17)
+  if k<5:poly([(x-12,y+4),(x-4,y-9),(x+7,y-8),(x+13,y-2),(x+5,y+4)],leaf)
+  else:
+   r=9+(k-5)*6;ellipse((x-r,y-r*.6,x+r,y+r*.6),leaf,3)
+   for j in range(4):
+    a=j*math.pi/2+k*.14
+    u=x+r*math.cos(a);v=y+r*.55*math.sin(a)
+    poly([(u-4,v+3),(u,v-4),(u+5,v-2),(u+1,v+4)],light)
+ elif i==4: # segmented bamboo lash follows a sweep
+  t0=210+k*12
+  for j in range(5):
+   aa=math.radians(t0+11*j);bb=math.radians(t0+11*j+9)
+   r=27+k*3
+   x,y=55+r*math.cos(aa),79+r*.7*math.sin(aa)
+   u,v=55+r*math.cos(bb),79+r*.7*math.sin(bb)
+   wave([(x,y),(u,v)],dark,7);wave([(x,y-1),(u,v-1)],leaf,3)
+  arc((19,45,105,103),t0-10,t0+58,light,1)
+ else: # two fists converge on ground, then three fan-shaped fault lines
+  if k<4:
+   for j in (-1,1):
+    x=64+j*(24-k*4);y=40+k*14
+    poly([(x-7,y-8),(x+5,y-10),(x+9,y-3),(x+5,y+6),(x-7,y+5)],light)
+  else:
+   for j in (-1,0,1):
+    r=8+6*(k-4);cx=64+j*r
+    wave([(64+j*3,86),(64+j*(5+r//3),91),(cx-2,96),(cx,99+r//3)],rust,4)
+    wave([(64+j*3,85),(64+j*(5+r//3),90),(cx-2,95),(cx,98+r//3)],light,1)
+   arc((34-k,79,94+k,108),14,167,dark,2)
+ return im
+
 def main():
  for bs in range(2):
   im=Image.new('RGBA',(1024,1536))
@@ -112,9 +228,8 @@ def main():
     for k in range(8):im.paste(pose(bs*3+i,row,k),(k*128,(i*4+row)*128))
   im.save(OUT/f'cast01_{"ab"[bs]}.png',optimize=True)
  im=Image.new('RGBA',(1024,768))
- refs=[('fx_sword',2),('fx_paper',0),('fx_puppet',0),('world_fx',3),('fx_puppet',1),('fx_body',3)]
- for i,(g,r) in enumerate(refs):
-  for k in range(8):im.paste(frame(g,r,k),(k*128,i*128))
+ for i in range(6):
+  for k in range(8):im.paste(cast_fx(i,k),(k*128,i*128))
  im.save(OUT/'cast01_fx.png',optimize=True)
  meta=[{'id':f'C{i+1:02}','name':names[i],'skillId':f'K{i+1:02}','skill':skills[i],'durationMs':p[0],'releaseMs':p[0]//2,'emitter':list(p[1:]),'pivot':[64,64 if i==1 else 112],'sheet':f'cast01_{"ab"[i//3]}','moveRow':4*(i%3),'attackRow':4*(i%3)+1,'hurtRow':4*(i%3)+2,'specialRow':4*(i%3)+3,'fxRow':i} for i,p in enumerate(notes)]
  (OUT/'cast01_manifest.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n')
