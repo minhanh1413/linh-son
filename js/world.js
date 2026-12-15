@@ -89,8 +89,9 @@ const clock=t=>`<span data-end="${t}">${time(t-now())}</span>`
 function note(s){clearTimeout(toastId);$('notice').textContent=s;$('notice').hidden=false;toastId=setTimeout(()=>$('notice').hidden=true,2800)}
 function save(){try{localStorage.setItem(key,JSON.stringify(p))}catch{broken=true}}
 function log(s){p.log.unshift(s);p.log.length=Math.min(12,p.log.length);note(s)}
-function modal(name,html){$('shade').hidden=false;$('popup').innerHTML=btn('close','×','x')+html}
-function close(){$('shade').hidden=true}
+let stagedBackup=null,backupSeq=0;
+function modal(name,html){if(name!=='restore'){stagedBackup=null;backupSeq++}$('shade').hidden=false;$('popup').innerHTML=btn('close','×','x')+html}
+function close(){stagedBackup=null;backupSeq++;$('shade').hidden=true}
 function gain(n){p.xp=Math.min(need(),p.xp+n)}
 function grow(i){return [10,30,60,90,120,150,40,60,90,120,150,180][i]*minute}
 function advance(t=now()){
@@ -318,8 +319,51 @@ function patrolBoard(){
    (p.lv<h.level?'Mở ở Luyện Khí '+h.level:p.huntWins[h.id]?'Đã thắng':'Thắng đầu +'+h.bonus+' thạch')+
    (gearAPI?.find(h.id)&&!p.huntWins[h.id]?' · '+gearAPI.find(h.id).name:'')+'</small></span>','listrow patrol-row',p.lv<h.level)).join(''));
 }
+const backupAPI=window.LinhWorldBackup;
+function backupPanel(){
+ modal('backup',title('Sao lưu Thiên Địa','Tệp JSON chỉ lưu vào thiết bị')+
+  '<p>Giữ cảnh giới, công pháp, túi đồ, dược viên, luyện đan và tiến độ dị thú. Không chứa GPS, dấu bản đồ hay tiến độ Thí Luyện Tháp.</p>'+
+  btn('backup-download','Tải bản sao','solid')+btn('backup-pick','Chọn tệp để khôi phục','plain',playing||!!next||tower));
+}
+function downloadBackup(){
+ try{
+  if(!backupAPI)return;
+  const url=URL.createObjectURL(new Blob([backupAPI.encode(p)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='linh-son-thien-dia-'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+ }catch{note('Chưa tạo được bản sao hợp lệ')}
+}
+function chooseBackup(){
+ if(!backupAPI||playing||next||tower)return;
+ const input=document.createElement('input'),seq=++backupSeq;
+ input.type='file';input.accept='.json,application/json';
+ input.onchange=async()=>{
+  try{
+   const file=input.files?.[0];if(!file)return;
+   if(file.size>backupAPI.MAX_BYTES)throw Error('size');
+   const data=backupAPI.decode(await file.text());
+   if(seq!==backupSeq||playing||next||tower||$('shade').hidden)return;
+   stagedBackup=data;
+   modal('restore',title('Khôi phục Thiên Địa','Kiểm tra trước khi thay tiến độ')+
+    line('Cảnh giới','Cấp '+p.lv+' → '+data.lv)+line('Linh thạch',p.gold+' → '+data.gold)+
+    line('Dị thú đã thắng',Object.keys(data.huntWins).length)+
+    '<p>Sẽ thay tiến độ Thiên Địa hiện tại. Cài đặt GPS và vị trí động phủ trên thiết bị này giữ nguyên. Trận đang chạy và lịch Auto không được nhập.</p>'+
+    btn('backup-download','Tải bản sao tiến độ hiện tại','plain')+btn('backup-apply','Xác nhận thay tiến độ','solid')+btn('backup','Huỷ','plain'));
+  }catch{if(seq===backupSeq)note('Tệp sai định dạng, sai phiên bản hoặc bị hỏng')}
+ };
+ input.click();
+}
+function restoreBackup(){
+ if(!stagedBackup||playing||next||tower)return;
+ const stamp=now(),data=stagedBackup;
+ const changed={...p,...data,auto:false,farm:null,training:true,last:stamp,dewTime:Math.min(stamp,data.dewTime),lastBattle:null,log:[],history:[],wins:{}};
+ // Do not replace live progress unless browser storage accepted the validated file.
+ try{localStorage.setItem(key,JSON.stringify(changed))}catch{return note('Trình duyệt không lưu được, tiến độ hiện tại giữ nguyên')}
+ p=changed;stagedBackup=null;broken=false;
+ bagFilter=-1;seed=0;branch=0;populate();go(2);note('Đã khôi phục tiến độ Thiên Địa');
+}
 function settings(){
- modal('settings',title('Thiết lập',broken?'Không thể lưu trên trình duyệt này':'Tiến độ lưu trên thiết bị này')+['collect','salvage','quiet','low'].map((k,i)=>btn('option:'+i,['Tự nhặt gần mình','Phân giải đồ yếu mới nhặt','Giảm chuyển động','Tiết kiệm pin'][i]+' · '+(p[k]?'Bật':'Tắt'),'plain')).join('')+btn('gps','Cập nhật GPS','plain')+(real?btn('nogps','Tắt GPS','plain'):'')+btn('relocate','Đặt lại động phủ tại đây','plain',!p.home)+btn('journal','Nhật ký thu hoạch','plain')+(huntAPI?btn('patrol','Tuần tra dị thú','plain'):'')+(!showTraining&&!tower&&!playing&&!next?btn('tower','Thí Luyện Tháp','plain')+p.history.filter(f=>!f.boss||f.story).map(f=>btn('known:'+p.history.indexOf(f),art(f.story?27:28,36)+f.name+' · Auto','listrow')).join(''):'')+'<p><a href="animation-preview.html" target="_blank" rel="noopener">Sân duyệt hoạt ảnh</a></p>')
+ modal('settings',title('Thiết lập',broken?'Không thể lưu trên trình duyệt này':'Tiến độ lưu trên thiết bị này')+['collect','salvage','quiet','low'].map((k,i)=>btn('option:'+i,['Tự nhặt gần mình','Phân giải đồ yếu mới nhặt','Giảm chuyển động','Tiết kiệm pin'][i]+' · '+(p[k]?'Bật':'Tắt'),'plain')).join('')+btn('gps','Cập nhật GPS','plain')+(real?btn('nogps','Tắt GPS','plain'):'')+btn('relocate','Đặt lại động phủ tại đây','plain',!p.home)+btn('journal','Nhật ký thu hoạch','plain')+(backupAPI?btn('backup','Sao lưu Thiên Địa','plain'):'')+(huntAPI?btn('patrol','Tuần tra dị thú','plain'):'')+(!showTraining&&!tower&&!playing&&!next?btn('tower','Thí Luyện Tháp','plain')+p.history.filter(f=>!f.boss||f.story).map(f=>btn('known:'+p.history.indexOf(f),art(f.story?27:28,36)+f.name+' · Auto','listrow')).join(''):'')+'<p><a href="animation-preview.html" target="_blank" rel="noopener">Sân duyệt hoạt ảnh</a></p>')
 }
 function garden(){
  return title('Dược viên','Chọn hạt rồi chạm ô đất trống')+`<div class="strip">${herbs.map((n,i)=>btn('seed:'+i,itemArt(6+i,36)+p.seeds[i],seed===i?'chosen':'')).join('')}</div>`+line(herbs[seed],time(grow(seed)))+`<div class="plots">${p.plants.map((g,i)=>btn('plot:'+i,g?art(g.end-now()>grow(g.id)*.6?24:12+g.id,54)+(g.end<=now()?'Thu hoạch':clock(g.end)):art(25)+'Trồng',g&&g.end<=now()?'ripe':'')).join('')}</div>`+line('Lục dịch · −2 giờ',p.dew+' / '+(5+rank()))+btn('harvest','Thu hoạch tất cả','plain')+btn('plant','Gieo ô trống','plain')+btn('expand','Thêm 3 ô · 120 thạch','plain',p.gold<120||p.plants.length>=15)
@@ -473,6 +517,10 @@ function act(cmd){
  case 'battle-report':return showBattleReport()
  case 'journal':return modal('journal',title('Thu hoạch',p.runs+' lượt thắng')+(p.lastBattle?btn('battle-report','Xem kết quả trận gần nhất','plain'):'')+p.log.map(s=>'<p>'+s+'</p>').join(''))
  case 'settings':return settings()
+ case 'backup':return backupPanel()
+ case 'backup-download':return downloadBackup()
+ case 'backup-pick':return chooseBackup()
+ case 'backup-apply':return restoreBackup()
  case 'option':{
   const k=['collect','salvage','quiet','low'][i];p[k]=!p[k];settings();break
  }
