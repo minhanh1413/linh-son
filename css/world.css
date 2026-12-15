@@ -152,3 +152,8 @@ body{background:#e2e6e0;color:#233930}
 #fieldBar #fieldCombo[hidden]{display:none} #fieldBar #fieldCombo:not([hidden]){font-size:11px;font-weight:800;border:1px solid var(--jade);width:36px;height:36px;margin:0 3px;color:var(--jade)} #fieldBar #fieldCombo:disabled{opacity:.58} #fieldBar #fieldCombo:enabled{background:var(--jade);color:white}
 
 .item-sprite{display:inline-block;vertical-align:middle;width:var(--s);height:var(--s);background-image:url(../assets/sprites/items.png);background-size:calc(var(--s)*6) auto;background-repeat:no-repeat;flex:none}
+#realm #kit .hunt-nav{margin-left:6px;border-left:1px solid var(--rule);font-weight:700}
+#realm #popup .patrol-row{text-align:left;gap:7px}
+#realm #popup .patrol-row>span{min-width:0}
+#realm #popup .patrol-row .actor{flex:none}
+#realm #popup .patrol-row small{display:block;margin:2px 0 0}
