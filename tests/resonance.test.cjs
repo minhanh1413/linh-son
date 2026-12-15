@@ -12,7 +12,7 @@ assert(!rules.takeImpact(p,1.319)); assert(rules.takeImpact(p,1.32)); assert(!ru
 const context=vm.createContext({console,print:console.log,readFile:(p,enc)=>enc==='binary'?new Uint8Array(fs.readFileSync(p)):fs.readFileSync(p,'utf8')});
 context.load=p=>vm.runInContext(fs.readFileSync(p,'utf8'),context,{filename:p});
 const pre=fs.readFileSync('tests/smoke.js','utf8').split("load('js/game.js')")[0];
-vm.runInContext(pre,context);context.load('js/resonance.js');context.load('js/animation.js');context.load('js/combo-skill-catalog.js');
+vm.runInContext(pre,context);context.load('js/resonance.js');context.load('js/animation.js');context.load('js/combo-skill-catalog.js');context.load('js/cast-preview-catalog.js');context.load('js/hunts.js');
 const engine=fs.readFileSync('js/game.js','utf8');
 const end=engine.lastIndexOf('Promise.all(pics.map');
 assert(end>0);
@@ -39,11 +39,44 @@ window._resonanceTests=()=>{
  check(outside.h===999,'outside hit zone');
  tickResonance(1);check(hitTarget.h===hp,'no duplicate impact');
  check(s.fx.some(f=>f.resonanceClip?.id==='LS-COMB-001'),'atlas attached to cast');
- start();check(!S.resonance.used&&!S.resonance.pending,'next wave resets token');
+ s.m=[];s.left=0;s.resonance.meter=35;
+ s.resonance.pending={...q,at:s.t+10,applied:false};
+ update(.01);
+ check(s.w===2&&s.cleared===1&&s.m.length===1,'field wave advances without restart');
+ check(!s.resonance.used&&!s.resonance.pending,'seamless field wave rearms and clears old impact');
+ check(s.resonance.meter===35,'rearm keeps earned charge');
+ s.resonance.used=true;
+ start();check(!S.resonance.used&&!S.resonance.pending,'normal wave start also rearms');
  window.fieldEngine.run({...field,resonance:'LS-COMB-049'},skills,learn);
  check(!S.resonance,'wrong group cleanly rejected');
  reset();check(!resonanceStatus(),'leave clears state');
+ const hunts=window.LinhHunts;
+ check(hunts.catalog.length===6&&!hunts.encounter('C06',11)&&!hunts.encounter('BAD',30),'hunt catalog and gate');
+ for(const h of hunts.catalog){
+  window.fieldEngine.run({...field,hunt:h.id,resonance:''},skills,learn);
+  check(S.hunt===h&&window.fieldEngine.totalWaves()===3,'select real hunt '+h.id);
+  spawnEnemy();const m=S.m[0];
+  check(m.hunt===h&&!m.elite,'opening guardian');
+  S.m=[m];S.pets=[];m.y=home.y-20;m.x=home.x;m.cd=0;
+  enemiesMove(.001);const hit=m.swing;
+  check(hit?.duration===h.durationMs/1000&&hit.target===home,'guardian windup '+h.id);
+  const hp=S.hp;enemiesMove(h.releaseMs/1000-.001);
+  check(S.hp===hp&&!hit.fired,'no damage in anticipation '+h.id);
+  enemiesMove(.002);check(S.hp<hp&&hit.fired,'damage at release '+h.id);
+  check(h.id!=='C03'||m.plateUntil>S.t,'turtle armors on release');
+  const hpAfter=S.hp;enemiesMove(.03);check(S.hp===hpAfter,'no duplicate strike');
+  S.huntArt={body:{},fx:{}};unit(m,false);unit(m,false,.39);S.huntArt=null;
+  window.journey={finish(win){check(win,'patrol settles as win');}};
+  for(let w=2;w<=3;w++){
+   S.m=[];S.left=0;S.dead=[];S.blades=[];update(.01);
+   check(S.w===w&&S.m[0]?.hunt===h&&S.m[0]?.elite===(w===3),'guardian and designated elite '+w);
+  }
+  S.m=[];S.left=0;S.dead=[];S.blades=[];update(.01);
+  check(S.mode==='won'&&S.cleared===3,'patrol stops after three');
+ }
+ window.fieldEngine.run(field,skills,learn);
+ check(!S.hunt&&window.fieldEngine.totalWaves()===5,'normal field unmodified');
 };
 })();`,context,{filename:'js/game.js'});
 vm.runInContext('window._resonanceTests()',context);
-console.log('50 compatible arts; 6 pair rules; cast gate, real damage, phase and reset verified');
+console.log('50 compatible arts; 6 pair rules; cast gate, phase/rearm; six distinct patrols with three waves and timed strikes verified');
