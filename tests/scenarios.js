@@ -126,3 +126,19 @@ S.t=4.01;hurt(home,20);assert(S.hp===280,'ward expired');
 start();assert(S.charge&&!S.ward,'next wave reset');
 castSeal(2);assert(S.charge,'empty cast');
 print('seal timing, interrupt, ward, auto and reset OK');
+// Field transitions are independent of the old rest screen.
+reset();S.field={scale:1,boss:true,lord:0,power:1};S.l=[2,0,0,0];start()
+const origin=S.hero
+S.left=0;S.dead=[{age:0}];S.hero.x=240
+update(.01)
+assert(S.w===2&&S.mode==='play'&&S.m.length===1&&S.dead.length&&S.hero===origin&&S.hero.x===240,'continuous field')
+S.m=[];S.left=0;S.w=4;start();S.spawn=99;S.autoSeal=false;S.hp=0
+mob(0,0,true);const duelBoss=S.m[0];duelBoss.y=150;duelBoss.x=270
+update(.02)
+assert(S.duel&&S.hero.y<510&&S.mode==='play','pursuit without shrine')
+const lifeBefore=S.life
+duelBoss.wind=.005;enemiesMove(.01)
+assert(S.life<lifeBefore&&S.hp===0,'boss hits hero directly')
+S.hero.y=180;duelBoss.cd=0;duelBoss.swing=null;enemiesMove(.01)
+assert(duelBoss.swing.target===S.hero,'boss targets hero')
+print('Seamless field transition, pursuit, duel target and damage OK')

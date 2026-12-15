@@ -40,7 +40,7 @@ function mob(a,r,b=false,type=0){let h=(16+S.w*4+S.w*S.w*(.95+S.w*.065))*(1+max(
 function start(resuming=false){
  while(S.offers.length)autoPick();
  S.leech=9;S.timers={1:3,7:5,3:2,4:3,6:2};S.banner=0;S.spark=false;S.soulTrail=[];S.zones=[];S.darts=[];S.beast=[];S.baseKills=0;
- syncBuild();S.charge=true;S.ward=0;S.blockUntil=0;S.rest=0;S.w++;S.mode='play';S.left=min(128,8+S.w*3);S.spawn=0;if(!resuming)S.hp=min(300,S.hp+(S.w>1&&S.w%5===1?50:18));S.pets=[];S.p=[];S.fx=[];S.fires=[];S.m=[];S.cd=[.55,.25];S.attack=-1;S.hero={x:270,y:510};S.at=-3;S.pending=0;S.run=false;S.act=5;S.at=S.l[2]?0:-3;
+ syncBuild();S.charge=true;S.ward=0;S.blockUntil=0;S.rest=0;S.w++;S.duel=!lab&&(!!S.field?.boss||S.w%5===0);S.mode='play';S.left=min(128,8+S.w*3);S.spawn=0;if(!resuming)S.hp=min(300,S.hp+(S.w>1&&S.w%5===1?50:18));S.pets=[];S.p=[];S.fx=[];S.fires=[];S.m=[];S.cd=[.55,.25];S.attack=-1;S.hero={x:270,y:510};S.at=-3;S.pending=0;S.run=false;S.act=5;S.at=S.l[2]?0:-3;
 S.dead=[];S.blasts=[];S.loot=[];S.birds=[];S.giant=null;
  S.rounds=0;S.casts=0;S.nextGreat=0;S.bird=.9;S.pulse=.6;S.immune=0;S.saved=false;
  if(!resuming)heal(22);S.hero.h=1;S.flash=0;
@@ -122,7 +122,7 @@ function buy(i){
 function use(type){
  if(!S||S.mode==='won'||S.mode==='lost')return;
  if(type==='pill'&&S.pill&&S.life<lifeMax()){S.pill--;heal(80);fx(S.hero,45,105,.65)}
- if(type==='pot'&&S.pot&&S.hp<300){S.pot--;S.hp=min(300,S.hp+65);fx(home,45,119,.65)}
+ if(type==='pot'&&!S.duel&&S.pot&&S.hp<300){S.pot--;S.hp=min(300,S.hp+65);fx(home,45,119,.65)}
  if(S.mode==='rest')checkpoint();
  side(true)
 }
@@ -293,6 +293,8 @@ function heroDamage(m,damage){
 }
 
 function ui(){side(true);
+ $('game').parentElement?.classList.toggle('duel',!!S.duel)
+
  $('game').className=paused?'frozen':'';
  $('pause').title=paused?'Tiếp tục':'Tạm dừng';
  $('pause').setAttribute?.('aria-label',$('pause').title);
@@ -445,6 +447,7 @@ function advance(unit,dt,onHit){
  return true;
 }
 function hurt(p,damage,split=false,practiceKO=false){
+ if(S.duel&&p===home)return;
  if(!(practiceKO&&lab&&p!==home)&&shielded(p))return;
  if(p===home){
   if(!lab)S.hp=max(0,S.hp-Math.ceil(damage*(fate(8)?.7:1)));
@@ -494,7 +497,7 @@ function shielded(target){
 }
 function castSeal(kind){
  if(!S||S.mode!=='play'||drawer||viewing||paused||!S.charge)return;
- const enemies=near(home).filter(e=>e.y>50).sort((a,b)=>Number(!!b.b)-Number(!!a.b));
+ const enemies=near(S.duel?S.hero:home).filter(e=>e.y>50).sort((a,b)=>Number(!!b.b)-Number(!!a.b));
  if(kind===2&&!enemies.length)return;
  S.charge=false;
  if(kind===3)S.ward=S.t+4;
@@ -558,10 +561,11 @@ function bossSpell(e,dt){
    for(const dx of [-78,78])addMinion(e,6,dx);
    e.h=min(e.max,e.h+e.max*.18);fx(e,45,140,.65)
   }else if(e.lord===2){
-   mist(S.hero,95);mist(home,95);
+   mist(S.hero,95);if(!S.duel)mist(home,95);
    for(const dx of [-62,62])addMinion(e,5,dx);
   }else{
-   stamp(home);hurt(home,25+min(40,S.w));
+   if(!S.duel){stamp(home);hurt(home,25+min(40,S.w))}
+   else if(e.lord===0){stamp(S.hero);heroDamage(e,25+min(40,S.w))}
    if(e.lord===3){stamp(S.hero);heroDamage(e,e.phase?42:24)}
   }
  }
@@ -601,7 +605,7 @@ function killSkill(e){
 function detonate(e){
  if(e.boom)return;e.boom=true;fx(e,27,183,.5);
  if(dist(e,S.hero)<88)heroDamage(e,13+floor(S.w*.6));
- if(dist(e,home)<88)hurt(home,14);
+ if(!S.duel&&dist(e,home)<88)hurt(home,14);
  for(const p of S.pets)if(p.h>0&&dist(e,p)<88)hurt(p,28)
 }
 function deal(e,v,source=0){
@@ -635,7 +639,7 @@ function interactions(dt,targets){
   if((z.t-=dt)<=0){
    z.t=.8;
    if(dist(z,h)<z.r)heroDamage(null,6);
-   if(dist(z,home)<z.r)hurt(home,5);
+   if(!s.duel&&dist(z,home)<z.r)hurt(home,5);
    for(const p of s.pets)if(p.h>0&&dist(z,p)<z.r)hurt(p,10)
   }return(z.d-=dt)>0
  });
@@ -646,7 +650,7 @@ function interactions(dt,targets){
  s.soulTrail=s.soulTrail.filter(a=>{a.t+=dt;return !travel(a,h,dt*430)&&a.t<2});
  const due=(i,t)=>{if(s.t<(s.timers[i]||0))return false;s.timers[i]=s.t+t;return true};
  if(power(1)&&due(1,10)){s.ward=max(s.ward,s.t+1+.25*power(1));fx(h,43,110,.6)}
- if(power(7)&&due(7,5)){heal(5*power(7));s.hp=min(300,s.hp+5*power(7));fx(h,45,98,.6);fx(home,45,98,.6)}
+ if(power(7)&&due(7,5)){heal(5*power(7));fx(h,45,98,.6);if(!s.duel){s.hp=min(300,s.hp+5*power(7));fx(home,45,98,.6)}}
  if(focus){
   if(power(2)&&s.souls>=6){
    s.souls-=6;fx(focus,33,210,.4);for(const e of targets)if(dist(e,focus)<110)deal(e,100*power(2),5)
@@ -690,10 +694,10 @@ function extraDraw(s,t){
  if(link(1))for(const p of s.pets)if(p.h>0)tile(9,0,floor(t*12)%6,p.x+48*cos(s.t*4),p.y+41*sin(s.t*4),43,false,s.t*4);
  if(link(4))for(let i=0;i<5;i++)tile(6,3,floor(t*14+i)%6,s.hero.x+80*cos(t*2+i*tau/5),s.hero.y+59*sin(t*2+i*tau/5),45,false,0,.78);
  if(s.banner>0&&s.bossTitle)label(s.bossTitle,270,172,'#ffe7b4',22);
- if(s.hp<170){
+ if(!s.duel&&s.hp<170){
   ctx.strokeStyle='#473427';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(266,642);ctx.lineTo(279,664);ctx.lineTo(266,669);ctx.lineTo(272,691);ctx.stroke()
  }
- if(s.hp<=0)sealTile(1,clamp((clock-s.end)*1.4,0,1),home.x,home.y,170)
+ if(!s.duel&&s.hp<=0)sealTile(1,clamp((clock-s.end)*1.4,0,1),home.x,home.y,170)
 }
 
 function autoCast(){
@@ -724,12 +728,12 @@ function enemiesMove(dt){
     if(target===s.hero)heroDamage(e,e.b?35:7+floor(s.w*.5));else hurt(target,target===home?(e.b?42:e.type===11?36:e.type===8?17:9):([15,25,14,69][e.type]||18)+s.w);
    }
   }))continue;
-  let target=home,best=dist(e,home);
-  if(e.type!==11&&e.type!==8)for(const p of s.pets)if(p.h>0&&p.spawn<=0){
+  let target=s.duel?s.hero:home,best=dist(e,target);
+  if(!(s.duel&&e.b)&&e.type!==11&&e.type!==8)for(const p of s.pets)if(p.h>0&&p.spawn<=0){
    const d=dist(e,p);if(d<best+20&&d<115){best=d;target=p}
   }
   if(e.y>57&&![2,8,11].includes(e.type)&&dist(e,s.hero)<min(best,100)){target=s.hero;best=dist(e,target)}
-  e.flip=target.x<e.x;e.walk=best>reach;
+  e.flip=target.x<e.x;e.walk=best>reach||(s.duel&&e.y<(e.b?86:56));
   if(e.walk&&!(e.type===7&&e.y>265))travel(e,target,e.v*dt*(e.slow>s.t?.6:1));
   else if(!e.walk&&e.cd<=0){strike(e,target,[.53,.68,.48,.94][e.type]||.64,e.type===1?.68:.52);e.cd=e.b?1.55:.99}
  }
@@ -775,16 +779,21 @@ function update(dt){
  }
  if(s.field){
   if(s.life<lifeMax()*.3&&s.pill){s.pill--;heal(80);fx(s.hero,45,110,.5)}
-  if(s.hp<95&&s.pot){s.pot--;s.hp=min(300,s.hp+65);fx(home,45,110,.5)}
+  if(!s.duel&&s.hp<95&&s.pot){s.pot--;s.hp=min(300,s.hp+65);fx(home,45,110,.5)}
  }
  autoCast();enemiesMove(dt);
- let targets=near(home).filter(m=>m.y>55),e=targets[0],hero=s.hero;
+ const hero=s.hero,targets=near(s.duel?hero:home).filter(m=>m.y>55)
+ if(s.duel)targets.sort((a,b)=>Number(b.b)-Number(a.b))
+ const e=targets[0]
  s.cd[0]-=dt;s.cd[1]-=dt;s.run=false;
  interactions(dt,targets);extras(dt,targets);puppets(dt,targets);swords(dt,targets);
  if(e){
   if(s.t-s.at>.42)s.face=e.x<hero.x?-1:1;
-  if(k===1&&s.t-s.at>.34&&dist(hero,e)>61){
-   s.run=true;travel(hero,e,260*dt);hero.y=max(135,hero.y)
+  const range=k===1?61:165
+  if((k===1||s.duel)&&s.t-s.at>.34&&dist(hero,e)>range){
+   const before=hero.y,beforeX=hero.x
+   travel(hero,e,min(260*dt,dist(hero,e)-range));hero.y=max(s.duel?124:135,hero.y)
+   s.run=hero.y!==before||hero.x!==beforeX
   }
   if(k===1&&s.cd[0]<=0&&dist(hero,e)<91&&s.t-s.at>.43){
    s.act=2;s.at=s.t;s.cd[0]=.57*h*(1-.07*rank(2));s.pending=s.t+.207;
@@ -823,10 +832,25 @@ function update(dt){
   return(z.d-=dt)>0;
  });
  s.fx=s.fx.filter(z=>(z.t+=dt)<z.d);s.dead=s.dead.filter(z=>(z.age+=dt)<.68);s.m=s.m.filter(m=>m.h>0);
- if(s.hp<=0||s.life<=0||(!s.left&&!s.m.length&&!s.dead.length&&s.blades.every(b=>b.phase==='orbit'))){
-  s.end=clock;s.loot.forEach(collect);s.loot=[];s.mode=s.hp<=0||s.life<=0?'lost':s.w===(s.field?5:20)&&!s.endless?'won':'rest';
+ const lost=s.life<=0||(!s.duel&&s.hp<=0)
+ if(!lost&&s.field&&s.w<5&&!s.left&&!s.m.length){
+  // Keep the same simulation clock, hero, returning swords, loot and death frames.
+  s.cleared=s.w;s.w++;s.duel=!!s.field.boss||s.w===5
+  s.charge=true;s.saved=false;s.ward=0;s.blockUntil=0
+  s.zones=[];s.darts=[];s.fires=[];s.p=[];s.blasts=[]
+  heal(22);if(!s.duel)s.hp=min(300,s.hp+18)
+  for(const pet of s.pets){
+   pet.max+=12;pet.h=pet.max;pet.swing=null;pet.revive=0;pet.cd=.38
+  }
+  s.left=8+s.w*3
+  spawnEnemy();s.left--;s.spawn=max(.24,.59-s.w*.019)
+  const first=s.m[0];first.y=72;first.spawn=.3
+  ui();return
+ }
+ if(lost||(!s.left&&!s.m.length&&!s.dead.length&&s.blades.every(b=>b.phase==='orbit'))){
+  s.end=clock;s.loot.forEach(collect);s.loot=[];s.mode=lost?'lost':s.w===(s.field?5:20)&&!s.endless?'won':'rest';
  if(s.mode!=='lost')s.cleared=s.w;
- if(s.mode==='rest'){s.zones=[];s.darts=[];s.fires=[];s.p=[];s.rest=s.field?1:2.3;if(!s.field)rewardWave();checkpoint();if(!s.offers.length)toast(s.qi>=100?'Đủ 100 khí · Chạm biểu tượng núi':'Qua đợt '+s.w+' · Tiếp theo đợt '+(s.w+1))}
+ if(s.mode==='rest'){s.zones=[];s.darts=[];s.fires=[];s.p=[];s.rest=0;rewardWave();checkpoint()}
  else settle();
  ui();
  }
@@ -932,7 +956,7 @@ if(!meta.quiet)for(let i=0;i<20;i++){
  oval(x+sin(t+i)*12,y,s.map?2:4,1.6,s.map?'#ffffffbc':'#67824277')
 }
 }
-oval(270,712,56,11,'#3c392c49');if(s.hp>0)sprite(21,270,662,127,0);
+if(!s.duel){oval(270,712,56,11,'#3c392c49');if(s.hp>0)sprite(21,270,662,127,0)}
 for(const z of s.fires){
  oval(z.x,z.y,78,30,'#cd571031');
  for(let i=-1;i<=1;i++)tile(6,3,(floor(t*12)+i+6)%6,z.x+i*43,z.y,88,false,0,.85);
@@ -943,8 +967,8 @@ for(const m of s.m)if(m.wind>0){
   for(const dx of [-78,78])battleTile(0,progress,clamp(m.x+dx,35,505),m.y,80,5)
  }else{
   const diameter=m.lord===2?190:149
-  sealTile(0,progress,home.x,home.y,diameter)
-  if(m.lord===2||m.lord===3)sealTile(0,progress,s.hero.x,s.hero.y,diameter)
+  if(!s.duel)sealTile(0,progress,home.x,home.y,diameter)
+  if(s.duel||m.lord===2||m.lord===3)sealTile(0,progress,s.hero.x,s.hero.y,diameter)
  }
  sealTile(0,progress,m.x,m.y-69,45)
 }
@@ -962,7 +986,7 @@ const hero=s.hero,H=s.mode==='choose'&&!s.w?120:89;
 oval(hero.x,hero.y+H*.39,H*.29,7,'#5a9f5377');
 if(gear(7))tile(16,row,floor(fr/2),hero.x,hero.y,H*1.14,s.face<0,0,s.flash>0?.58:1);
 else tile(gear(5)||max(...s.l)>=4?8:0,row+(s.face<0?8:0),fr,hero.x,hero.y,H,false,0,s.flash>0?.58:1);
-if(s.mode==='play'&&s.ward>s.t)for(const a of [hero,home,...s.pets.filter(p=>p.h>0)])sealTile(3,(s.t*1.6)%1,a.x,a.y,a===home?136:112);
+if(s.mode==='play'&&s.ward>s.t)for(const a of [hero,...(s.duel?[]:[home]),...s.pets.filter(p=>p.h>0)])sealTile(3,(s.t*1.6)%1,a.x,a.y,a===home?136:112);
 for(const b of s.blades)if(b.depth>=0)blade(b);
 if(s.giant){
  const g=s.giant;tile(9,1,floor(t*14)%6,g.x,g.y,148*min(1,g.t*3),false,g.t<.48?0:atan2(g.ty-g.y,g.tx-g.x)+PI/2)
@@ -1027,7 +1051,7 @@ function resumeRun(){
  const snap=meta.save;openPane('');S=fresh();
  for(const k of savedKeys)S[k]=JSON.parse(JSON.stringify(snap[k]));
  tab=clamp(snap.tab|0,0,3);paused=false;
- if(snap.resting){S.mode='rest';S.rest=S.offers.length?9:2.3;S.hero={x:270,y:510};S.end=clock;ui();renderDraft()}
+ if(snap.resting){S.duel=S.w%5===0;S.mode='rest';S.rest=S.offers.length?9:2.3;S.hero={x:270,y:510};S.end=clock;ui();renderDraft()}
  else {S.w--;start(true)}
 }
 function settle(){
@@ -1090,7 +1114,7 @@ function take(n,slot=-1){
   if(slot!==-2&&(slot>=0||!s.relics[i]||s.relics[i].tier<=o.tier))s.relics[i]={id:o.id,tier:o.tier}
   else s.money+=24
  }
- s.offers.shift();replaceIndex=-1;syncBuild();refine();sound('buy');s.rest=s.offers.length?8:1.6;
+ s.offers.shift();replaceIndex=-1;syncBuild();refine();sound('buy');s.rest=s.offers.length?8:0;
  renderDraft();side(true);checkpoint()
 }
 function refine(){

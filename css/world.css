@@ -68,7 +68,7 @@ body{background:#e2e6e0;color:#233930}
 #realm .listrow small{margin:auto 0 auto auto}
 #realm .yard,#realm .plots,#realm .tree,#realm .pockets{display:grid;gap:8px;grid-template-columns:repeat(3,1fr);margin:18px auto}
 #realm .yard{grid-template-columns:1fr 1fr;gap:10px;background:radial-gradient(ellipse,#f8f7ec66,transparent)}
-.yard button:first-child{grid-column:span 2}
+.yard button:first-child:nth-last-child(5){grid-column:span 2}
 .yard b{display:inline-block;font:600 14px Georgia,serif;border-bottom:1px solid var(--jade)}
 .yard button:hover i{translate:0 -4px}
 #realm .strip{overflow:auto;justify-content:start}
@@ -146,3 +146,5 @@ body{background:#e2e6e0;color:#233930}
 #realm.battle #notice{bottom:calc(84px + env(safe-area-inset-bottom))}
 #realm:is(.calm,.eco) :is(main,#fieldBar,#atlas,#atlas:after,#points,#crown,#routes,#ticker,.dock,.location){animation:none;transition:none}
 @media(prefers-reduced-motion:reduce){#realm *,#realm #atlas:after{transition:none!important}}
+#realm main.duel .health{grid-template-columns:1fr}
+#realm main.duel :is(.health>span:nth-child(2),.health>.gauge:last-child,#pot){display:none}
