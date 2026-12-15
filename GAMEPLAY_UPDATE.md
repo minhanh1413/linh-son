@@ -21,3 +21,9 @@ Bản tích hợp trên main tiếp nối combat trên bản đồ, không thay 
 - Khi thắng lần đầu, mỗi dị thú gửi một pháp bảo riêng vào **Túi đồ → Hòm dị thú**. Túi đầy thì món nằm nguyên trong hòm, không bị đổi thành quặng. Tiến độ đã thắng trước bản này cũng nhận được món tương ứng một lần.
 - Các món cũ giữ nguyên cộng sát thương. Pháp bảo dị thú có thêm hiệu ứng theo ô: phi kiếm +6 điểm % chí mạng, hộ phù giảm 8% sát thương lên Hàn Lập, pháp ấn giúp Liên kích tích nhanh hơn 25%. Chỉ áp dụng trong chiến đấu trên bản đồ, không đổi Thí Luyện Tháp.
 - Túi có bộ lọc theo ô, so món đang mặc, khoá giữ đồ và xác nhận phân giải. Mặc nhanh không tự bỏ trang bị đã khoá hoặc pháp bảo đang mặc. Không thể rã pháp bảo dị thú.
+
+## Sao lưu khi đổi trình duyệt hoặc địa chỉ web
+
+Vào **Thiết lập → Sao lưu Thiên Địa** để tải JSON và mở tệp đó ở bản game khác. Có bước xem cấp, thạch và tiến độ dị thú trước khi xác nhận thay thế. Tệp giữ đồ, cảnh giới, công pháp, dược viên và mẻ luyện đan; không chứa tọa độ, lịch sử vị trí hay tiến độ Thí Luyện Tháp. Động phủ trên máy đích giữ nguyên vị trí, hoặc khai mở lại nếu máy đó chưa có. Toàn bộ thao tác chạy trên trình duyệt, không gửi tệp lên máy chủ. Trận đang chạy, nhật ký, điểm Auto và dấu bản đồ không được nhập.
+
+Nếu trình duyệt từ chối ghi tiến độ, bản hiện tại giữ nguyên. Test world kiểm tra vòng tải/đọc, tệp hỏng, dữ liệu ngoài phạm vi, xác nhận trước khi ghi và lỗi hết dung lượng.
