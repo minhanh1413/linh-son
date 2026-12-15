@@ -280,7 +280,7 @@ function heroDamage(m,damage){
   damage*=1-(.2+.08*rank(1))
   if(skillSheet.naturalWidth&&!stillFX()&&!s.fx.some(z=>z.row===51))fx(s.hero,51,126,.36)
  }
- damage*=1-.055*s.l[3];
+ damage*=(1-.055*s.l[3])*(1-(s.fieldGear?.guard||0));
  if(s.life<.35*lifeMax())damage*=1-.25*rank(22);
  const p=s.pets.find(p=>p.h>0);
  if(p&&link(5)){hurt(p,Math.ceil(damage*.2),true);damage*=.8}
@@ -621,7 +621,7 @@ function detonate(e){
 }
 function deal(e,v,source=0){
  if(!e||e.h<=0)return;
- const s=S,crit=!lab&&random()<(.06+(fate(9)?.1:0));
+ const s=S,crit=!lab&&random()<(.06+(fate(9)?.1:0)+(s.fieldGear?.crit||0));
  v=Math.round(v*s.bonus*(crit?1.7:1));
  if(e.type===4&&!e.hunt)v=max(1,v-min(floor(v*.6),4+s.w));
  if(e.plateUntil>s.t)v=max(1,Math.round(v*.66));
@@ -639,7 +639,7 @@ function deal(e,v,source=0){
  }
  sound('hit');
  if(e.h<=0){
-  if(s.resonance&&!s.resonance.used&&!e.minion){s.resonance.meter=window.LinhResonance.gain(s.resonance.meter,14);signalResonance()}
+  if(s.resonance&&!s.resonance.used&&!e.minion){s.resonance.meter=window.LinhResonance.gain(s.resonance.meter,14*(1+(s.fieldGear?.charge||0)));signalResonance()}
   s.k++;if(!e.minion)drop(e);
   heal(2*rank(21));if(e.burn>0&&rank(11))s.fires.push({x:e.x,y:e.y,d:2,t:0});
   e.swing=null;e.wind=0;s.dead.push({...e,age:0});fx(e,17,55,.23);killSkill(e)
@@ -824,7 +824,7 @@ function tickResonance(dt){
  const s=S,r=s.resonance;if(!r)return;
  const api=window.LinhResonance;
  if(!r.used&&resonanceTarget()){
-  const before=floor(r.meter/10);r.meter=api.gain(r.meter,8*dt);
+  const before=floor(r.meter/10);r.meter=api.gain(r.meter,8*dt*(1+(s.fieldGear?.charge||0)));
   if(floor(r.meter/10)!==before)signalResonance()
  }
  if(!r.used&&r.meter>=100&&window.journey?.autoResonance?.())castResonance();
@@ -1387,6 +1387,8 @@ window.fieldEngine={
    for(const [key,name] of [['body',S.hunt.sheet],['fx','cast01_fx']])
     window.LinhAnimation?.load('assets/sprites/'+name+'.png').then(img=>{imgs[key]=img}).catch(()=>{});
   }
+  // World-only passives are snapshotted at battle entry; tower keeps its own gear.
+  S.fieldGear=window.LinhFieldGear?.stats(Array.isArray(field.worn)?field.worn:[]);
   S.gear=[];S.map=0;S.life=lifeMax();S.money=0;resonanceAtlas=null;
   const pick=window.LinhResonance?.resolve(S.l,field.resonance,window.LinhComboSkills);
   if(pick){
