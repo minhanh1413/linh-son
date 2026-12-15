@@ -208,6 +208,8 @@ Cây dùng `u=clamp(1-(end-now())/grow(id),0,1)`. Trước 40% dùng mầm, 40�
 
 Dùng lại seals r4 cho `rise`, r5 cho `pill` hồi/tăng, r6 cho rương thưởng. Cổng bản đồ dùng world 27 tĩnh với vòng r4 khi chọn. Chuyển tab, trượt bảng và nhấn nút dùng CSS cho vị trí, spritesheet chịu phần nét vẽ. Không chạy cả `burst` cũ và clip mới cho cùng sự kiện.
 
+<a id="items"></a>
+
 ### P1 · items.png · 6×4 · 768×512 · 24 hình tĩnh
 
 - r0 c0–5 lần lượt Phi kiếm, Hộ phù, Pháp ấn, khóa, đã chọn, cây chín. r1–2 là 12 hạt theo `herbs`. r3 là 6 tàn quyển theo `recipes`. Tái dùng hình lá và nút bình để nhận ra cặp nguyên liệu / thành phẩm. Chỉ cần vẽ một phôi hạt và một phôi quyển rồi ghép dấu bằng code.
