@@ -9,9 +9,9 @@ const bosses=['Sơn Nhạc','Cửu Vĩ','Thiên Độc','Ma Tôn'],ranks=['Phàm
 const recipes=['Tụ Khí Đan','Bồi Nguyên Đan','Trúc Cơ Đan','Kết Kim Đan','Ngưng Anh Đan','Hóa Thần Đan']
 const materials=[[0,2],[1,6],[3,4,5],[7,8,6],[9,10,5],[11,4,10]],req=[0,2,4,6,8,10]
 const zeros=n=>Array(n).fill(0),fmt=n=>n>=1000?+(n/1000).toFixed(2)+' km':Math.round(n)+' m'
-let p={born:now(),last:now(),dewTime:now(),xp:0,lv:0,gold:45,chapter:0,home:null,dew:3,plants:zeros(6),seeds:Array(12).fill(1),herbs:zeros(12),pills:zeros(6),pages:zeros(6),books:[1,0,0,0,0,0],queue:[],ore:0,bag:[],gear:[null,null,null],learn:zeros(24),builds:[[1,0,0,0],[0,1,0,0],[0,0,1,0]],comboByPair:{},autoCombo:false,slot:0,schools:[1,1,1,1],area:null,farm:null,auto:false,training:true,wins:{},runs:0,quiet:false,low:false,collect:false,salvage:false,filter:0,log:[],target:-1,history:[],marks:[],useGPS:false,restored:0,lastBattle:null}
+let p={born:now(),last:now(),dewTime:now(),xp:0,lv:0,gold:45,chapter:0,home:null,dew:3,plants:zeros(6),seeds:Array(12).fill(1),herbs:zeros(12),pills:zeros(6),pages:zeros(6),books:[1,0,0,0,0,0],queue:[],ore:0,bag:[],gear:[null,null,null],learn:zeros(24),builds:[[1,0,0,0],[0,1,0,0],[0,0,1,0]],comboByPair:{},autoCombo:false,slot:0,schools:[1,1,1,1],area:null,farm:null,auto:false,training:true,wins:{},runs:0,quiet:false,low:false,collect:false,salvage:false,filter:0,log:[],target:-1,history:[],marks:[],useGPS:false,restored:0,lastBattle:null,huntWins:{}}
 function activeLevels(){return p.builds[p.slot].map((on,i)=>on?p.schools[i]:0)}
-const resonanceAPI=window.LinhResonance
+const huntAPI=window.LinhHunts,resonanceAPI=window.LinhResonance
 const comboCatalog=window.LinhComboSkills||[]
 const equippedCombo=()=>p.comboByPair?.[resonanceAPI?.pair(activeLevels())]||''
 function syncResonance(info){
@@ -24,6 +24,7 @@ function syncResonance(info){
 }
 let broken=false
 try{Object.assign(p,JSON.parse(localStorage.getItem(key)||'{}'))}catch{broken=true}
+if(!p.huntWins||typeof p.huntWins!=='object'||Array.isArray(p.huntWins))p.huntWins={};
 let tab=2,branch=0,seed=0,view='',tower=false,playing=false,next=0,started=0,toastId,offline='',showFight=false
 const rank=()=>p.lv===0?0:p.lv<=13?1:Math.min(5,2+Math.floor((p.lv-14)/4))
 const stage=()=>ranks[rank()]+(!p.lv?'':p.lv<=13?' · '+p.lv:' · '+['Sơ kỳ','Trung kỳ','Hậu kỳ','Viên mãn'][(p.lv-14)%4])
@@ -93,14 +94,14 @@ function advance(t=now()){
  while(p.queue.length&&p.queue[0].end<=t){const {id,n}=p.queue.shift();p.pills[id]+=n;log('Đã luyện '+recipes[id]+' ×'+n)}
  if(p.training&&!tower)gain(Math.min(8*hour,dt)/1000*(1+rank()*.35)/4)
  if(dt>minute){
-  const f=p.farm,w=f&&p.wins[f.id],count=p.auto&&w?Math.floor(Math.min(8*hour,dt)*.65/Math.max(45000,w)):0
+  const f=p.farm,w=f&&p.wins[f.id],count=p.auto&&w&&!f.hunt?Math.floor(Math.min(8*hour,dt)*.65/Math.max(45000,w)):0
   if(count){reward(f,count,true);offline=count+' lượt lịch luyện · '+count*(12+f.level*4)+' linh thạch'}
   else if(showTraining&&p.training)offline='Tĩnh tu · '+time(Math.min(dt,8*hour))+' · '+Math.floor(p.xp)+' / '+need()+' tu vi'
  }
 }
 const equipPower=()=>p.gear.reduce((s,g)=>s+(g?.power||0),0)
 function reward(f,count=1,idle=false){
- if(!p.history.some(h=>h.id===f.id))p.history.push({...f})
+ if(!f.hunt&&!p.history.some(h=>h.id===f.id))p.history.push({...f})
  const n=f.level;p.gold+=count*(12+n*4);gain(count*(20+n*8));p.runs+=count;p.ore+=count
  for(let j=0;j<count;j++){
   const h=(p.runs+j+n)%12;p.herbs[h]++;p.seeds[h]++
@@ -115,7 +116,7 @@ function reward(f,count=1,idle=false){
 function enterField(f,repeat){
  if(!engine.ready())return note('Đang nạp sprite…')
  if(playing||next)return go(2,'watch')
- p.auto=repeat
+ p.auto=!!repeat&&!f.hunt
  begin(f,reduced()?0:.68)
  go(2,'watch')
 }
@@ -132,7 +133,7 @@ function showBattleReport(){
  if(!r)return note('Chưa có trận để xem');
  const name=String(r.name||'Lịch luyện').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  modal('result',title(r.win?'Lịch luyện hoàn tất':'Thất thủ',name)+
-  line('Yêu thú đã hạ',Math.max(0,Number(r.k)||0))+
+  line('Yêu thú đã hạ',Math.max(0,Number(r.k)||0))+(r.firstPatrol?line('Thưởng thắng đầu','+'+(Number(r.firstPatrol)||0)+' thạch'):'')+
   (r.win?'<div class="offer">'+art(29,62)+art(26,54)+'</div>'+
    line('Linh thạch','+'+(Number(r.gold)||0))+line('Tu vi thực nhận','+'+(Number(r.xp)||0))+
    line('Linh quặng','+'+(Number(r.ore)||0))+line('Trang bị giữ lại','+'+(Number(r.items)||0)):'<p>Không có chiến lợi phẩm từ lượt này.</p>')+
@@ -142,10 +143,18 @@ window.journey={syncResonance,autoResonance:()=>p.autoCombo&&p.auto,finish(win,k
  const f=p.farm,show=showFight&&tab===2&&!p.auto&&!document.hidden;
  if(!playing||!f)return;
  playing=false;
+ let firstPatrol=0;
  const startBag=p.bag.length,before={gold:p.gold,xp:p.xp,ore:p.ore};
  if(win){
   if(f.boss&&!f.story&&p.area){p.bossAt=now()+4*hour;const pin=p.area.items.find(m=>m.type==='boss');if(pin)pin.at=p.bossAt}
-  reward(f);p.wins[f.id]=Math.max(45000,now()-started)
+  reward(f);
+  if(f.hunt){
+   const hunt=huntAPI?.get(f.hunt);
+   if(hunt&&!p.huntWins[hunt.id]){
+    p.huntWins[hunt.id]=true;firstPatrol=hunt.bonus;p.gold+=firstPatrol;
+   }
+   p.auto=false;
+  }else p.wins[f.id]=Math.max(45000,now()-started)
   log(f.name+' · +'+(p.gold-before.gold)+' thạch · +'+(p.xp-before.xp)+' tu vi')
   if(f.boss&&!f.story)p.auto=false
   if(p.auto){
@@ -154,7 +163,7 @@ window.journey={syncResonance,autoResonance:()=>p.autoCombo&&p.auto,finish(win,k
    queueMicrotask(()=>{if(next&&p.auto&&!playing){begin(f);render()}})
   }
  }else{p.auto=false;log('Thất thủ · '+k+' yêu thú.')}
- p.lastBattle={name:f.name,win:!!win,k,gold:p.gold-before.gold,xp:p.xp-before.xp,ore:p.ore-before.ore,items:p.bag.length-startBag};
+ p.lastBattle={name:f.name,win:!!win,k,gold:p.gold-before.gold,xp:p.xp-before.xp,ore:p.ore-before.ore,items:p.bag.length-startBag,firstPatrol};
  if(!p.auto){p.training=true;showFight=false}
  save();render()
  if(show&&!p.auto&&$('shade').hidden)showBattleReport()
@@ -262,15 +271,15 @@ function hud(){
  lastGold=p.gold
  if(showFight){
   $('fieldName').textContent=p.farm.name
-  $('fieldWave').textContent=next?'Lượt tiếp · '+time(next-now()):'Đợt '+engine.wave()+' / 5'+(p.auto?' · Tự động':'')
-  $('fieldLoop').hidden=p.farm.boss&&!p.farm.story
+  $('fieldWave').textContent=next?'Lượt tiếp · '+time(next-now()):'Đợt '+engine.wave()+' / '+(engine.totalWaves?.()||5)+(p.auto?' · Tự động':'')
+  $('fieldLoop').hidden=!!p.farm.hunt||p.farm.boss&&!p.farm.story
   $('fieldLoop').setAttribute('aria-pressed',String(p.auto))
  }
- $('ticker').innerHTML=!(showTraining||full||playing||next||tower)?'':btn(full&&!playing&&!tower&&!next?'profile':playing||next?'watch':'tab:3',playing?'◉　'+p.farm.name+'　'+engine.wave()+'/5':next?'↻　Lượt tiếp · '+clock(next):tower?'Thí Luyện Tháp':full?'◆　Có thể đột phá':'◌　Tĩnh tu　'+Math.floor(p.xp)+' / '+need(),'status')
+ $('ticker').innerHTML=!(showTraining||full||playing||next||tower)?'':btn(full&&!playing&&!tower&&!next?'profile':playing||next?'watch':'tab:3',playing?'◉　'+p.farm.name+'　'+engine.wave()+'/'+(engine.totalWaves?.()||5):next?'↻　Lượt tiếp · '+clock(next):tower?'Thí Luyện Tháp':full?'◆　Có thể đột phá':'◌　Tĩnh tu　'+Math.floor(p.xp)+' / '+need(),'status')
  sync('routes',tabs.map((n,i)=>i===3&&!showTraining?'':btn('tab:'+i,art(icons[i],i===2?42:31)+'<span>'+n+'</span>',(i===tab?'on ':'')+(i===0&&p.plants.some(g=>g&&g.end<=now())?'ready':''))).join(''))
  if(playing||next)$('ticker').innerHTML+=btn('rest','Dừng','halt')
  if(tab===2){
- sync('kit',`<div class="location">${btn('gps',real?'◎ GPS':'◎ Bật GPS')}<span>${fmt(sense())} · chạm ${fmt(reach())}</span></div><div class="dock">${btn('zoom:1','＋')}${btn('zoom:0','−')}${btn('center','⌖')}${btn('filter',['Tất cả','Vật liệu','Địch'][p.filter])}</div><div class="credits">${real&&loadedMap?'<a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap</a> · <a href="https://carto.com/attributions" target="_blank">© CARTO</a>':'Địa hình minh họa'}</div>`)
+ sync('kit',`<div class="location">${btn('gps',real?'◎ GPS':'◎ Bật GPS')}<span>${fmt(sense())} · chạm ${fmt(reach())}</span>${huntAPI?btn('patrol','Dị thú','hunt-nav'):''}</div><div class="dock">${btn('zoom:1','＋')}${btn('zoom:0','−')}${btn('center','⌖')}${btn('filter',['Tất cả','Vật liệu','Địch'][p.filter])}</div><div class="credits">${real&&loadedMap?'<a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap</a> · <a href="https://carto.com/attributions" target="_blank">© CARTO</a>':'Địa hình minh họa'}</div>`)
  }else sync('kit','')
 }
 const slots=['Phi kiếm','Hộ phù','Pháp ấn'],gearIcon=i=>itemArt(i,40)
@@ -278,8 +287,19 @@ function profile(){
  const gate=[14,18,22,26].indexOf(p.lv+1),cost=gate<0?0:100*(gate+1)
  modal('profile',title('Hàn Lập',stage())+face(avatar(),0,102,16)+line('Tu vi',Math.floor(p.xp)+' / '+need())+line('Thần thức',fmt(sense()))+line('Sát thương trang bị','+'+equipPower()+'%')+`<div class="offer">${slots.map((n,i)=>btn('tab:4',gearIcon(i)+n+' +'+(p.gear[i]?.power||0))).join('')}</div>`+(gate<0?'':line(recipes[gate+2]+' ×1',cost+' thạch'))+btn('rise',p.lv>=29?'Viên mãn':'Đột phá','solid',p.lv>=29||p.xp<need()||gate>=0&&(!p.pills[gate+2]||p.gold<cost)))
 }
+function patrolBoard(){
+ const list=huntAPI?.catalog||[];
+ if(!list.length)return note('Chưa tải được bảng dị thú');
+ const total=list.filter(h=>p.huntWins[h.id]).length;
+ modal('patrol',title('Tuần tra dị thú',total+' / '+list.length+' đã thu phục · Không cần GPS')+
+  '<p>Mỗi cuộc tuần tra có ba đợt. Hạ dị thú cuối để nhận thưởng thêm lần đầu.</p>'+
+  list.map(h=>btn('hunt:'+h.id,face(h.sheet,h.moveRow,50,8,8,720)+
+   '<span>'+h.name+'<small>'+h.skill+' · '+h.tip+'</small><small>'+
+   (p.lv<h.level?'Mở ở Luyện Khí '+h.level:p.huntWins[h.id]?'Đã thắng':'Thắng đầu +'+h.bonus+' thạch')+
+   '</small></span>','listrow patrol-row',p.lv<h.level)).join(''));
+}
 function settings(){
- modal('settings',title('Thiết lập',broken?'Không thể lưu trên trình duyệt này':'Tiến độ lưu trên thiết bị này')+['collect','salvage','quiet','low'].map((k,i)=>btn('option:'+i,['Tự nhặt gần mình','Phân giải đồ yếu mới nhặt','Giảm chuyển động','Tiết kiệm pin'][i]+' · '+(p[k]?'Bật':'Tắt'),'plain')).join('')+btn('gps','Cập nhật GPS','plain')+(real?btn('nogps','Tắt GPS','plain'):'')+btn('relocate','Đặt lại động phủ tại đây','plain',!p.home)+btn('journal','Nhật ký thu hoạch','plain')+(!showTraining&&!tower&&!playing&&!next?btn('tower','Thí Luyện Tháp','plain')+p.history.filter(f=>!f.boss||f.story).map(f=>btn('known:'+p.history.indexOf(f),art(f.story?27:28,36)+f.name+' · Auto','listrow')).join(''):'')+'<p><a href="animation-preview.html" target="_blank" rel="noopener">Sân duyệt hoạt ảnh</a></p>')
+ modal('settings',title('Thiết lập',broken?'Không thể lưu trên trình duyệt này':'Tiến độ lưu trên thiết bị này')+['collect','salvage','quiet','low'].map((k,i)=>btn('option:'+i,['Tự nhặt gần mình','Phân giải đồ yếu mới nhặt','Giảm chuyển động','Tiết kiệm pin'][i]+' · '+(p[k]?'Bật':'Tắt'),'plain')).join('')+btn('gps','Cập nhật GPS','plain')+(real?btn('nogps','Tắt GPS','plain'):'')+btn('relocate','Đặt lại động phủ tại đây','plain',!p.home)+btn('journal','Nhật ký thu hoạch','plain')+(huntAPI?btn('patrol','Tuần tra dị thú','plain'):'')+(!showTraining&&!tower&&!playing&&!next?btn('tower','Thí Luyện Tháp','plain')+p.history.filter(f=>!f.boss||f.story).map(f=>btn('known:'+p.history.indexOf(f),art(f.story?27:28,36)+f.name+' · Auto','listrow')).join(''):'')+'<p><a href="animation-preview.html" target="_blank" rel="noopener">Sân duyệt hoạt ảnh</a></p>')
 }
 function garden(){
  return title('Dược viên','Chọn hạt rồi chạm ô đất trống')+`<div class="strip">${herbs.map((n,i)=>btn('seed:'+i,itemArt(6+i,36)+p.seeds[i],seed===i?'chosen':'')).join('')}</div>`+line(herbs[seed],time(grow(seed)))+`<div class="plots">${p.plants.map((g,i)=>btn('plot:'+i,g?art(g.end-now()>grow(g.id)*.6?24:12+g.id,54)+(g.end<=now()?'Thu hoạch':clock(g.end)):art(25)+'Trồng',g&&g.end<=now()?'ripe':'')).join('')}</div>`+line('Lục dịch · −2 giờ',p.dew+' / '+(5+rank()))+btn('harvest','Thu hoạch tất cả','plain')+btn('plant','Gieo ô trống','plain')+btn('expand','Thêm 3 ô · 120 thạch','plain',p.gold<120||p.plants.length>=15)
@@ -401,7 +421,7 @@ function act(cmd){
  case 'again':return enterField(p.farm,true)
  case 'minimize':return go(2)
  case 'loop':
-  if(!showFight||p.farm.boss&&!p.farm.story)return
+  if(!showFight||p.farm.hunt||p.farm.boss&&!p.farm.story)return
   if(next){stop();save();return go(2)}
   p.auto=!p.auto;save();hud();return
  case 'rest':{
@@ -409,6 +429,12 @@ function act(cmd){
   stop();go(target);break
  }
  case 'tower':close();if(playing||next)return go(2,'watch');if(!engine.ready())return note('Đang nạp chiến trường');tower=true;p.training=false;engine.tower();go(3);break
+ case 'patrol':return patrolBoard()
+ case 'hunt':{
+  const f=huntAPI?.encounter(b,p.lv);
+  if(!f)return note('Cảnh giới chưa đủ để tuần tra');
+  return enterField(f,false);
+ }
  case 'watch':return go(2,'watch')
  case 'battle-report':return showBattleReport()
  case 'journal':return modal('journal',title('Thu hoạch',p.runs+' lượt thắng')+(p.lastBattle?btn('battle-report','Xem kết quả trận gần nhất','plain'):'')+p.log.map(s=>'<p>'+s+'</p>').join(''))
