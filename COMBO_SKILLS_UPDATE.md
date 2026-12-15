@@ -96,3 +96,9 @@ Mở animation-preview.html từ repo hoặc dist và chọn nhóm “Phối h�
 | LS-COMB-049 | Tứ Môn Ảnh Khôi | Thế thân + Triệu hồi | 920 ms | Hai bóng chuyển qua gương, dấu triệu hồi khóa hai đích |
 | LS-COMB-050 | Ngũ Ấn Phục Sinh | Đột phá + Hồi khí | 1000 ms | Ấn ở ba trụ nổi dần, sóng hồi nối các trụ |
 
+
+## Sửa sân duyệt
+
+- Tìm tên chiêu không dấu hoặc mã, ví dụ dai canh hoặc 041. Enter mở kết quả đầu tiên.
+- Khi dừng hoặc kết thúc, sân duyệt không tự vẽ lại liên tục. Khi đang phát, đồng hồ giữ đúng thời lượng dù callback bị chậm và không tính thời gian ẩn tab.
+- Kiểm tra hồi quy: node tests/gallery.test.cjs. Không thay dữ liệu chiến đấu hay save.
