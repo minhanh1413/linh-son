@@ -1,0 +1,17 @@
+const t=require('node:assert/strict');
+const A=require('../js/animation.js');
+const c={cols:8,rows:6,row:4,frames:[0,1,4,7],ms:800};
+t.deepEqual(A.sampleClip(c,-2),{row:4,col:0,index:0,done:false,visible:true});
+t.equal(A.sampleClip(c,200).col,1);
+t.equal(A.sampleClip(c,799).col,7);
+t.equal(A.sampleClip(c,800).done,true);
+t.equal(A.sampleClip({...c,loop:true},800).col,0);
+t.equal(A.sampleClip({...c,end:'idle'},800).col,0);
+t.equal(A.sampleClip({...c,end:'remove'},800).visible,false);
+t.throws(()=>A.sampleClip({...c,frames:[9]},0),RangeError);
+const d={style:{}};
+A.paintDomFrame(d,{...c,pivot:[64,112]},A.sampleClip(c,200),64,true);
+t.equal(d.style.backgroundSize,'512px 384px');
+t.equal(d.style.backgroundPosition,'-64px -256px');
+t.equal(d.style.transformOrigin,'50% 87.5%');
+console.log('Animation frame, phase, end and pivot checks passed');
