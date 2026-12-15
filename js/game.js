@@ -446,7 +446,9 @@ function strike(unit,target,duration,impact){
 }
 function advance(unit,dt,onHit){
  const a=unit.swing;if(!a)return false;
- a.t+=dt;
+ // Patrol windups keep the same reaction window at 1×, 2× and 3×.
+ // Recovery, ordinary strikes and the rest of the battle still follow speed.
+ a.t+=a.heavy&&!a.fired?dt/rate:dt;
  if(!a.fired&&a.t>=a.duration*a.impact){a.fired=true;onHit(a.target)}
  if(a.t>=a.duration)unit.swing=null;
  return true;
@@ -768,8 +770,9 @@ function enemiesMove(dt){
   else if(!e.walk&&e.cd<=0){
    if(e.hunt){
     const heavy=e.elite&&!e.furyUsed&&e.h<=e.max*.58;
-    const duration=e.hunt.durationMs/1000*(heavy?2.25:1);
-    strike(e,target,duration,e.hunt.releaseMs/e.hunt.durationMs);
+    const impact=e.hunt.releaseMs/e.hunt.durationMs,normal=e.hunt.durationMs/1000;
+    const duration=heavy?max(normal*1.55,1.2/impact):normal;
+    strike(e,target,duration,impact);
     e.swing.heavy=heavy;if(heavy)e.furyUsed=true;
     e.cd=1.6+duration;
    }
