@@ -27,3 +27,7 @@ Bản tích hợp trên main tiếp nối combat trên bản đồ, không thay 
 Vào **Thiết lập → Sao lưu Thiên Địa** để tải JSON và mở tệp đó ở bản game khác. Có bước xem cấp, thạch và tiến độ dị thú trước khi xác nhận thay thế. Tệp giữ đồ, cảnh giới, công pháp, dược viên và mẻ luyện đan; không chứa tọa độ, lịch sử vị trí hay tiến độ Thí Luyện Tháp. Động phủ trên máy đích giữ nguyên vị trí, hoặc khai mở lại nếu máy đó chưa có. Toàn bộ thao tác chạy trên trình duyệt, không gửi tệp lên máy chủ. Trận đang chạy, nhật ký, điểm Auto và dấu bản đồ không được nhập.
 
 Nếu trình duyệt từ chối ghi tiến độ, bản hiện tại giữ nguyên. Test world kiểm tra vòng tải/đọc, tệp hỏng, dữ liệu ngoài phạm vi, xác nhận trước khi ghi và lỗi hết dung lượng.
+
+## Hành trình
+
+Nút **Hành trình** trên Thiên Địa mở sáu mốc khởi đầu: an cư, thắng trận, thu phục Thỏ Mực, mặc trang bị, đột phá và trang bị Liên kích. Mốc lấy từ trạng thái thật của người chơi, không cộng thêm thưởng hoặc thay luật. Từ bảng có thể tới thẳng đúng màn hình; sau khi có pháp bảo chờ nhận hoặc đủ tu vi, đầu bảng nhắc đúng bước còn thiếu.
