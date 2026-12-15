@@ -75,6 +75,7 @@ window._resonanceTests=()=>{
   elite.x=S.hero.x;elite.y=S.hero.y-10;elite.h=elite.max*.53;elite.cd=0;
   enemiesMove(.01);const heavy=patrolCharge(elite);
   check(heavy&&elite.furyUsed&&heavy.duration>h.durationMs/1000,'elite telegraphs once');
+  check(heavy.duration*heavy.impact>=1.2,'at least 1.2 real seconds to react');
   sealHud();check($('bossHud').className==='danger','boss panel warns during windup');
   const lives=S.life;castSeal(2);
   check(!elite.swing&&!S.charge&&S.life===lives,'Q interrupts without retaliatory hit');
@@ -92,6 +93,20 @@ window._resonanceTests=()=>{
  S.m=[{...hitTarget,h:999,y:500}];tickResonance(1);
  check(S.resonance.meter===10,'seal accelerates charge');
  reset();check(!S.fieldGear,'world passives do not leak to tower');
+ for(const speed of [1,2,3]){
+  const actor={x:0,y:0},target={x:1,y:0},a=()=>actor.swing;
+  let n=0;rate=speed;
+  strike(actor,target,2.4,.5);a().heavy=true;
+  for(let f=0;f<71;f++)for(let i=0;i<speed;i++)advance(actor,1/60,()=>n++);
+  check(n===0,'no heavy hit before 1.2s at speed '+speed);
+  for(let i=0;i<2*speed;i++)advance(actor,1/60,()=>n++);
+  check(n===1&&a()?.fired,'heavy hit once at same real time '+speed);
+ }
+ rate=2;
+ const actor={x:0,y:0};strike(actor,{x:1,y:0},2.4,.5);actor.swing.heavy=true;
+ advance(actor,1.2,()=>{});rate=3;let contact=0;
+ advance(actor,1.75,()=>contact++);check(!contact,'changing speed cannot skip remaining anticipation');
+ advance(actor,.06,()=>contact++);check(contact===1,'release still lands after speed change');
  // Complete the entry battle four ways with real movement and attacks, without
  // manually clearing waves, equipping gear, learning extra skills or using Liên kích.
  for(let i=0;i<4;i++){
