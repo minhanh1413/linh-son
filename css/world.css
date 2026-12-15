@@ -1,0 +1,103 @@
+body{background:#e2e6e0;color:#233930}
+#realm{--jade:#296958;--red:#a33d34;--rule:#405a472b;--cap:calc(70px + env(safe-area-inset-top));--foot:calc(72px + env(safe-area-inset-bottom));position:relative;width:min(100vw,530px);height:100dvh;overflow:hidden;isolation:isolate;container-type:inline-size;background:#f7f6ef url(../assets/sprites/valley.png) center/cover;box-shadow:0 0 55px #1c372331;font:500 14px/1.5 system-ui}
+#realm :is(#shade,#routes,#crown,#ticker,#screen,#kit,#atlas) button{font:600 13px/1.4 system-ui;position:relative;border:0;color:inherit;padding:0;background:none;box-shadow:none;transition:scale .13s,background .14s}
+#realm :is(#shade,#routes,#crown,#ticker,#screen,#kit,#atlas) button:active{scale:.93}
+#realm :is(#shade,#routes,#crown,#ticker,#screen,#kit,#atlas) button:hover{color:var(--jade)}
+#realm .wood,#realm .actor{display:block;width:var(--s);height:var(--s);background:url(../assets/sprites/world.png) no-repeat;background-size:600% 600%;flex:none;margin:auto;filter:saturate(.64)}
+#realm .actor{background-size:calc(var(--s)*var(--n)) auto;animation:frames 1s steps(6) infinite}
+@keyframes frames{to{background-position-x:calc(-6 * var(--s))}}
+#atlas,#ground,#points,#shade{position:absolute;inset:0}
+#atlas{touch-action:none;overflow:hidden;user-select:none;-webkit-user-select:none}
+#ground{filter:sepia(.14) contrast(.95) saturate(.66);opacity:.9}
+#ground img{position:absolute;opacity:0;transition:opacity .4s}
+#points{pointer-events:none;background:linear-gradient(#fffaf077,transparent 20% 74%,#fffaf055)}
+.pin{position:absolute;transform:translate(-50%,-50%);text-align:center}
+.pin button{pointer-events:auto;min-width:40px;min-height:42px;filter:drop-shadow(0 3px 2px #13281322)}
+.pin button small{display:none;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px;border-radius:3px;background:#fffcf1de;padding:1px 5px;top:96%}
+.pin :is(.gate,.boss,.hunt,.hut,:hover) small{display:block}
+.pin .boss small{background:#9f392f;color:white}
+.pin .hunt small{background:var(--jade);color:white}
+.pin.far{opacity:.72}
+.pin.house{margin-left:-38px;margin-top:-26px}
+.halo{aspect-ratio:1;border:1px dashed #3a866866;border-radius:50%;background:#73b79f0a;box-shadow:0 0 0 300vmax #faf9ee2e}
+.pin:nth-child(2) .halo{border-style:solid;box-shadow:inset 0 0 29px #4b947b19}
+.halo:before,.gate:before,.me:before{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #438c72;animation:ring 4s infinite}
+@keyframes ring{from{scale:.35;opacity:.7}to{scale:1.1;opacity:0}}
+.pin .herb i{animation:sway 3s ease-in-out infinite alternate;transform-origin:bottom}
+.pin .herb:after,.ripe:after,.jade:after{content:"✦";position:absolute;top:0;right:5%;color:#3c9e7f;text-shadow:0 0 4px white;animation:glint 2s infinite}
+@keyframes sway{to{rotate:7deg}}
+@keyframes glint{0%,80%,100%{opacity:.12;scale:.6}90%{opacity:1;scale:1.4}}
+#crown,#routes,#ticker,.dock,.location,.credits{position:absolute;z-index:5}
+#crown,#routes{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fbfaf2f2}
+#crown{height:var(--cap);padding:env(safe-area-inset-top) 16px 0;border-bottom:1px solid var(--rule)}
+#realm #crown button{display:flex;align-items:center;gap:5px}
+#crown .player{margin-right:auto;text-align:left}
+#crown .player span{width:128px;font:700 18px Georgia,serif}
+#crown small{display:block;font:500 11px system-ui;color:#516a60;padding:2px 0 4px}
+#crown i{display:block;position:relative;height:3px;background:var(--jade)}
+#crown i:after{content:"";position:absolute;background:#60927e33;width:128px;height:3px}
+#crown img{width:45px}
+#crown .jade img{width:27px;animation:sway 2s infinite alternate}
+#realm #crown .more{font-size:19px;min-width:32px;height:44px}
+#routes{height:var(--foot);bottom:0;border-top:1px solid #43554844;padding:0 6px env(safe-area-inset-bottom);gap:0}
+#realm #routes button{flex:1;height:100%;font-size:11px;opacity:.75}
+#realm #routes button.on{color:var(--jade);opacity:1;background:linear-gradient(#57997e1c,transparent);box-shadow:inset 0 2px var(--jade)}
+#routes button:not(.on) i{filter:grayscale(1)}
+.ready:after{content:"";position:absolute;right:10%;top:10%;width:7px;height:7px;border-radius:100%;background:var(--red)}
+#ticker{bottom:calc(var(--foot) + 9px);width:100%;text-align:center;pointer-events:none}
+#realm #ticker button{pointer-events:auto;background:#233e36ee;color:white;min-height:34px;padding:7px 19px;border-radius:30px;font-size:12px}
+.location,.dock{display:flex;align-items:center;background:#fffcf3ee;box-shadow:0 2px 8px #23443216;border:1px solid var(--rule);border-radius:20px}
+.location{top:calc(var(--cap) + 12px);left:12px;font-size:11px;padding-right:10px}
+#realm #kit button{padding:8px 10px;color:var(--jade)}
+.dock{right:10px;bottom:calc(var(--foot) + 74px);flex-direction:column}
+#realm #kit .dock button{font-size:20px;min-height:40px}
+#realm #kit .dock button:last-child{font-size:10px;padding:7px 4px;border-top:1px solid var(--rule)}
+.credits{bottom:calc(var(--foot) + 48px);right:6px;font-size:10px;background:#f9f8f2b3;padding:1px 4px}
+.credits a{color:inherit}
+#screen{position:absolute;inset:var(--cap) 0 var(--foot);overflow:auto;padding:24px 18px 75px;text-align:center;background:#faf9f184;scrollbar-width:none}
+#screen h2,#popup h2{font:600 28px Georgia,serif;letter-spacing:-.6px;margin:0}
+#screen small,#popup small{display:block;color:#567066;margin:5px auto 13px}
+#realm .pair,#realm .offer,#realm .strip{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:14px auto}
+#realm .pair{border-bottom:1px solid var(--rule);padding:8px 0;margin:4px auto;font-size:13px}
+#realm .offer button{flex:1;padding:8px 0;font-size:12px}
+#realm #screen button.chosen{background:#4c8b731a;color:var(--jade);box-shadow:inset 0 -2px var(--jade)}
+#realm :is(#screen,#popup) button:is(.plain,.solid){padding:10px 13px;border:1px solid #31574761;margin:7px 3px;border-radius:7px;background:#fffdf5a3;min-height:43px}
+#realm :is(#screen,#popup) button.solid{background:var(--jade);color:#fff;width:100%;font-size:14px;letter-spacing:.3px;margin:15px 0 6px}
+#realm :is(#screen,#popup) .listrow{display:flex;align-items:center;width:100%;border-bottom:1px solid var(--rule);gap:15px;padding:8px 3px}
+#realm .listrow i,#realm .plain i{display:inline-block;vertical-align:middle;margin:0 8px 0 0}
+#realm .listrow small{margin:auto 0 auto auto}
+#realm .yard,#realm .plots,#realm .tree,#realm .pockets{display:grid;gap:8px;grid-template-columns:repeat(3,1fr);margin:18px auto}
+#realm .yard{grid-template-columns:1fr 1fr;gap:10px;background:radial-gradient(ellipse,#f8f7ec66,transparent)}
+.yard button:first-child{grid-column:span 2}
+.yard b{display:inline-block;font:600 14px Georgia,serif;border-bottom:1px solid var(--jade)}
+.yard button:hover i{translate:0 -4px}
+#realm .strip{overflow:auto;justify-content:start}
+#realm .strip button{flex:none;width:54px;padding:5px 0}
+#realm #screen :is(.tree,.plots,.pockets) button{min-width:0;background:#fefef68c;border:1px solid var(--rule);border-radius:6px;padding:9px 0;font-size:12px}
+#realm .tree button.dim{filter:grayscale(1);opacity:.58}
+#realm .tree small{margin:3px 0}
+#realm .pockets{grid-template-columns:repeat(5,1fr);gap:4px}
+#realm .pockets small{position:absolute;bottom:0;right:2px;font-size:10px;margin:0;color:#233930;background:#fffefaab}
+.better:before{content:"↑";color:var(--jade);position:absolute;left:2px;top:1px}
+#shade{z-index:50;background:#192b2544;display:flex;align-items:end}
+#popup{animation:slide .18s ease-out;width:100%;max-height:83%;overflow:auto;background:#fbfaf3;border-radius:22px 22px 0 0;text-align:center;padding:28px 22px max(26px,env(safe-area-inset-bottom));position:relative}
+#realm #shade .x{position:absolute;top:5px;right:8px;width:42px;height:42px;font-size:24px}
+#notice{position:absolute;bottom:calc(var(--foot) + 57px);left:50%;translate:-50% 0;padding:10px 14px;color:white;background:#20372ff2;font-size:13px;text-align:center;border-radius:8px;width:max-content;max-width:90%;z-index:70;pointer-events:none;animation:slide .25s}
+@keyframes slide{from{translate:0 15px;opacity:.3}}
+#realm main{position:absolute;top:calc((100% - var(--foot) - 48px)/2);left:50%;transform:translate(-50%,-50%);width:min(100%,calc((100dvh - var(--foot) - 48px)*.6));border-radius:0;box-shadow:none}
+#realm.battle :is(#panel,#bar,.stock,#menu,#pause,#inventory,#draft,#drawer,#veil){display:none!important}
+#realm.battle main header,#realm.battle main footer{background:#203c34f5;height:auto}
+#realm.battle .top{pointer-events:none}
+#realm.battle #speed{pointer-events:auto}
+#realm.battle #seals{bottom:10%}
+#realm.calm *,#realm.calm *:before,#realm.calm *:after,#realm.eco #points *{animation:none!important}
+@media(max-width:365px){#realm #crown{gap:3px;padding-inline:8px}#screen{padding-inline:10px}#crown .player span,#crown i:after{width:116px}}
+@media(prefers-reduced-motion:reduce){#realm *{animation:none!important}}
+.pin.house{margin:-21px 0 0 -25px;z-index:1}
+.pin.house button{min-width:26px;min-height:26px}
+.pin.house small{display:none}
+#realm #ticker .halt{margin-left:6px;background:#913e33}
+#realm #screen .actor,#popup .actor{margin:22px auto}
+#realm #routes button:focus-visible{outline:2px solid var(--jade)}
+.flare{pointer-events:none;position:absolute;z-index:65;transform:translate(-50%,-50%);width:128px;height:128px;background:url(../assets/sprites/seals.png) no-repeat;animation:flashWorld .7s steps(8) forwards}
+@keyframes flashWorld{to{background-position-x:-1024px}}

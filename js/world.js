@@ -1,0 +1,383 @@
+addEventListener('DOMContentLoaded',()=>{
+'use strict'
+const $=id=>document.getElementById(id),engine=window.fieldEngine,main=document.querySelector('main'),key='linhson.world.1',now=Date.now,minute=60000,hour=60*minute
+const tabs=['Động phủ','Công pháp','Thiên Địa','Tu luyện','Túi đồ'],icons=[0,6,7,8,9]
+const herbs=['Thanh Linh Thảo','Huyết Linh Chi','Tụ Khí Thảo','Tử Hầu Hoa','Thiên Linh Quả','Ngọc Tủy Chi','Thanh Trúc','Bạch Liên','Liên Ngẫu','Chu Lan','Tùng Chi','Bạch Mai']
+const chapters=['Thất Huyền Môn','Thái Nam Cốc','Hoàng Phong Cốc','Huyết Sắc Cấm Địa','Yến Gia Bảo','Loạn Tinh Hải','Hư Thiên Điện','Trụy Ma Cốc']
+const bosses=['Sơn Nhạc','Cửu Vĩ','Thiên Độc','Ma Tôn'],ranks=['Phàm Nhân','Luyện Khí','Trúc Cơ','Kết Đan','Nguyên Anh','Hóa Thần']
+const recipes=['Tụ Khí Đan','Bồi Nguyên Đan','Trúc Cơ Đan','Kết Kim Đan','Ngưng Anh Đan','Hóa Thần Đan']
+const materials=[[0,2],[1,6],[3,4,5],[7,8,6],[9,10,5],[11,4,10]],req=[0,2,4,6,8,10]
+const zeros=n=>Array(n).fill(0),fmt=n=>n>=1000?+(n/1000).toFixed(2)+' km':Math.round(n)+' m'
+let p={born:now(),last:now(),dewTime:now(),xp:0,lv:0,gold:45,chapter:0,home:null,dew:3,plants:zeros(6),seeds:Array(12).fill(1),herbs:zeros(12),pills:zeros(6),pages:zeros(6),books:[1,0,0,0,0,0],queue:[],ore:0,bag:[],gear:[null,null,null],learn:zeros(24),builds:[[1,0,0,0],[0,1,0,0],[0,0,1,0]],slot:0,schools:[1,1,1,1],area:null,farm:null,auto:false,training:true,wins:{},runs:0,quiet:false,low:false,collect:false,salvage:false,filter:0,log:[],target:-1,history:[],marks:[],useGPS:false,restored:0}
+let broken=false
+try{Object.assign(p,JSON.parse(localStorage.getItem(key)||'{}'))}catch{broken=true}
+let tab=2,branch=0,seed=0,view='',scene='',tower=false,playing=false,next=0,started=0,toastId,offline='',showFight=false
+const rank=()=>p.lv===0?0:p.lv<=13?1:Math.min(5,2+Math.floor((p.lv-14)/4))
+const stage=()=>ranks[rank()]+(!p.lv?'':p.lv<=13?' · '+p.lv:' · '+['Sơ kỳ','Trung kỳ','Hậu kỳ','Viên mãn'][(p.lv-14)%4])
+const need=()=>25+35*p.lv+5*p.lv*p.lv
+const sense=()=>p.lv>=10&&p.lv<=13?250:[50,100,500,1000,5000,10000][rank()]
+const reach=()=>p.lv>=10&&p.lv<=13?100:[30,50,250,500,1000,3000][rank()]
+const art=(i,size=42)=>`<i class="wood" style="--s:${size}px;background-position:${i%6*20}% ${Math.floor(i/6)*20}%"></i>`
+const face=(file='hero',row=0,size=58,cols=6)=>`<i class="actor" style="--s:${size}px;--n:${cols};background-image:url(assets/sprites/${file}.png);background-position-y:-${row*size}px"></i>`
+const btn=(a,label,cl='',disable=false)=>`<button data-do="${a}" class="${cl}" ${disable?'disabled':''}>${label}</button>`
+const line=(label,value)=>`<div class="pair"><span>${label}</span><b>${value}</b></div>`
+const title=(a,b='')=>`<h2>${a}</h2><small>${b}</small>`
+const time=t=>{let s=Math.ceil(Math.max(0,t)/1000);return s>3599?Math.floor(s/3600)+'h '+Math.floor(s%3600/60)+'′':Math.floor(s/60)+'′ '+s%60+'″'}
+const clock=t=>`<span data-end="${t}">${time(t-now())}</span>`
+function note(s){clearTimeout(toastId);$('notice').textContent=s;$('notice').hidden=false;toastId=setTimeout(()=>$('notice').hidden=true,2800)}
+function save(){try{localStorage.setItem(key,JSON.stringify(p))}catch{broken=true}}
+function log(s){p.log.unshift(s);p.log.length=Math.min(12,p.log.length);note(s)}
+function modal(name,html){$('shade').hidden=false;$('popup').innerHTML=btn('close','×','x')+html}
+function close(){$('shade').hidden=true}
+function gain(n){p.xp=Math.min(need(),p.xp+n)}
+function grow(i){return [10,30,60,90,120,150,40,60,90,120,150,180][i]*minute}
+function advance(t=now()){
+ const dt=Math.max(0,t-p.last);p.last=t
+ const drops=Math.floor((t-p.dewTime)/(2*hour))
+ if(drops>0){p.dew=Math.min(5+rank(),p.dew+drops);p.dewTime+=drops*2*hour}
+ while(p.queue.length&&p.queue[0].end<=t){const {id,n}=p.queue.shift();p.pills[id]+=n;log('Đã luyện '+recipes[id]+' ×'+n)}
+ if(p.training&&!tower)gain(Math.min(8*hour,dt)/1000*(1+rank()*.35)/4)
+ if(dt>minute){
+  const f=p.farm,w=f&&p.wins[f.id],count=p.auto&&w?Math.floor(Math.min(8*hour,dt)*.65/Math.max(45000,w)):0
+  if(count){reward(f,count,true);offline=count+' lượt lịch luyện · '+count*(12+f.level*4)+' linh thạch'}
+  else if(p.training)offline='Tĩnh tu · '+time(Math.min(dt,8*hour))+' · '+Math.floor(p.xp)+' / '+need()+' tu vi'
+ }
+}
+const equipPower=()=>p.gear.reduce((s,g)=>s+(g?.power||0),0)
+function reward(f,count=1,idle=false){
+ if(!p.history.some(h=>h.id===f.id))p.history.push({...f})
+ const n=f.level;p.gold+=count*(12+n*4);gain(count*(20+n*8));p.runs+=count;p.ore+=count
+ for(let j=0;j<count;j++){
+  const h=(p.runs+j+n)%12;p.herbs[h]++;p.seeds[h]++
+  const i=Math.min(5,1+Math.floor(Math.random()*Math.min(5,2+Math.floor(n/2))))
+  if(!p.books[i])p.pages[i]++;else p.gold+=4
+  const type=Math.floor(Math.random()*3),power=2+n*2+Math.floor(Math.random()*6)
+  if(p.bag.length>=60||p.salvage&&power<=(p.gear[type]?.power||0))p.ore+=2
+  else p.bag.push({type,power})
+ }
+ if(!idle&&f.story&&p.chapter===n)p.chapter++
+}
+function begin(f){
+ if(!engine.ready())return note('Đang nạp sprite…')
+ p.training=false;p.farm=f;playing=true;started=now();next=0
+ const l=p.builds[p.slot].map((on,i)=>on?p.schools[i]:0)
+ engine.run({...f,scale:(.55+f.level*.28)*(f.boss?1.3:1),power:1.35+p.lv*.09+equipPower()/100},l,p.learn.map((v,i)=>l[Math.floor(i/6)]?v:0))
+ save()
+}
+function stop(){if(playing||tower||next)engine.leave();playing=tower=showFight=false;p.auto=false;next=0;p.training=true}
+window.journey={finish(win,k){
+ const f=p.farm;playing=false
+ if(win){
+  if(f.boss&&!f.story&&p.area){p.bossAt=now()+4*hour;p.area.items.find(m=>m.type==='boss').at=p.bossAt}
+  reward(f);p.wins[f.id]=Math.max(45000,now()-started)
+  log(f.name+' · +'+(12+4*f.level)+' thạch · +'+(20+f.level*8)+' tu vi')
+  if(f.boss&&!f.story)p.auto=false
+  if(p.auto)next=now()+3000
+ }else{p.auto=false;log('Thất thủ · '+k+' yêu thú. Đã chuyển sang tĩnh tu.')}
+ if(!p.auto){p.training=true;showFight=false}
+ save();render()
+}}
+advance();save()
+let pos={lat:0,lon:0},real=false,watch=null,pan=[0,0],zoom=1,tileKey='',markers=[],loadedMap=false
+function locate(){
+ if(!navigator.geolocation)return note('Thiết bị chưa hỗ trợ GPS')
+ if(watch!==null)navigator.geolocation.clearWatch(watch)
+ watch=navigator.geolocation.watchPosition(({coords:c})=>{
+  if(!real){pan=[0,0];zoom=1}
+  p.useGPS=true;real=true;pos={lat:Math.max(-85,Math.min(85,c.latitude)),lon:c.longitude}
+  populate();paint();hud()
+ },()=>{note('Chưa lấy được GPS · Đang dùng bản đồ dự phòng');hud()},{maximumAge:30000,timeout:12000,enableHighAccuracy:!p.low})
+}
+const cos=()=>Math.cos(pos.lat*Math.PI/180)
+function distance(a){return [(a.lon-pos.lon)*111320*cos(),(pos.lat-a.lat)*111320]}
+function populate(){
+ const d=sense(),a=p.area
+ if(a&&a.real===real&&a.d===d&&Math.hypot(...distance(a))<d*.55)return
+ const items=['herb','mob','herb','gate','ore','boss','herb','herb','ore','mob','herb','herb'].map((type,i)=>{
+  const angle=i%6*Math.PI/3+(i<6?-.22:.32),r=d*(i<6?.43:.85)
+  return {type,i,lat:pos.lat-r*Math.sin(angle)/111320,lon:pos.lon+r*Math.cos(angle)/(111320*cos()),h:(Math.floor(now()/(15*minute))+i)%12,at:type==='boss'?(p.bossAt||0):0}
+ })
+ p.area={...pos,real,d,items};save()
+}
+function scale(){return $('atlas').clientWidth*.455/sense()*zoom}
+function paint(){
+ if(tab!==2||!p.area)return
+ const m=$('atlas'),w=m.clientWidth,h=m.clientHeight,s=scale(),x=w/2+pan[0],y=h*.49+pan[1],d=sense()
+ const ground=$('ground')
+ if(real){
+  const z=Math.max(3,Math.min(20,Math.round(Math.log2(40075017*cos()*s/256)))),N=2**z,px=40075017*cos()*s/N
+  const u=(pos.lon+180)/360*N,v=(1-Math.asinh(Math.tan(pos.lat*Math.PI/180))/Math.PI)/2*N
+  const left=Math.floor(u-x/px),top=Math.floor(v-y/px),id=[z,left,top,Math.ceil(w/px),Math.ceil(h/px)].join('/')
+  if(id!==tileKey){
+   tileKey=id;ground.replaceChildren()
+   for(let i=0;i<=Math.ceil(w/px);i++)for(let j=0;j<=Math.ceil(h/px);j++){
+    let img=new Image();img.onload=()=>{loadedMap=true;img.style.opacity=1};img.alt=''
+    img.src=`https://basemaps.cartocdn.com/light_all/${z}/${(left+i+N)%N}/${top+j}.png`
+    img.style.cssText=`left:${i*px}px;top:${j*px}px;width:${px+.6}px;height:${px+.6}px`;ground.append(img)
+   }
+  }
+  ground.style.transform=`translate(${x+(left-u)*px}px,${y+(top-v)*px}px)`
+ }
+ let markup=''
+ const put=(a,b,html,cl='')=>{markup+=`<div class="pin ${cl}" style="left:${x+a*s}px;top:${y+b*s}px">${html}</div>`}
+ for(const r of [d,reach()])put(0,0,`<div class="halo" style="width:${2*r*s}px"></div>`)
+ markers=p.area.items
+ for(const item of markers){
+  const {type,i,h,at}=item,[a,b]=distance(item)
+  if(at>now()||Math.hypot(a,b)>d||p.filter===1&&!['ore','herb'].includes(type)||p.filter===2&&['ore','herb'].includes(type))continue
+  const name=type==='gate'?chapters[Math.min(7,p.chapter)]:type==='boss'?bosses[rank()%4]:type==='mob'?'Yêu thú':type==='ore'?'Linh quặng':herbs[h]
+  const pic=type==='gate'?art(27,51):type==='boss'?face('demons',3,58):type==='mob'?face('spirits',0,46):art(type==='ore'?26:12+h,38)
+  put(a,b,btn('pick:'+i,pic+`<small>${name}</small>`,type+(type==='herb'&&h===p.target?' hunt':'')),Math.hypot(a,b)>reach()?'far':'')
+ }
+ for(const [j,m] of p.marks.entries())if(m.real===real)put(...distance(m),btn('unmark:'+j,art(28,35),'hut'))
+ if(p.home&&real===p.home.real){
+  const [hx,hy]=distance(p.home)
+  if(Math.hypot(hx,hy)*s>45)put(hx,hy,btn('tab:0',art(0,48)+'<small>Động phủ</small>','hut'))
+  else put(0,0,btn('tab:0',art(0,29),'hut'),'house')
+ }
+ put(0,0,btn('profile',face('hero',0,68,16),'me'))
+ $('points').innerHTML=markup
+}
+function pick(i,automatic=false){
+ const item=markers[i];if(!item||item.at>now())return
+ const {type,h}=item,dist=Math.hypot(...distance(item))
+ if(dist>reach()&&!((type==="mob"||type==="gate")&&dist<=sense()))return note('Ngoài tầm · Cần gần thêm '+fmt(dist-reach()))
+ if(type==='herb'||type==='ore'){
+  if(type==='herb'){p.herbs[h]++;p.seeds[h]++;item.h=(h+5)%12}else p.ore+=3
+  item.at=now()+(type==='herb'?15:30)*minute
+  if(!automatic)note(type==='herb'?herbs[h]+' +1 · Hạt +1':'Linh quặng +3')
+  burst(6,$('points').querySelector('[data-do="pick:'+i+'"]'));LS.sound('loot');save();paint();hud();return
+ }
+ const story=type==='gate',boss=type==='boss',level=story?Math.min(7,p.chapter):rank(),lord=level%4
+ scene={id:type+level,story,boss:boss||story,level,lord,name:story?chapters[level]:boss?bosses[lord]:'Rừng yêu thú'}
+ modal('encounter',title(scene.name,fmt(dist)+' · 5 đợt · '+bosses[lord])+`<div class="offer">${art(29,65)}${art(11)}${art(26)}${art(12+h)}</div>`+line('Linh thạch',12+4*level)+line('Tu vi',20+8*level)+btn('fight','Khiêu chiến','solid')+(boss?'<p>Hồi sau 4 giờ</p>':btn('repeat','Tự động lặp','plain')))
+}
+
+function burst(row=6,origin){
+ if(p.quiet||p.low)return
+ const el=document.createElement('div'),r=$('realm').getBoundingClientRect(),a=origin?.getBoundingClientRect()
+ el.className='flare';el.style.left=(a?a.left+a.width/2-r.left:r.width/2)+'px'
+ el.style.top=(a?a.top+a.height/2-r.top:r.height*.48)+'px'
+ el.style.backgroundPositionY=-128*row+'px';$('realm').append(el);setTimeout(()=>el.remove(),730)
+}
+function sync(id,html){const e=$(id);if(e._html!==html){e._html=html;e.innerHTML=html}}
+function hud(){
+ const full=p.xp>=need(),hero='<img src="assets/frames/hero/01-01.png"><span>Hàn Lập<small>'+stage()+'</small><i style="width:'+100*p.xp/need()+'%"></i></span>'
+ sync('crown',btn('profile',hero,'player'+(full?' ready':''))+btn('tab:4','<img src="assets/frames/jade/06-01.png">'+p.gold,'jade')+btn('settings','☰','more'))
+ $('ticker').innerHTML=btn(full&&!playing&&!tower&&!next?'profile':'tab:3',playing?'◉　'+p.farm.name+'　'+engine.wave()+'/5':next?'↻　Lượt tiếp · '+clock(next):tower?'Thí Luyện Tháp':full?'◆　Có thể đột phá':'◌　Tĩnh tu　'+Math.floor(p.xp)+' / '+need(),'status')
+ sync('routes',tabs.map((n,i)=>btn('tab:'+i,art(icons[i],i===2?42:31)+'<span>'+n+'</span>',(i===tab?'on ':'')+(i===0&&p.plants.some(g=>g&&g.end<=now())?'ready':''))).join(''))
+ if(playing||next)$('ticker').innerHTML+=btn('rest','Dừng','halt')
+ if(tab===2){
+ sync('kit',`<div class="location">${btn('gps',real?'◎ GPS':'◎ Bật GPS')}<span>${fmt(sense())} · chạm ${fmt(reach())}</span></div><div class="dock">${btn('zoom:1','＋')}${btn('zoom:0','−')}${btn('center','⌖')}${btn('filter',['Tất cả','Vật liệu','Địch'][p.filter])}</div><div class="credits">${real&&loadedMap?'<a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap</a> · <a href="https://carto.com/attributions" target="_blank">© CARTO</a>':'Địa hình minh họa'}</div>`)
+ }else sync('kit','')
+}
+const slots=['Phi kiếm','Hộ phù','Pháp ấn'],gearIcon=i=>engine.glyph([0,6,24][i])
+function profile(){
+ const gate=[14,18,22,26].indexOf(p.lv+1),cost=gate<0?0:100*(gate+1)
+ modal('profile',title('Hàn Lập',stage())+face('hero',0,102,16)+line('Tu vi',Math.floor(p.xp)+' / '+need())+line('Thần thức',fmt(sense()))+line('Sát thương trang bị','+'+equipPower()+'%')+`<div class="offer">${slots.map((n,i)=>btn('tab:4',gearIcon(i)+n+' +'+(p.gear[i]?.power||0))).join('')}</div>`+(gate<0?'':line(recipes[gate+2]+' ×1',cost+' thạch'))+btn('rise',p.lv>=29?'Viên mãn':'Đột phá','solid',p.lv>=29||p.xp<need()||gate>=0&&(!p.pills[gate+2]||p.gold<cost)))
+}
+function settings(){
+ modal('settings',title('Thiết lập',broken?'Không thể lưu trên trình duyệt này':'Tiến độ lưu trên thiết bị này')+['collect','salvage','quiet','low'].map((k,i)=>btn('option:'+i,['Tự nhặt gần mình','Phân giải đồ yếu mới nhặt','Giảm chuyển động','Tiết kiệm pin'][i]+' · '+(p[k]?'Bật':'Tắt'),'plain')).join('')+btn('gps','Cập nhật GPS','plain')+(real?btn('nogps','Tắt GPS','plain'):'')+btn('relocate','Đặt lại động phủ tại đây','plain',!p.home)+btn('journal','Nhật ký thu hoạch','plain'))
+}
+function garden(){
+ return title('Dược viên','Chọn hạt rồi chạm ô đất trống')+`<div class="strip">${herbs.map((n,i)=>btn('seed:'+i,art(12+i,36)+p.seeds[i],seed===i?'chosen':'')).join('')}</div>`+line(herbs[seed],time(grow(seed)))+`<div class="plots">${p.plants.map((g,i)=>btn('plot:'+i,g?art(g.end-now()>grow(g.id)*.6?24:12+g.id,54)+(g.end<=now()?'Thu hoạch':clock(g.end)):art(25)+'Trồng',g&&g.end<=now()?'ripe':'')).join('')}</div>`+line('Lục dịch · −2 giờ',p.dew+' / '+(5+rank()))+btn('harvest','Thu hoạch tất cả','plain')+btn('plant','Gieo ô trống','plain')+btn('expand','Thêm 3 ô · 120 thạch','plain',p.gold<120||p.plants.length>=15)
+}
+function residence(){
+ if(!p.home)return title('Động phủ','Chọn nơi an cư')+art(0,172)+`<p>${real?'Theo vị trí hiện tại':'Đang dùng vị trí mô phỏng'} · Lưu riêng trên máy</p>`+btn('create','Khai mở động phủ','solid')+(!real?btn('gps','Dùng GPS','plain'):'')
+ if(view==='garden')return garden()
+ if(view==='brew')return title('Luyện đan phòng',p.queue.length+' / 3 mẻ đang chờ')+p.queue.map(q=>line(recipes[q.id],clock(q.end))).join('')+recipes.map((n,i)=>btn('formula:'+i,art(30+i,54)+n+'<small>'+(p.books[i]?'Đã học':p.pages[i]+'/'+req[i]+' mảnh')+'</small>','listrow')).join('')
+ if(view==='forge')return title('Luyện khí','10 linh quặng · 20 linh thạch')+art(4,100)+line('Linh quặng',p.ore)+slots.map((n,i)=>btn('forge:'+i,gearIcon(i)+n+' +'+(p.gear[i]?.power||0)+' → +'+((p.gear[i]?.power||0)+2),'listrow',p.ore<10||p.gold<20)).join('')
+ return title('Động phủ',p.home.real?'An cư · Đã lưu vị trí':'An cư · Vùng mô phỏng')+`<div class="yard">${['Tĩnh tu','Dược viên','Luyện đan','Luyện khí','Tàng kinh'].map((n,i)=>btn(['tab:3','garden','brew','forge','tab:1'][i],art(i+1,i===0?105:81)+'<b>'+n+'</b>')).join('')}</div>`+btn('garden',art(10,48)+'Lục dịch　'+p.dew+' / '+(5+rank()),'plain')
+}
+function formula(i){
+ const ok=materials[i].every(h=>p.herbs[h]>=1),fee=10*(i+1)
+ modal('formula',title(recipes[i],i<2?'Dùng để tăng tu vi':'Đột phá '+ranks[i])+art(30+i,86)+materials[i].map(h=>btn('track:'+h,art(12+h,32)+herbs[h]+'　'+p.herbs[h]+'/1','listrow')).join('')+(p.books[i]?btn('mix:'+i,'Luyện · '+fee+' thạch · '+(i+1)*2+' phút','solid',!ok||p.gold<fee||p.queue.length>=3):btn('book:'+i,'Ghép tàn quyển · '+p.pages[i]+'/'+req[i],'solid',p.pages[i]<req[i]))+btn('garden','Đến dược viên','plain'))
+}
+function skills(){
+ const build=p.builds[p.slot],lv=p.schools[branch]
+ return title('Công pháp','Tối đa 2 hệ · Áp dụng từ lượt tiếp theo')+`<div class="offer">${p.builds.map((b,i)=>btn('slot:'+i,'Bộ '+(i+1),i===p.slot?'chosen':'')).join('')}</div><div class="offer">${engine.names.map((n,i)=>btn('branch:'+i,engine.glyph(i*6)+n+(build[i]?' •':''),branch===i?'chosen':'')).join('')}</div>`+line(engine.names[branch],ranks[lv])+btn('equip',build[branch]?'Gỡ hệ':'Trang bị','plain')+btn('school','Tiến giai · '+lv*40+' thạch','plain',lv>=5||p.gold<lv*40||rank()<lv)+`<div class="tree">${engine.arts.map(([n,r],i)=>Math.floor(i/6)===branch?btn('skill:'+i,engine.glyph(i)+n+'<small>'+(r>lv?ranks[r]:'Cấp '+p.learn[i])+'</small>',r>lv?'dim':''):'').join('')}</div>`
+}
+function skill(i){
+ const [n,r,c,desc]=engine.arts[i],v=p.learn[i],fee=c+v*13+v*v*3,cap=Math.min(6-r,p.schools[Math.floor(i/6)]-r+2)
+ modal('skill',title(n,ranks[r])+[face('jade',i===3?1:0,92),face('magic',i===6?1:2,92),face('dolls',i%2?4:1,92),face('jade',2,92)][Math.floor(i/6)]+`<p>${desc(Math.min(v+1,6-r))}</p>`+line('Hiện tại','Cấp '+v)+btn('learn:'+i,p.schools[Math.floor(i/6)]<r?'Cần tiến giai':v>=cap?'Đã tối đa':(v?'Nâng':'Học')+' · '+fee+' thạch','solid',p.schools[Math.floor(i/6)]<r||v>=cap||p.gold<fee))
+}
+function bag(){
+ let items=[]
+ const add=(id,a,n)=>{if(n)items.push(btn(a,art(id,41)+'<small>'+n+'</small>'))}
+ p.herbs.forEach((n,i)=>add(i+12,'track:'+i,n));p.seeds.forEach((n,i)=>add(25,'track:'+i,n))
+ p.pills.forEach((n,i)=>add(i+30,'pill:'+i,n));p.pages.forEach((n,i)=>add(11,'formula:'+i,n));add(26,'forge',p.ore)
+ return title('Túi trữ vật',p.bag.length+' / 60 món trang bị · Dư chuyển thành quặng')+btn('best','Mặc nhanh','plain')+btn('recycle','Rã đồ yếu','plain')+`<div class="pockets">${p.bag.map(({type,power},i)=>btn('item:'+i,gearIcon(type)+'<small>+'+power+'</small>',power>(p.gear[type]?.power||0)?'better':'')).join('')}${items.join('')}</div>`
+}
+function training(){
+ return title('Tu luyện',p.training?'Tĩnh tu · Tích lũy tối đa 8 giờ':p.farm?.name||'Thí luyện')+face('hero',0,110,16)+line('Tu vi',Math.floor(p.xp)+' / '+need())+line('Lịch luyện',p.runs+' lượt thắng')+(playing||next?btn('watch','Xem trận','solid')+btn('rest','Dừng và tĩnh tu','plain'):btn('tab:2','Đi lịch luyện','solid')+(p.farm&&(!p.farm.boss||p.farm.story)?btn('again','Tự động · '+p.farm.name,'plain'):'' )+btn('tower','Thí Luyện Tháp · 20 đợt','plain')+p.history.map((f,i)=>f.boss&&!f.story?'':btn('known:'+i,art(f.story?27:28,40)+f.name+' · Auto','listrow',!engine.ready())).join(''))+btn('journal','Nhật ký','plain')
+}
+function render(){
+ const combat=tab===3&&(tower||playing&&showFight)
+ $('realm').className=(combat?(tower?'tower':'battle'):'')+(p.low?' eco':'')+(p.quiet?' calm':'')
+ main.hidden=!combat;$('atlas').hidden=tab!==2;$('screen').hidden=tab===2||combat
+ $('crown').hidden=combat
+ if(tab===2)paint()
+ else if(!combat)$('screen').innerHTML=[residence,skills,null,training,bag][tab]()
+ hud()
+}
+function go(i,v=''){
+ if(tower&&i!==3)stop()
+ close();tab=i;view=v;showFight=i===3&&playing
+ $('screen').scrollTop=0;render()
+}
+function harvest(i){
+ const g=p.plants[i];if(!g||g.end>now())return
+ const count=1+Math.min(4,Math.floor((now()-g.end)/grow(g.id)))
+ p.herbs[g.id]+=count;p.seeds[g.id]+=2;p.plants[i]=0;log(herbs[g.id]+' +'+count);LS.sound('loot')
+}
+function install(i){
+ const g=p.bag[i],old=p.gear[g.type];p.gear[g.type]=g
+ if(old)p.bag[i]=old;else p.bag.splice(i,1)
+}
+
+function act(cmd){
+ const [a,b]=cmd.split(':'),i=Number(b),build=p.builds[p.slot]
+ switch(a){
+ case 'tab':go(i);break
+ case 'gps':
+  if(!p.useGPS)return modal('gps',title('Dùng vị trí hiện tại')+'<p>Vị trí vùng chơi được lưu trên thiết bị. Bản đồ tải các ô ảnh quanh bạn từ CARTO khi có mạng.</p>'+btn('consent','Bật GPS','solid')+btn('close','Tiếp tục mô phỏng','plain'))
+  close();locate();break
+ case 'consent':close();locate();break
+ case 'nogps':
+  navigator.geolocation?.clearWatch(watch);watch=null;p.useGPS=false;real=false;pos={lat:0,lon:0};pan=[0,0];zoom=1;tileKey='';loadedMap=false;$('ground').replaceChildren();populate();close();break
+ case 'unmark':p.marks.splice(i,1);break
+ case 'known':p.farm=p.history[i];p.auto=true;begin(p.farm);go(3);break
+ case 'filter':p.filter=(p.filter+1)%3;paint();break
+ case 'center':pan=[0,0];zoom=1;paint();break
+ case 'zoom':magnify(i?1.4:1/1.4);break
+ case 'pick':return pick(i)
+ case 'close':close();break
+ case 'profile':return profile()
+ case 'rise':{
+  const g=[14,18,22,26].indexOf(p.lv+1)
+  if(p.xp<need()||p.lv>=29)return
+  if(g>=0){if(!p.pills[g+2]||p.gold<100*(g+1))return;p.pills[g+2]--;p.gold-=100*(g+1)}
+  p.lv++;p.xp=0;populate();zoom=1;pan=[0,0];close();burst(4);LS.sound('rise');log('Đột phá · '+stage());break
+ }
+ case 'fight':case 'repeat':case 'again':
+  if(!engine.ready())return note('Đang nạp chiến trường')
+  if(playing||next)return note('Dừng lịch luyện trước khi đổi điểm')
+  p.auto=a!=='fight';begin(a==='again'?p.farm:scene);go(3);break
+ case 'rest':stop();go(3);break
+ case 'tower':if(!engine.ready())return note('Đang nạp chiến trường');tower=true;p.training=false;engine.tower();go(3);break
+ case 'watch':showFight=true;break
+ case 'journal':return modal('journal',title('Thu hoạch',p.runs+' lượt thắng')+p.log.map(s=>'<p>'+s+'</p>').join(''))
+ case 'settings':return settings()
+ case 'option':{
+  const k=['collect','salvage','quiet','low'][i];p[k]=!p[k];settings();break
+ }
+ case 'relocate':return modal('move',title('Di chuyển động phủ',real?'Chuyển đến vị trí GPS hiện tại':'Chuyển đến bản đồ mô phỏng')+btn('create','Xác nhận','solid'))
+ case 'create':p.home={...pos,real,id:p.home?.id||p.born,level:1};go(0);break
+ case 'garden':case 'brew':case 'forge':
+  if(a==='forge'&&b!==undefined){
+   if(p.ore<10||p.gold<20)return
+   p.ore-=10;p.gold-=20;p.gear[i]??={type:i,power:0};p.gear[i].power+=2;LS.sound('buy')
+  }
+  go(0,a);break
+ case 'seed':seed=i;break
+ case 'plant':case 'plot':{
+  const g=p.plants[i]
+  if(g){
+   if(g.end<=now())harvest(i)
+   else return modal('plant',title(herbs[g.id],clock(g.end))+art(12+g.id,88)+btn('water:'+i,'Dùng 1 giọt · −2 giờ','solid',!p.dew))
+  }else if(!p.seeds[seed])return note('Cần hạt giống · Thu thập trên bản đồ')
+  else p.plants.forEach((v,j)=>{if(!v&&p.seeds[seed]&&(a==='plant'||j===i)){p.seeds[seed]--;p.plants[j]={id:seed,end:now()+grow(seed)}}})
+  break
+ }
+ case 'water':if(p.dew&&p.plants[i]){p.dew--;p.plants[i].end-=2*hour;burst(5);LS.sound('rise');go(0,'garden')}break
+ case 'harvest':p.plants.forEach((_,j)=>harvest(j));break
+ case 'expand':if(p.gold>=120&&p.plants.length<15){p.gold-=120;p.plants.push(0,0,0)}break
+ case 'formula':if(!p.home)return go(0);return formula(i)
+ case 'track':return modal('herb',title(herbs[i],p.herbs[i]+' cây · '+p.seeds[i]+' hạt')+art(12+i,85)+btn('target:'+i,'Theo dõi trên bản đồ','solid')+btn('sow:'+i,'Đến dược viên','plain'))
+ case 'target':p.target=p.target===i?-1:i;p.filter=0;go(2);break
+ case 'sow':seed=i;go(0,'garden');break
+ case 'book':if(p.pages[i]>=req[i]){p.pages[i]-=req[i];p.books[i]=1;formula(i)}break
+ case 'mix':{
+  const fee=10*(i+1)
+  if(!p.books[i]||p.gold<fee||p.queue.length>=3||materials[i].some(h=>p.herbs[h]<1))return
+  p.gold-=fee;materials[i].forEach(h=>p.herbs[h]--)
+  p.queue.push({id:i,end:(p.queue.at(-1)?.end||now())+2*(i+1)*minute,n:Math.random()<.15?2:1})
+  go(0,'brew');burst(6);LS.sound('buy');break
+ }
+ case 'pill':if(i>=2)return profile();if(p.pills[i]&&p.xp<need()){p.pills[i]--;gain(i?150:50);note('Đã dùng '+recipes[i])}break
+ case 'branch':branch=i;break
+ case 'slot':p.slot=i;break
+ case 'equip':{
+  const n=build.filter(Boolean).length
+  if(build[branch]&&n===1)return note('Giữ ít nhất một hệ')
+  if(!build[branch]&&n===2)return note('Gỡ một hệ trước')
+  build[branch]=1-build[branch];break
+ }
+ case 'school':p.gold-=p.schools[branch]++*40;LS.sound('rise');break
+ case 'skill':return skill(i)
+ case 'learn':{const n=p.learn[i];p.gold-=engine.arts[i][2]+n*13+n*n*3;p.learn[i]++;LS.sound('buy');close();break}
+ case 'item':{const g=p.bag[i];return modal('item',title(slots[g.type],'Sát thương')+gearIcon(g.type)+line('Đang mặc → Món mới','+'+(p.gear[g.type]?.power||0)+'% → +'+g.power+'%')+btn('wear:'+i,'Trang bị','solid')+btn('scrap:'+i,'Phân giải · +2 quặng','plain'))}
+ case 'wear':install(i);close();break
+ case 'scrap':p.ore+=2;p.bag.splice(i,1);close();break
+ case 'best':for(let j=p.bag.length-1;j>=0;j--){let g=p.bag[j];if(g.power>(p.gear[g.type]?.power||0))install(j)}break
+ case 'recycle':p.bag=p.bag.filter(g=>{if(g.power>(p.gear[g.type]?.power||0))return true;p.ore+=2;return false});break
+ }
+ save();render()
+}
+let hold;let drag=new Map(),lastDist=0,moved=false
+function magnify(f){const z=Math.max(.6,Math.min(5,zoom*f));pan=pan.map(v=>v*z/zoom);zoom=z;paint()}
+const map=$('atlas')
+map.onpointerdown=e=>{
+ clearTimeout(hold)
+ if(!drag.size&&!e.target.closest('button')){
+  const rect=map.getBoundingClientRect(),dx=e.clientX-rect.left-rect.width/2-pan[0],dy=e.clientY-rect.top-rect.height*.49-pan[1]
+  hold=setTimeout(()=>{
+   moved=true;p.marks.push({real,lat:pos.lat-dy/scale()/111320,lon:pos.lon+dx/scale()/111320/cos()})
+   if(p.marks.length>8)p.marks.shift();save();paint();note('Đã đánh dấu · Chạm cổng để gỡ')
+  },650)
+ }
+ if(!drag.size)moved=false;drag.set(e.pointerId,[e.clientX,e.clientY]);lastDist=0}
+window.addEventListener('pointermove',e=>{
+ const old=drag.get(e.pointerId);if(!old)return
+ const dx=e.clientX-old[0],dy=e.clientY-old[1]
+ if(!moved&&Math.hypot(dx,dy)<6)return
+ clearTimeout(hold);moved=true;drag.set(e.pointerId,[e.clientX,e.clientY])
+ if(drag.size===2){const [a,b]=drag.values(),d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(lastDist)magnify(d/lastDist);lastDist=d}
+ else{pan[0]+=dx;pan[1]+=dy;paint()}
+})
+for(const k of ['pointerup','pointercancel'])window.addEventListener(k,e=>{clearTimeout(hold);drag.delete(e.pointerId)})
+map.onwheel=e=>{e.preventDefault();magnify(e.deltaY<0?1.15:1/1.15)}
+$('realm').addEventListener('click',e=>{
+ if(e.target===$('shade'))return close()
+ const b=e.target.closest('[data-do]');if(!b||moved&&map.contains(b))return
+ act(b.dataset.do)
+})
+window.addEventListener('resize',paint)
+function tick(){
+ if(document.hidden)return
+ const n=p.queue.length;advance()
+ if(next&&next<=now()&&p.auto){begin(p.farm);if(tab===3)showFight=true;render()}
+ if(tab===3&&!playing&&!tower&&!next&&$('shade').hidden){
+  const live=$('screen').querySelector('.pair b')
+  if(live)live.textContent=Math.floor(p.xp)+' / '+need()
+ }
+ if(tab===2&&!drag.size){
+  if(p.collect)for(const m of markers)if(m.at<=now()&&['herb','ore'].includes(m.type)&&Math.hypot(...distance(m))<=reach())pick(m.i,true)
+  if(markers.some(m=>m.at&&m.at<=now())){markers.forEach(m=>{if(m.at<=now())m.at=0});paint()}
+ }
+ let done=false
+ document.querySelectorAll('#realm [data-end]').forEach(el=>{const d=+el.dataset.end-now();if(d<=0&&el.textContent!=='0′ 0″')done=true;el.textContent=time(d)})
+ if((done||n!==p.queue.length)&&tab===0&&$('shade').hidden)render()
+ hud()
+}
+window.addEventListener('pagehide',save)
+document.addEventListener('visibilitychange',()=>{if(document.hidden){advance();save()}else{tick();if(offline){note(offline);offline=''};save()}})
+if(p.useGPS&&p.area?.real){real=true;pos={lat:p.area.lat,lon:p.area.lon}}
+populate();render()
+if(offline){note(offline);offline=''}
+if(p.auto&&p.farm){p.training=false;const r=setInterval(()=>{if(!p.auto||engine.ready()){clearInterval(r);if(p.auto&&!playing)begin(p.farm)}},350)}
+else p.training=true
+setInterval(tick,1000);setInterval(()=>{if(!document.hidden)save()},10000)
+navigator.permissions?.query({name:'geolocation'}).then(r=>{if(p.useGPS&&r.state==='granted')locate()}).catch(()=>{})
+})
+

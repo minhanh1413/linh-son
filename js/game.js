@@ -34,7 +34,8 @@ function mob(a,r,b=false,type=0){let h=(16+S.w*4+S.w*S.w*(.95+S.w*.065))*(1+max(
  h*=1+max(0,min(20,S.w)-7)*.061;
  if(type===11&&!b)h*=1.38;
  if(b)h*=1.28;
- const lord=b?max(0,floor(S.w/5)-1)%4:0;
+ if(S.field)h*=S.field.scale;
+ const lord=b&&S.field?S.field.lord:b?max(0,floor(S.w/5)-1)%4:0;
  S.m.push({lord,skill:1,anim:0,x:55+random()*430,y:S.mode=="choose"?80+random()*205:lab?random()*235:-12,h,max:h,type:b?3:type,b,r:b?38:18,cd:.2,v:((b?38:type==2?65:34)+min(35,S.w)*3.2+17)*(S.map?.86:1)*(type===4?.72:1),seed:random()*6,burn:0,tick:0,flash:0})}
 function start(resuming=false){
  while(S.offers.length)autoPick();
@@ -309,7 +310,7 @@ else if(S.mode==='choose'){
 }
 function toggle(){if(S&&['play','rest'].includes(S.mode)){paused=!paused;ui()}}
 $('pause').onclick=toggle;$('reset').onclick=restart;$('speed').onclick=()=>{$('speed').textContent=(rate=rate%3+1)+'×'};
-document.onkeydown=e=>{if(viewing||!S||e.target?.tagName==='SELECT')return;
+document.onkeydown=e=>{if($('realm')&&!$('realm').classList.contains('tower'))return;if(viewing||!S||e.target?.tagName==='SELECT')return;
  if(e.key==='Escape'&&drawer){openPane('');return}
  if(drawer)return;
  if(!e.repeat&&['KeyQ','KeyE'].includes(e.code)){castSeal(e.code==='KeyQ'?2:3);return}
@@ -744,6 +745,10 @@ function update(dt){
   spawnEnemy();
   s.left--;s.spawn=lab?.42:max(.24,.59-s.w*.019);
  }
+ if(s.field){
+  if(s.life<lifeMax()*.3&&s.pill){s.pill--;heal(80);fx(s.hero,45,110,.5)}
+  if(s.hp<95&&s.pot){s.pot--;s.hp=min(300,s.hp+65);fx(home,45,110,.5)}
+ }
  autoCast();enemiesMove(dt);
  let targets=near(home).filter(m=>m.y>55),e=targets[0],hero=s.hero;
  s.cd[0]-=dt;s.cd[1]-=dt;s.run=false;
@@ -791,9 +796,9 @@ function update(dt){
  });
  s.fx=s.fx.filter(z=>(z.t+=dt)<z.d);s.dead=s.dead.filter(z=>(z.age+=dt)<.68);s.m=s.m.filter(m=>m.h>0);
  if(s.hp<=0||s.life<=0||(!s.left&&!s.m.length&&!s.dead.length&&s.blades.every(b=>b.phase==='orbit'))){
-  s.end=clock;s.loot.forEach(collect);s.loot=[];s.mode=s.hp<=0||s.life<=0?'lost':s.w===20&&!s.endless?'won':'rest';
+  s.end=clock;s.loot.forEach(collect);s.loot=[];s.mode=s.hp<=0||s.life<=0?'lost':s.w===(s.field?5:20)&&!s.endless?'won':'rest';
  if(s.mode!=='lost')s.cleared=s.w;
- if(s.mode==='rest'){s.zones=[];s.darts=[];s.fires=[];s.p=[];s.rest=2.3;rewardWave();checkpoint();if(!s.offers.length)toast(s.qi>=100?'Đủ 100 khí · Chạm biểu tượng núi':'Qua đợt '+s.w+' · Tiếp theo đợt '+(s.w+1))}
+ if(s.mode==='rest'){s.zones=[];s.darts=[];s.fires=[];s.p=[];s.rest=s.field?1:2.3;if(!s.field)rewardWave();checkpoint();if(!s.offers.length)toast(s.qi>=100?'Đủ 100 khí · Chạm biểu tượng núi':'Qua đợt '+s.w+' · Tiếp theo đợt '+(s.w+1))}
  else settle();
  ui();
  }
@@ -946,7 +951,7 @@ for(const z of s.fx){
 if(!drawer&&!paused&&++panelTick%6===0)side();
 
 
-$('wave').textContent=lab?'Thử chiêu':'Đợt '+max(1,s.w)+(s.endless?' / ∞':' / 20');$('score').textContent=s.mode==='rest'?s.offers.length&&meta.priority===3?'Chờ chọn':'▶ '+Math.ceil(s.rest)+'s':'✦ '+s.k;
+$('wave').textContent=lab?'Thử chiêu':'Đợt '+max(1,s.w)+(s.field?' / 5':s.endless?' / ∞':' / 20');$('score').textContent=s.mode==='rest'?s.offers.length&&meta.priority===3?'Chờ chọn':'▶ '+Math.ceil(s.rest)+'s':'✦ '+s.k;
 }
 
 // Run state & progression. A checkpoint deliberately excludes live targets and projectiles.
@@ -960,7 +965,7 @@ function defaults(){
 }
 const savedKeys='w l learn k money qi life hp pill pot shield great autoSeal chosen stats gear fates relics offers fraction chests souls cleared revived bonus level map endless'.split(' ');
 function checkpoint(){
- if(lab||!S.w||!['play','rest'].includes(S.mode))return;
+ if(S.field||lab||!S.w||!['play','rest'].includes(S.mode))return;
  const snap={resting:S.mode==='rest',tab};
  for(const k of savedKeys)snap[k]=S[k];
  meta.save=JSON.parse(JSON.stringify(snap));LS.persist()
@@ -975,14 +980,14 @@ function resumeRun(){
 }
 function settle(){
  if(lab||S.settled)return;
- S.settled=true;S.earn=floor((S.cleared+floor(S.cleared/5)*2+(S.mode==='won'?10:0))*(S.level===2?1.5:S.level===1?.7:1));
+ S.settled=true;if(S.field){window.journey.finish(S.mode==='won',S.k);return}S.earn=floor((S.cleared+floor(S.cleared/5)*2+(S.mode==='won'?10:0))*(S.level===2?1.5:S.level===1?.7:1));
  meta.points+=S.earn;meta.best=max(meta.best,S.cleared);
  if(S.endless)meta.record=max(meta.record,S.cleared);
  if(S.mode==='won')meta.wins++;
  meta.save=null;LS.persist();sound(S.mode==='won'?'chest':'boom')
 }
 function syncBuild(){
- S.bonus=(fate(2)?1.5:1)*(gear(7)?1.1:1);
+ S.bonus=(S.field?.power||1)*(fate(2)?1.5:1)*(gear(7)?1.1:1);
  S.haste=(fate(11)?.86:1)*(S.map===1?1.08:1);
  S.life=min(S.life,lifeMax());
  for(let i=0;i<links.length;i++){
@@ -1135,7 +1140,7 @@ function hud(){
   $('buffs').innerHTML=badge.map((v,i)=>v?'<i title="'+['Lửa','Hộ ấn','Ma đạo','Nghịch mệnh','Liên kết','Tụ linh','Báo nguy'][i]+'" style="background-position:'+i*100/7+'% 0"></i>':'').join('');
   $('buffs')._flags=flags
  }
- $('trail').style.width=(s.endless?(s.w-1)%20+1:s.w)*5+'%';
+ $('trail').style.width=(s.endless?(s.w-1)%20+1:s.w)*(s.field?20:5)+'%';
  $('inventory').hidden=!s.w||lab;
  const inventoryKey=s.relics.map(r=>r.id+':'+r.tier).join(',');
  if($('inventory')._key!==inventoryKey){
@@ -1171,7 +1176,7 @@ $('ad').onclick=async()=>{
 
 if(typeof window!=='undefined'){
  document.addEventListener('visibilitychange',()=>{
-  if(document.hidden&&S&&!lab&&['rest','play'].includes(S.mode)&&!paused&&!drawer&&!viewing)toggle()
+  if(document.hidden&&S&&!S.field&&!lab&&['rest','play'].includes(S.mode)&&!paused&&!drawer&&!viewing)toggle()
  });
  document.addEventListener('click',e=>{if(e.target.closest('button'))sound('tap')},true)
 }
@@ -1179,6 +1184,7 @@ let last=0;
 function loop(ms){
  let dt=min(.05,(ms-last)/1000);last=ms;
  if(viewing){preview(dt);requestAnimationFrame(loop);return}
+ if($('game').parentElement?.hidden&&!S.field){requestAnimationFrame(loop);return}
  if(!drawer&&!paused){
   if(S.stop>0&&!meta.quiet){S.stop=max(0,S.stop-dt);draw();requestAnimationFrame(loop);return}
   clock+=dt*rate;S.shake=max(0,S.shake-dt);S.banner=max(0,S.banner-dt);
@@ -1191,8 +1197,19 @@ function loop(ms){
   }
   for(let i=0;i<rate*3&&S.mode==='play';i++)update(dt/3)
  }
- draw();requestAnimationFrame(loop)
+ if(!$('game').parentElement?.hidden)draw();requestAnimationFrame(loop)
 }
-Promise.all(pics.map(p=>p.decode())).then(()=>{bake();settings();reset();requestAnimationFrame(loop)}).catch(e=>{$('title').textContent='Không tải được hình ảnh';$('sub').textContent='Giữ thư mục assets cạnh index.html rồi mở lại game. '+e.message});
+let loaded=false;
+window.fieldEngine={
+ names,arts,glyph,ready:()=>loaded,
+ status:()=>S?.mode,wave:()=>S?.w||0,
+ tower(){reset();rate=1;ui()},
+ leave(){if(!S?.field)checkpoint();reset();rate=1},
+ run(field,l,learn){
+  reset();rate=2;S.field=field;S.l=l.slice();S.learn=learn.slice();S.level=0;S.endless=false;
+  S.gear=[];S.map=0;S.life=lifeMax();S.money=0;start()
+ }
+};
+Promise.all(pics.map(p=>p.decode())).then(()=>{bake();settings();reset();loaded=true;requestAnimationFrame(loop)}).catch(e=>{$('title').textContent='Không tải được hình ảnh';$('sub').textContent='Giữ thư mục assets cạnh index.html rồi mở lại game. '+e.message});
 
 })();
