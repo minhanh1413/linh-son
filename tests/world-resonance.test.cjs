@@ -4,18 +4,19 @@ const node=()=>({clientWidth:390,clientHeight:844,isConnected:true,hidden:true,i
   addEventListener(k,f){events[k]=f},getClientRects(){return [1]},
   getContext(){return {}},getBoundingClientRect(){return {width:390,height:844,left:0,top:0}},style:{setProperty(){}},classList:{contains:()=>false},
   querySelector(){return null},setAttribute(){},contains(){return false},append(){},replaceChildren(){}});
-const doc={hidden:false,getElementById:id=>nodes[id]??=node(),querySelector:()=>node(),querySelectorAll:()=>[],createElement:node,addEventListener(k,f){events[k]=f}};
+let picker,blob,storageFail=false;
+const doc={hidden:false,getElementById:id=>nodes[id]??=node(),querySelector:()=>node(),querySelectorAll:()=>[],createElement(tag){const n=node();n.click=()=>{if(tag==='input')picker=n};return n},addEventListener(k,f){events[k]=f}};
 let current,run,cast=0,chosen=null;
 const old={lv:0,xp:0,gold:45,builds:[[1,1,0,0],[0,1,0,0],[0,0,1,0]],slot:0};
-const ctx=vm.createContext({console,document:doc,navigator:{},localStorage:{
- getItem:key=>key==='linhson.world.1'?JSON.stringify(old):null,setItem:(key,s)=>{if(key==='linhson.world.1')current=JSON.parse(s)}
+const ctx=vm.createContext({console,document:doc,navigator:{},Blob,URL:{createObjectURL(b){blob=b;return 'blob:test'},revokeObjectURL(){}},localStorage:{
+ getItem:key=>key==='linhson.world.1'?JSON.stringify(old):null,setItem:(key,s)=>{if(storageFail)throw Error('quota');if(key==='linhson.world.1')current=JSON.parse(s)}
 },LS:{sound(){}},setTimeout(){},setInterval(){},clearTimeout(){},clearInterval(){},queueMicrotask,requestAnimationFrame(){},
 addEventListener(k,f){events[k]=f},performance:{now:()=>0}});
 ctx.window=ctx;ctx.LinhAnimation={load:()=>Promise.reject(Error("image intentionally unavailable"))};
 ctx.fieldEngine={names:['Kiếm','Phù','Khôi','Thể'],glyph:()=>'',arts:[],
  ready:()=>true,wave:()=>1,leave(){},run(f,l,learn){run={f,l,learn}},resonanceStatus:()=>chosen,
  castResonance(){cast++;return true}};
-for(const p of ['js/resonance.js','js/combo-skill-catalog.js','js/cast-preview-catalog.js','js/hunts.js','js/field-gear.js','js/world.js'])vm.runInContext(fs.readFileSync(p,'utf8'),ctx,{filename:p});
+for(const p of ['js/resonance.js','js/combo-skill-catalog.js','js/cast-preview-catalog.js','js/hunts.js','js/field-gear.js','js/world-backup.js','js/world.js'])vm.runInContext(fs.readFileSync(p,'utf8'),ctx,{filename:p});
 events.DOMContentLoaded();
 const command=cmd=>events.click({target:{closest:()=>({dataset:{do:cmd}})}});
 command('tab:1');command('combo');assert.match(nodes.popup.innerHTML,/Kiếm · Phù/);
@@ -66,3 +67,32 @@ command('gear-lock:'+regular);command('confirm-scrap:'+regular);
 assert.match(nodes.popup.innerHTML,/Nhận 2 linh quặng/);
 command('scrap:'+regular);assert.equal(current.ore,ore+2);
 console.log('Existing save loaded; equip, field HUD, valid cast path, actual rewards, duplicate settlement and defeat verified');
+
+(async()=>{
+ command('settings');assert.match(nodes.popup.innerHTML,/Sao lưu Thiên Địa/);
+ command('backup');command('backup-download');assert(blob);
+ const raw=await blob.text();
+ const currentSave=JSON.stringify(current);const provisional=JSON.parse(raw);
+ assert(!raw.includes('lat')&&!raw.includes('GPS'));
+ assert.equal(provisional.profile.gear[0].relic,'C01');
+ provisional.profile.gold=987;
+ provisional.profile.home={lat:12,lon:36};provisional.profile.__proto__={injected:true};
+ const incoming=JSON.stringify(provisional);
+ const m=ctx.LinhWorldBackup;
+ assert.equal('home' in m.decode(incoming),false);
+ assert.throws(()=>m.decode(raw.replace('"version": 1','"version": 2')));
+ assert.throws(()=>m.decode('a'.repeat(m.MAX_BYTES+1)));
+ const invalid=JSON.parse(raw);invalid.profile.learn[5]=99;
+ assert.throws(()=>m.decode(JSON.stringify(invalid)));
+ command('backup-pick');assert(picker);
+ picker.files=[{size:incoming.length,text:async()=>incoming}];await picker.onchange();
+ assert.match(nodes.popup.innerHTML,/Xác nhận thay tiến độ/);
+ assert.equal(JSON.stringify(current),currentSave);
+ storageFail=true;command('backup-apply');assert.equal(JSON.stringify(current),currentSave);
+ assert.match(nodes.notice.textContent,/giữ nguyên/);
+ storageFail=false;command('backup-apply');
+ assert.equal(current.gold,987);assert.equal(current.home,old.home??null);
+ assert.equal(current.auto,false);assert.equal(current.farm,null);
+ command('tab:2');command('hunt:C01');assert.equal(run.f.worn[0].relic,'C01');ctx.journey.finish(false,0);
+ console.log('Portable save roundtrip, no GPS fields, strict version/data checks, explicit apply and rollback on quota failure verified');
+})().catch(e=>{console.error(e);process.exitCode=1});
