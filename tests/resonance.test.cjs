@@ -51,6 +51,9 @@ window._resonanceTests=()=>{
  check(!S.resonance,'wrong group cleanly rejected');
  reset();check(!resonanceStatus(),'leave clears state');
  const hunts=window.LinhHunts;
+ let view='battle';$('realm').classList={contains:flag=>flag===view};$('shade').hidden=true;
+ const key=(code,other={})=>document.onkeydown({code,key:code.slice(-1).toLowerCase(),target:{tagName:'BODY'},preventDefault(){},...other});
+
  check(hunts.catalog.length===6&&!hunts.encounter('C06',11)&&!hunts.encounter('BAD',30),'hunt catalog and gate');
  for(const h of hunts.catalog){
   window.fieldEngine.run({...field,hunt:h.id,resonance:''},skills,learn);
@@ -77,10 +80,18 @@ window._resonanceTests=()=>{
   check(heavy&&elite.furyUsed&&heavy.duration>h.durationMs/1000,'elite telegraphs once');
   check(heavy.duration*heavy.impact>=1.2,'at least 1.2 real seconds to react');
   sealHud();check($('bossHud').className==='danger','boss panel warns during windup');
-  const lives=S.life;castSeal(2);
+  const lives=S.life;
+  view='';key('KeyQ');check(S.charge&&elite.swing===heavy,'minimized field ignores Q');
+  view='battle';$('shade').hidden=false;key('KeyQ');check(S.charge,'modal ignores Q');$('shade').hidden=true;
+  key('KeyQ',{repeat:true});key('KeyQ',{ctrlKey:true});key('KeyQ',{target:{tagName:'INPUT'}});
+  check(S.charge&&elite.swing===heavy,'repeat, modifier and typing do not use seals');
+  key('KeyQ');
+
   check(!elite.swing&&!S.charge&&S.life===lives,'Q interrupts without retaliatory hit');
   elite.h=max(elite.h,1);elite.stunned=0;elite.cd=0;
   enemiesMove(.01);check(elite.swing&&!elite.swing.heavy,'countered heavy does not repeat');
+  S.charge=true;key('KeyE');
+  check(!S.charge&&S.ward>S.t&&shielded(S.hero),'E uses Hộ ấn in visible patrol');
   S.m=[];S.left=0;S.dead=[];S.blades=[];update(.01);
   check(S.mode==='won'&&S.cleared===3,'patrol stops after three');
  }
