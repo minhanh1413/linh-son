@@ -325,10 +325,20 @@ else if(S.mode==='choose'){
 }
 function toggle(){if(S&&['play','rest'].includes(S.mode)){paused=!paused;ui()}}
 $('pause').onclick=toggle;$('reset').onclick=restart;$('speed').onclick=()=>{$('speed').textContent=(rate=rate%3+1)+'×'};
-document.onkeydown=e=>{if($('realm')&&!$('realm').classList.contains('tower'))return;if(viewing||!S||e.target?.tagName==='SELECT')return;
+document.onkeydown=e=>{
+ const realm=$('realm'),target=e.target;
+ if(viewing||!S||e.defaultPrevented||e.isComposing||target?.tagName==='SELECT')return;
+ const seal=e.code==='KeyQ'?2:e.code==='KeyE'?3:0;
+ if(realm&&!realm.classList.contains('tower')){
+  // The world/map owns its shortcuts; expose only the seals while a field fight is visible.
+  if(realm.classList.contains('battle')&&S.field&&$('shade')?.hidden&&seal&&!e.repeat&&
+     !e.ctrlKey&&!e.metaKey&&!e.altKey&&!target?.isContentEditable&&
+     !['INPUT','TEXTAREA'].includes(target?.tagName))castSeal(seal);
+  return;
+ }
  if(e.key==='Escape'&&drawer){openPane('');return}
  if(drawer)return;
- if(!e.repeat&&['KeyQ','KeyE'].includes(e.code)){castSeal(e.code==='KeyQ'?2:3);return}
+ if(!e.repeat&&seal){castSeal(seal);return}
  if(e.code==='Space'&&e.target?.tagName!=='BUTTON'){e.preventDefault();if(!e.repeat)toggle()}
  else if(/^[1-4]$/.test(e.key)){if(S.mode==='choose')choose(+e.key-1);else openPane('shop',+e.key-1)}};
 function test(i,l){
