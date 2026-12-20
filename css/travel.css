@@ -1,0 +1,73 @@
+#journey{display:block;width:100%;height:100%;touch-action:none}
+#pilot,#sanctum{position:absolute;inset:0;z-index:6;pointer-events:none;user-select:none;-webkit-user-select:none;touch-action:none}
+#pilot button,#joystick,#sanctum button{position:absolute;pointer-events:auto;touch-action:none;-webkit-touch-callout:none;background:var(--ink);box-shadow:var(--edge);border:1px solid var(--brass);color:var(--silk);font:700 14px var(--script);padding:5px}
+#compassBtn{top:calc(var(--cap) + 10px);right:10px;width:clamp(70px,20cqw,96px);aspect-ratio:1;border-radius:50%}
+#compass{width:100%;aspect-ratio:1;border-radius:50%;display:block}
+#regionName{position:absolute;white-space:nowrap;left:50%;bottom:-9px;transform:translateX(-50%);background:#193b35;border:1px solid var(--brass);padding:3px 7px;font-size:12px}
+#realm #kit .location{max-width:calc(100% - clamp(103px,27cqw,135px))}
+#realm #kit .dock{bottom:calc(var(--foot) + 160px)}
+#joystick,#pilot #surge{border-radius:50%;bottom:calc(var(--foot) + 22px);display:grid;place-items:center}
+#joystick{width:clamp(86px,25cqw,115px);aspect-ratio:1;left:5%;background:radial-gradient(#27564664,#122e2bc7);outline:1px solid #fff3c6aa;outline-offset:-9px}
+#stick{display:block;width:44%;aspect-ratio:1;border-radius:50%;border:3px double #dfb96f;background:radial-gradient(circle at 36% 24%,#c4efd3,#438779 34%,#122b2b 75%);box-shadow:0 4px 8px #123a2c77}
+#pilot #surge{width:clamp(72px,20cqw,90px);aspect-ratio:1;right:5%;font-size:17px;background:radial-gradient(#347e68,#122c2a 78%);outline:1px solid var(--brass);outline-offset:-7px}
+#pilot #surge:active{filter:brightness(1.5)}
+#restZen{right:calc(5% + clamp(78px,22cqw,100px));bottom:calc(var(--foot) + 57px);min-height:40px}
+#flyKit{right:6%;bottom:calc(var(--foot) + 118px);min-height:36px}
+#realm #ticker{z-index:7}
+#realm #ticker .status{max-width:45%;padding:6px 8px;font-size:12px}
+#realm #notice{z-index:55;pointer-events:none}
+#realm #notice button{pointer-events:auto}
+#realm.sitting :is(#crown,#routes,#kit,#pilot,#ticker){display:none}
+#realm.sitting #journey{animation:intoZen .72s ease both}
+@keyframes intoZen{from{transform:scale(.84);opacity:.1}}
+#verse{position:absolute;top:calc(9% + env(safe-area-inset-top));text-align:center;width:100%;font:700 clamp(24px,7cqw,38px) var(--script);color:#163931;text-shadow:0 0 4px #fff6de,0 0 14px #fffaee,0 1px #fff}
+#zenTools{position:absolute;bottom:calc(5% + env(safe-area-inset-bottom));width:100%;display:flex;justify-content:center;gap:5px;padding:0 8px}
+#zenTools button{position:relative;min-height:46px;border-radius:4px;padding:6px 2%;font-size:clamp(12px,3.5cqw,17px)}
+#realm #popup .waylist{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#realm #popup .waylist button{margin:0;padding:6px;font-size:14px}
+#worldScroll{width:min(100%,38dvh);cursor:crosshair;border:3px double #ae8251}
+.mountArt{display:block;width:80px;max-width:100%;aspect-ratio:1;background:url(../assets/sprites/ride.png) no-repeat;background-size:400% 400%;margin:-14px auto}
+#popup .bagGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#realm #popup .bagSlot{border:1px solid var(--grade);background:#fff2d490;aspect-ratio:1}
+#popup .bagSlot i{width:100%!important;height:100%!important}
+#popup .bagSlot b{display:none}
+#popup .equipped:before{content:'✓';position:absolute;top:1px;left:1px;background:#962f1f;color:white;padding:2px 4px}
+#realm #screen:has(.courtyard){padding:0}
+.courtyard{position:relative;height:100%;min-height:420px;background:url(../assets/sprites/home.jpg) center/100% 100%}
+#realm .courtyard h2{padding-top:12px;text-shadow:0 1px 4px white,0 0 12px #ffedbc}
+#realm #screen .courtyard .place{position:absolute;transform:translate(-50%,-50%);background:var(--ink);box-shadow:var(--edge);color:var(--silk);border:1px solid var(--brass);border-radius:3px;min-height:38px;padding:6px 11px;white-space:nowrap;font-size:15px}
+.place0{left:22%;top:34%}.place1{left:77%;top:34%}.place2{left:28%;top:56%}.place3{left:76%;top:56%}.place4{left:24%;top:80%}.place5{left:76%;top:81%}
+#realm #screen:has(.bagGrid) .bagSlot,#realm #screen .limb{animation:inkIn .33s ease-out}
+@keyframes inkIn{from{transform:translateY(8px);opacity:0}}
+@media(max-height:620px){#realm #kit .dock{right:2px;bottom:calc(var(--foot) + 140px)}#realm #kit .dock button{min-height:28px;padding:3px}#pilot #surge{bottom:calc(var(--foot) + 12px)}#flyKit{bottom:calc(var(--foot) + 96px)}}
+@media(prefers-reduced-motion:reduce){#realm.sitting #journey,#realm #screen:has(.bagGrid) .bagSlot,#realm #screen .limb{animation:none}}
+.lifeSprite{position:absolute;z-index:62;transform:translate(-50%,-50%);width:min(47cqw,216px);aspect-ratio:1;pointer-events:none;background-size:400% 400%;filter:drop-shadow(0 4px 5px #61382299)}
+.lifeSprite.work{width:88px}
+#realm #screen .courtyard .place:after{content:'';position:absolute;left:-10%;right:-10%;bottom:95%;height:12cqh}
+#realm #popup:has(.eqScroll) .eqScroll{animation:unroll .45s ease-out}
+#realm #popup:has(.revealItem) .itemRing{animation:revealItem 1.55s ease both}
+@keyframes revealItem{0%,64%{opacity:0;transform:scale(.55)}85%{opacity:1;transform:scale(1.14)}100%{transform:scale(1)}}
+#realm.calm *:is(.eqScroll,.itemRing),#realm.eco *:is(.eqScroll,.itemRing){animation:none!important}
+@media(prefers-reduced-motion:reduce){#realm #popup:has(.revealItem) .itemRing,#realm #popup:has(.eqScroll) .eqScroll{animation:none}}
+#realm #routes{transition:transform .35s,opacity .24s,visibility .24s}
+#realm.roaming #routes{transform:translateY(96%);opacity:0;pointer-events:none}
+#realm.roaming #kit .location{opacity:.42}
+#realm.sitting #points{visibility:hidden}
+#realm #popup .bagSlot{min-width:0}
+@media(max-height:650px){
+ #realm #kit .dock{right:auto;left:6px;bottom:calc(var(--foot) + 117px)}
+ #realm #kit .dock button{height:30px;min-height:30px;padding:2px}
+ #realm #kit .location button{font-size:12px}
+ #realm #kit .dock button:last-child{min-height:32px}
+}
+/* Keep the upper stage visible while inspecting a blade or cultivation progress. */
+#realm.sitting #shade{align-items:flex-end;background:linear-gradient(transparent 52%,#122d2b4d);padding:0 2% max(7px,env(safe-area-inset-bottom))}
+#realm.sitting #popup{max-height:43%;padding:26px 4% 12px}
+#realm.sitting #popup .itemRing{width:80px;margin-bottom:6px}
+#realm.sitting #popup .itemRing i{width:70px!important;height:70px!important}
+#realm.sitting #popup h3{font-size:18px}
+#realm.sitting #popup .bagGrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+#realm.sitting #popup .bagSlot i{position:absolute;inset:0}
+#realm.sitting #popup .equipped:before{z-index:2}
+#realm.sitting #popup .actor{display:none}
+#realm.sitting #verse{top:calc(6% + env(safe-area-inset-top))}

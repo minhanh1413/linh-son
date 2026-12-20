@@ -1,6 +1,6 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Linh Sơn • Thiên Địa</title><link rel="stylesheet" href="css/game.css"><link rel="stylesheet" href="css/ink.css"><link rel="stylesheet" href="css/world.css"></head>
-<body><div id="realm"><main hidden>
+<title>Linh Sơn • Thiên Địa</title><link rel="stylesheet" href="css/game.css"><link rel="stylesheet" href="css/ink.css"><link rel="stylesheet" href="css/world.css"><link rel="stylesheet" href="css/garden.css"><link rel="stylesheet" href="css/armory.css"><link rel="stylesheet" href="css/loading.css"><link rel="stylesheet" href="css/hud.css"><link rel="stylesheet" href="css/travel.css"><link rel="stylesheet" href="css/path.css"></head>
+<body><script src="js/loading.js"></script><div id="realm"><main hidden>
 <canvas id="game" width="1080" height="1520"></canvas>
 <header>
 <div class="top">
@@ -59,14 +59,25 @@
 </div>
 <dialog id=gallery><div class="line"><strong>Sổ chiêu thức</strong><button id=closeGallery>Đóng</button></div><select id=actor></select><canvas id=preview width=512 height=384></canvas><div id=clips></div><button id=slow>Chậm ×0.5</button> <button id=flip>Đổi hướng</button></dialog>
 </main>
-<div id="atlas"><div id="ground"></div><div id="points"></div></div>
+<div id="atlas"><div id="points"></div><canvas id="journey" hidden></canvas></div>
+<div id="pilot" hidden>
+ <button id="compassBtn" data-do="regions" aria-label="Mở địa đồ"><canvas id="compass" width="96" height="96"></canvas><span id="regionName"></span></button>
+ <div id="joystick" aria-label="Di chuyển"><i id="stick"></i></div>
+ <button id="surge"></button><button id="restZen" data-do="zen">Nhập định</button>
+ <button id="flyKit" data-do="rides">Phi hành</button>
+</div>
+<section id="sanctum" hidden><div id="verse"></div><div id="zenTools"></div></section>
+<div id="relicBar" aria-label="Kỹ năng pháp bảo"></div>
 <div id="fieldBar">
 <button data-do="minimize" aria-label="Thu nhỏ, tiếp tục đánh nền" title="Thu nhỏ"><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
 <div><b id="fieldName"></b><small id="fieldWave"></small></div>
 <button data-do="loop" id="fieldLoop" aria-label="Tự động lặp" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 11V9a4 4 0 0 1 4-4h13m-3-3 3 3-3 3M21 13v2a4 4 0 0 1-4 4H4m3-3-3 3 3 3"/></svg></button>
 <button data-do="rest" aria-label="Dừng lịch luyện" title="Dừng lịch luyện"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></svg></button>
 </div>
+<section id="gardenScene" aria-label="Dược viên" aria-hidden="true">
+<canvas id="gardenAir" aria-hidden="true"></canvas><div id="gardenUI"></div>
+</section>
 <div id="screen" hidden></div><div id="crown"></div><div id="kit"></div>
 <div id="ticker"></div><nav id="routes"></nav>
 <div id="shade" hidden><section id="popup" role="dialog" aria-modal="true"></section></div>
-<output id="notice" hidden></output></div><script src="js/systems.js"></script><script src="js/animation.js"></script><script src="js/skill-preview-catalog.js"></script><script src="js/world.js"></script><script src="js/game.js"></script></body></html>
+<output id="notice" hidden></output></div><script src="assets/audio/spritepilot.js"></script><script src="js/systems.js"></script><script src="js/animation.js"></script><script src="js/skill-preview-catalog.js"></script><script src="js/garden.js"></script><script src="js/equipment.js"></script><script src="js/armory-ui.js"></script><script src="js/travel.js"></script><script src="js/world.js"></script><script src="js/relic-battle.js"></script><script src="js/game.js"></script><script src="js/path.js"></script><script src="js/road.js"></script><script src="js/music.js"></script></body></html>

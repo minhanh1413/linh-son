@@ -1,0 +1,241 @@
+#road{position:absolute;inset:0;z-index:500;background:#f6f4e7;color:#223c35;font:16px/1.5 Georgia,serif;isolation:isolate}
+#road canvas{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+#road button,#roadBack{appearance:none;font:600 14px Georgia,serif;color:#203e34;background:#faf8ebde;border:1px solid #445c4933;border-radius:5px;padding:9px;min-height:40px;cursor:pointer;touch-action:manipulation}
+#road button:active{transform:scale(.96)}
+#road button.on{color:#fff8de;background:#245b4c}
+#road i{display:inline-block;width:36px;height:36px;vertical-align:middle}
+#road .rh,#road .ra,#road footer,#road article,#road output{position:absolute;left:0;right:0;text-align:center}
+#road .rh{top:0;padding:calc(15px + env(safe-area-inset-top)) 6% 52px;background:linear-gradient(#fffdf3f5,transparent);display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between}
+#road progress{accent-color:#276253;width:100%;height:8px}
+#road .ra{bottom:16%;padding:24px 0 6px;background:linear-gradient(transparent,#fffcf1ae)}
+#road small{display:block;font:13px/1.7 system-ui;margin:6px 0}
+#road .ra small{font:bold 17px Georgia,serif;text-shadow:0 0 4px white}
+#road footer{bottom:0;display:flex;background:#f9f7eced;padding:6px 0 calc(8px + env(safe-area-inset-bottom))}
+#road footer button{flex:1;background:none;border:0;padding:0;font-size:clamp(10px,3.2cqw,14px)}
+#road footer i{display:block;margin:auto}
+#road article{bottom:0;max-height:84%;overflow:auto;background:linear-gradient(110deg,#faf9ef,#eeeddb);border-top:2px solid #5b7968;box-shadow:0 -10px 40px #14292140;padding:0 4% 28px;animation:rise7 .24s ease-out}
+#road article header{position:sticky;top:0;display:block;text-align:left;background:#f7f5e7;padding:12px 0;border-bottom:1px solid #32463833;z-index:2}
+#road article header button{float:right;font-size:20px;line-height:16px}
+#road article button{margin:3px}
+#road article h3,#road article p{margin:12px 0}
+#road .weapon{border-left:4px solid;padding:8px;background:#fff8;margin:9px 0;animation:rise7 .3s}
+#road .node{border-left:1px solid #34765e;margin-left:18%;text-align:left;padding-left:10%;animation:rise7 .4s}
+#road.prayer article{max-height:51%}
+#road output{bottom:75%;width:fit-content;max-width:88%;margin:auto;padding:7px 14px;background:#183b33e6;color:#fff8e9;pointer-events:none;z-index:4}
+#road output:empty{display:none}
+#roadBack{position:fixed;top:10%;left:50%;transform:translateX(-50%);z-index:9999}
+@keyframes rise7{from{opacity:.2;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){#road *{animation:none!important}}
+#road .roadFX{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:6;background:radial-gradient(ellipse,#fbf7eae8,transparent 63%);animation:fade7 1.35s both}
+#road .roadFX>*{grid-area:1/1}
+#road .roadFX div{width:144px;height:144px;background:url(../assets/sprites/craft.png) 0 0/400% 400%;animation:brew7 1s steps(1) both}
+#road .roadFX.forge div{background-position-y:100%;animation:smith7 .68s steps(4) both}
+#road .roadFX em{width:200px;height:200px;background:url(../assets/sprites/world_fx.png) 0 100%/800% 600%;animation:sparks7 .75s .35s steps(8) both}
+#road .roadFX i{animation:item7 1.3s both}
+#road .roadFX.pull div,#road .roadFX.craft div{background:url(../assets/sprites/items.png) 20% 0/600% 400%;animation:scroll7 1s both}
+#road .roadFX.rise div{background:url(../assets/sprites/meditate.png) 0 66.666%/800% 400%;animation:sparks7 1s steps(8)}
+#road .roadFX.use div{background:url(../assets/sprites/tigers.png) 0 0/600% 600%;animation:assemble7 1s steps(6)}
+@keyframes brew7{0%{background-position:0 0}15%{background-position:33.33% 0}30%{background-position:66.66% 0}40%{background-position:100% 0}50%{background-position:0 33.33%}60%{background-position:33.33% 33.33%}70%{background-position:66.66% 33.33%}80%{background-position:100% 33.33%}90%{background-position:0 66.66%}100%{background-position:33.33% 66.66%}}
+@keyframes smith7{to{background-position-x:-576px}}
+@keyframes sparks7{to{background-position-x:114.2857%}}
+@keyframes assemble7{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0);background-position-x:120%}}
+@keyframes scroll7{from{transform:translateY(55px) rotate(-20deg) scaleX(.1)}to{transform:translateY(-32px)}}
+@keyframes item7{0%,45%{transform:scale(0)}80%,100%{transform:translateY(-88px) scale(2.4)}}
+@keyframes fade7{0%,100%{opacity:0}15%,85%{opacity:1}}
+#realm.battle #fieldBar [data-do=minimize],#realm.battle #fieldLoop{display:none}
+/* V6 ink HUD */
+#road{--ink:#243f38;--seal:#983d2d;--paper:#fff9e9;--jade:#226958}
+#road .rh{padding:calc(12px + env(safe-area-inset-top)) 4% 28px;background:linear-gradient(#fcf8eb 10%,#faf6eacc 60%,transparent);text-align:left}
+#road .profile{display:flex;align-items:center;gap:8px}
+#road .profile i{background:url(../assets/frames/hero/01-01.png) center 45%/132% no-repeat,#e6e4d4;border:2px solid #44695b;border-radius:50%;width:48px;height:48px;box-shadow:0 0 0 2px #fcf5e5,0 0 0 3px #768477}
+#road .profile small{font:12px Georgia;margin:1px 0}
+#road .profile progress{display:block;height:7px;width:26cqw}
+#road .rh button,#road .rail button,#road .ra button:not(.on){background:none;border:0;display:flex;align-items:center;gap:4px;padding:4px}
+#road .rh button{font-size:13px;line-height:1.4}
+#road .rh button b{color:var(--seal)}
+#road .summit{position:absolute;top:calc(12% + env(safe-area-inset-top));width:100%;text-align:center;text-shadow:0 1px 2px white;pointer-events:none}
+#road .summit b{font-size:clamp(17px,5.3cqw,24px);letter-spacing:1px}
+#road .summit div{display:flex;justify-content:center;align-items:center;gap:15px;margin-top:7px}
+#road .summit span{position:relative;background:#faf7ef;color:#596e5d;border:1px solid #809180;border-radius:50%;width:21px;line-height:19px;font-size:12px}
+#road .summit span+span:before{content:'';position:absolute;left:-16px;top:9px;width:15px;border-top:1px solid #728179}
+#road .summit .done,#road .summit .here{background:var(--jade);color:white;text-shadow:none}
+#road .summit .here{background:var(--seal);border-color:var(--seal);outline:1px solid #ac7864;outline-offset:2px}
+#road .rail{position:absolute;top:27%;left:2%;display:grid;gap:3px}
+#road .rail button{flex-direction:column;font-size:12px;gap:0;text-shadow:0 1px 2px #fff;background:#fffbedb8;border-radius:23px;padding:3px 4px 6px;box-shadow:0 1px 4px #25322e22}
+#road .ra{bottom:calc(13% + env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:6%;background:linear-gradient(transparent,#faf6e7da 42%,transparent);padding:18px 0}
+#road .ra button:not(.on){flex-direction:column;font-size:13px;text-shadow:0 1px white}
+#road .ra button.on,#road .ra button[data-r=abort]{color:#fff6df;font-size:17px;letter-spacing:1px;border-radius:45% 12% 40% 10%;padding:14px 24px;background:linear-gradient(165deg,#a94a35,#782c24);outline:1px solid #b99065;outline-offset:-4px;box-shadow:1px 4px 8px #47271a33}
+#road footer{background:linear-gradient(#fff9e9dd,#f7efdc),url(../assets/sprites/hud-paper.png) center bottom/cover;border-top:1px solid #bba886;box-shadow:0 -2px 0 #fff6de,0 -3px 0 #8a997b}
+#road footer button+button{border-left:1px solid #86795930}
+#road footer i{transform:scale(1.12);margin-bottom:4px;filter:drop-shadow(0 2px 1px #473a2526)}
+#road article{background:linear-gradient(#fcf7eccc,#fff9eddd),url(../assets/sprites/hud-paper.png) center/cover;border:1px solid #877555;outline:1px solid #af987b;outline-offset:-5px;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+#road article header{background:#f8f3e7;border-bottom:1px solid #92806988;margin-bottom:13px;min-height:56px}
+#road article header b{font-size:20px;color:var(--jade)}
+#road article header button{color:var(--seal);margin:0;float:right;border-radius:50%;width:40px}
+#road article button{border-color:#68644666;box-shadow:inset 0 0 0 2px #bfa87033}
+#road article .on{outline:1px solid #c3b28b;outline-offset:-4px}
+#road .weapon{padding:12px;background:#fffdf5c9}
+#road.prayer :is(.rail,.summit,.ra,footer){display:none}
+#road output{bottom:auto;top:31%;z-index:9}
+#road:has(article:not([hidden])) output{top:10%}
+#road button:focus-visible{outline:2px solid #94473a}
+@media(max-height:660px){#road .rail{top:24%;transform:scale(.83);transform-origin:left top}#road .ra{bottom:12%;padding:8px 0}#road .summit{top:14%}#road .summit small{margin:0}}
+#road .roadFX em{background-size:800% 800%;background-position-y:71.42857%}
+#road.managing .ra,#road.managing footer,#road.managing .rail{visibility:hidden}
+#road .rail button{font-variant-numeric:tabular-nums}
+#road .rh button,#road footer button{touch-action:manipulation}
+@media(prefers-reduced-motion:reduce){#road .roadFX{display:none}}
+
+/* Inventory, cultivation and battle dock */
+#road{--dock:calc(76px + env(safe-area-inset-bottom));font:700 15px/1.4 var(--script)}
+#road button,#road small,#roadBack{font-family:var(--script);font-weight:700}
+#road footer{height:var(--dock);box-sizing:border-box;background:linear-gradient(#203e37ee,#112c29f7),var(--paper);border-color:#d1b87c}
+#road footer button{color:#f5e6bc;min-width:0;line-height:16px}
+#road footer i{border-radius:50%;background-color:#eee6ce;box-shadow:0 0 0 1px #233931,0 0 0 2px #bca374;transform:none;margin-bottom:6px;transition:transform .2s}
+#road.managing:not(.prayer) footer{visibility:visible}
+#road.menu0 [data-r=tab0] i,#road.menu1 [data-r=tab1] i,#road.menu2 [data-r=tab2] i,#road.menu3 [data-r=tab3] i,#road.menu4 [data-r=tab4] i{transform:translateY(-4px);box-shadow:0 0 0 3px #ffda83,0 0 13px #ffdc81}
+#road:not(.managing) .ra{bottom:max(12%,var(--dock))}
+#road.managing:not(.prayer) article{bottom:var(--dock);max-height:calc(90% - var(--dock));box-sizing:border-box;padding-bottom:18px}
+#road article{border-radius:19px 19px 0 0;overscroll-behavior:contain}
+#road article header{display:flex;align-items:center;gap:8px;font-size:12px;justify-content:space-between;padding:6px 0;color:#655537}
+#road article header b{order:-1}
+#road article header button{order:2;background:#943e30;color:#fff3d5;padding:0;flex:none}
+#road article button{border-radius:10px;background:linear-gradient(#fffcee,#e9dcbf);box-shadow:inset 0 0 0 2px #fff9,0 2px 0 #75614355}
+#road article button.on{background:linear-gradient(#397564,#173f36);color:#fff4ce}
+#road .tiles{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:7px;margin:10px 0}
+#road article .tiles>button{padding:4px 1px;margin:0;min-width:0;font-size:13px}
+#road .tiles>button i,#road .recipe i{display:block;margin:auto}
+#road article button.gem{position:relative;aspect-ratio:1;max-height:88px;padding:0 0 9px;border:2px solid var(--tone);background:radial-gradient(circle at 50% 35%,#fffbea 12%,#fff8 74%,transparent),var(--tone);box-shadow:inset 0 0 0 2px #fffc}
+#road .gem em{position:absolute;bottom:0;right:0;font:700 12px/16px var(--script);padding:0 5px;border-radius:7px 0;color:white;background:var(--tone)}
+#road article button.chosen{outline:2px solid #25584a;outline-offset:1px}
+#road .chosen:after{content:'✓';background:#205747;color:#fff5d2;position:absolute;top:-4px;left:-4px;width:18px;line-height:18px;border-radius:50%}
+#road .band{display:flex;align-items:center;gap:10px;color:#31554a;font-size:17px;margin:14px auto 8px}
+#road .band:before,#road .band:after{content:'';height:3px;flex:1;border-block:1px solid #ab956866}
+#road .blade,#road .recipe{padding:10px 5px;border:1px solid #a8966959;border-radius:12px;background:#fffaf085}
+#road .blade{border-left:4px solid var(--tone);color:var(--tone);margin:9px 0}
+#road .blade i{float:left;transform:scale(1.3);margin:5px}
+#road .stat{clear:both;display:flex;gap:8px;align-items:center;font-size:13px;margin:7px 0;color:#294a40}
+#road .stat progress{flex:1;min-width:12px;width:auto;accent-color:var(--tone,#38695c)}
+#road .stat b{min-width:37px}
+#road .recipe button{padding:5px;font-size:13px}
+#road .altar{display:grid;place-items:center;width:92px;height:92px;margin:12px auto;border:3px double #a78b57;border-radius:50%;background:radial-gradient(#fffce6 28%,#b6cdbd88 67%,transparent 68%);box-shadow:0 0 0 5px #9f875424}
+#road .altar i{transform:scale(2);filter:drop-shadow(0 3px 2px #26483b42)}
+@media(prefers-reduced-motion:no-preference){
+ #road .altar i{animation:levitate7 2.6s ease-in-out infinite alternate}
+ @keyframes levitate7{to{transform:translateY(-5px) scale(2)}}
+}
+
+/* Ink wash workshop */
+#road .music{position:absolute;right:5%;top:calc(13% + env(safe-area-inset-top));border-radius:50%;color:#fff3c8;background:#25463f;border:2px double #c3af80;width:40px;height:40px;padding:0;font-size:21px}
+#road .music[aria-pressed=false]:after{content:'';position:absolute;inset:48% 13%;background:#ffb49c;transform:rotate(-45deg)}
+#road.managing .music{display:none}
+#road article{background:linear-gradient(#f9f5e7d9,#f6efdbee),var(--paper)}
+#road article header{background:linear-gradient(100deg,#193c36,#2c5047 72%,#1f3934);padding:4px 12px;margin-inline:-4%;color:#f4dfb4;border-bottom:3px double #c4a974}
+#road article header b{color:#fff2ce;letter-spacing:2px}
+#road article button:not(.gem):not(.on){border:0;background:radial-gradient(ellipse,#c6b48552,transparent 72%);box-shadow:none;border-radius:0;border-bottom:1px solid #987b4955}
+#road article button[data-r=close]{border-radius:50%;background:#8d3c2d;color:ivory}
+#road article button.on{border:0;background:linear-gradient(110deg,#183c36,#366256,#173932);color:#ffedbc;box-shadow:none;border-radius:25% 5% 30% 7%;outline:1px solid #c6af74;outline-offset:-4px}
+#road article>button.on{padding:12px 24px;font-size:17px;min-width:38%;letter-spacing:1px}
+#road .sanctuary,.relicStage{height:clamp(154px,30dvh,258px);position:relative;isolation:isolate;display:grid;place-items:center;margin:-12px -4% 8px;background:linear-gradient(#f6f1df54,#f5efdc36 55%,#f6efdc 99%),url(../assets/sprites/retreat.jpg) center 57%/cover;overflow:hidden}
+#road .smith,.relicStage{background-image:linear-gradient(#f3e8c644,#efdfb830 50%,#f6efdc),url(../assets/sprites/home.jpg)}
+#road .puppet{background-image:linear-gradient(#f3ecd02b,#f8edd921 55%,#f6efdc),url(../assets/sprites/meadow.jpg)}
+#road .sanctuary strong,#road .sanctuary span{position:absolute;color:#1d372f;text-shadow:0 0 3px #fff9df,0 0 8px #fff9df}
+#road .sanctuary strong{top:7%;left:6%;writing-mode:vertical-rl;font-size:18px;background:#fbf3d8dc;border-top:5px solid #963e2c;padding:6px 2px}
+#road .sanctuary span{bottom:3%;font-size:14px}
+#road .orbit,.relicStage:before{content:'';position:absolute;height:70%;aspect-ratio:1;top:8%;border:4px double #bba064;border-radius:50%;background:radial-gradient(#fff9daec,#fff9df88 60%,#f7efc5c9);outline:1px dashed #fff0bd;outline-offset:4px;box-shadow:0 0 25px #fff4cc;z-index:-1}
+#road .orbit:before,#road .orbit:after{content:'';position:absolute;inset:13%;border:1px solid #75613765;transform:rotate(45deg)}
+#road .orbit:after{transform:none}
+#road .sanctuary i{position:relative;top:-6%;transform:scale(2.65);filter:drop-shadow(0 3px 2px #30251559)}
+#road .puppet i{transform:scale(3.45)}
+#road .sanctuary+.tiles{display:flex;justify-content:center;gap:12px}
+#road .sanctuary+.tiles .gem{width:min(20%,68px);border-radius:50%;background:radial-gradient(#fff9e3,#e3d6af);border:2px double #998256}
+#road .sanctuary+.tiles em{right:50%;transform:translateX(50%);border-radius:8px;white-space:nowrap;background:#24483f}
+#road .stat progress{appearance:none;border:none;background:#ddd0ac;border-radius:10px;overflow:hidden}
+#road .stat progress::-webkit-progress-bar{background:#ddd0ac}
+#road .stat progress::-webkit-progress-value{background:linear-gradient(90deg,#204a42,var(--tone,#629c81));border-radius:10px}
+#road .recipe{background:linear-gradient(90deg,#8c673c20,transparent 10%,transparent 90%,#8c673c20),var(--paper);border-block:4px double #806543;border-radius:0}
+#road .recipe>i{transform:scale(1.5);margin:12px auto}
+#road .recipe b{display:block}
+#road .roadFX.use div{display:none}
+#road .roadFX.use i,#road .roadFX.relic i{animation:item7 1.3s both}
+@media(prefers-reduced-motion:no-preference){
+ #road .orbit,.relicStage:before{animation:circleSeal 36s linear infinite}
+ #road .puppet i{animation:dollIdle 1s steps(6) infinite}
+ #road .sanctuary:not(.puppet) i,.relicStage .eqArt{animation:floatSeal 2.6s ease-in-out infinite alternate}
+ @keyframes circleSeal{to{transform:rotate(360deg)}}
+ @keyframes dollIdle{to{background-position-x:-216px}}
+ @keyframes floatSeal{to{translate:0 -7px}}
+}
+#realm #popup .foundry .eqGrid{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:6px}
+#realm #popup .foundry .eqGrid button{flex:0 0 60px;scroll-snap-align:center}
+#realm #popup .foundry :is(.offer,.eqGrid) button{background:#f5ecd5;border:2px double #ad9468;border-radius:50%;aspect-ratio:1;box-shadow:inset 0 0 9px #84714755}
+#realm #popup .foundry :is(.offer,.eqGrid) button.chosen{background:#f8e9b7;border-color:#2a5649;outline:2px solid #2a5649;outline-offset:2px}
+#realm #popup .foundry .offer{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.relicStage{margin:0;height:180px}
+.relicStage b{position:absolute;bottom:0;color:#25423c}
+.relicStage .eqArt{margin-top:30px}
+#road .music.effects{right:auto;left:5%;font-size:12px}
+#road .music:not(.effects)[aria-pressed=false]:after{display:none}
+
+/* Battle loadout above the crafting dock */
+#road .loadout{position:absolute;inset:auto 0 var(--dock);padding:4px 4% 6px;background:linear-gradient(transparent,#fcf7e8ea 19%,#ede4c9)}
+#road.managing .loadout{display:none}
+#road .loadout>div{display:flex;justify-content:space-around}
+#road .loadout>div button{flex:1;position:relative;background:none;border:none;color:#234035;padding:4px 0 0;font-size:12px}
+#road .loadout i{display:block;margin:0 auto 3px;background-color:#eee6cf;box-shadow:0 0 0 1px #a18a61,inset 0 0 7px #90774566;border-radius:9px}
+#road .loadout button.on i{box-shadow:0 0 0 2px #39675b,inset 0 0 9px #5b937855}
+#road .loadout em{position:absolute;left:59%;top:1px;min-width:15px;border-radius:8px;background:#806b48;color:white;padding:1px 2px;font:700 11px var(--script)}
+#road .loadout .on em{background:#235548}
+#road .cultivate{display:flex;align-items:center;justify-content:space-between;width:100%;isolation:isolate;position:relative;overflow:hidden;padding:0 13px;background:#233d36;border:3px double #d6b77d;border-radius:19px;color:#fff6d9;text-shadow:0 1px 2px #17291d;min-height:34px;margin-bottom:5px}
+#road .cultivate progress{position:absolute;inset:0;height:100%;background:#253c35;appearance:none;z-index:-1}
+#road .cultivate progress::-webkit-progress-bar{background:#253c35}
+#road .cultivate progress::-webkit-progress-value{background:linear-gradient(#83be9b,#287960 42%,#235a50)}
+#road .cultivate strong{color:#ffde9f}
+#road:not(.managing) .ra{bottom:auto;top:28%;padding:0;gap:4%;left:17%;right:5%}
+#road .ra button.on{padding:12px 17px;font-size:16px}
+#road .rail{top:28%}
+#road .ra button:not(.on){font-size:12px}
+#road .ra i{height:36px}
+#road article .formation{position:relative;height:clamp(150px,26dvh,225px);margin:-12px -4% 0;background:linear-gradient(#f6f2dd30,#f6f2dd55 70%,#f6f2dd),url(../assets/sprites/retreat.jpg) center 57%/cover;isolation:isolate}
+#road .formation:before{content:'';position:absolute;inset:21% 12% 23%;border-radius:50%;border:3px double #947a45aa;outline:1px dashed #fff6dc;outline-offset:4px;background:radial-gradient(#fff6dc9e,transparent)}
+#road .formation small{position:absolute;bottom:0;width:100%;text-align:center;color:#233e34;text-shadow:0 0 5px white}
+#road .adept{position:absolute;left:50%;top:47%;width:100px;height:100px;transform:translate(-50%,-50%);background:url(../assets/sprites/idle-adept.png) 0 -1400px/600px 1600px;animation:adeptIdle 1.45s steps(6) infinite}
+@keyframes adeptIdle{to{background-position-x:-600px}}
+#road.menu8 article .formation button.flying{position:absolute;left:0;top:0;offset-path:ellipse(37% 28% at 50% 48%);offset-rotate:0deg;animation:swordCircle 10s linear var(--phase) infinite;min-width:44px;min-height:44px;padding:0;margin:0;background:none;border:none;filter:drop-shadow(0 2px 2px #1e423f99);z-index:1}
+#road .flying i{transform:rotate(25deg) scale(1.35)}
+@keyframes swordCircle{to{offset-distance:100%}}
+#road.menu8 [data-r^="view:"]{touch-action:none;cursor:grab;user-select:none;-webkit-touch-callout:none}
+#road.menu8 .bagScroll .inspect{outline:2px solid #b04c24;outline-offset:1px}
+#road .rack{padding:3px 0 14px;text-align:center}
+#road .rack .blade{margin:4px 0;padding:5px}
+#road .rack summary{font-size:13px;padding:7px;cursor:pointer}
+#road .swordGhost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-50%) scale(1.55);filter:drop-shadow(0 2px 3px #163e37)}
+#road.movingSword .formation .flying{animation-play-state:paused!important}
+#road.movingSword .rack,#road.overRing .formation{box-shadow:inset 0 0 0 2px #39705d,inset 0 0 20px #60957966}
+#road.overRing .rack{box-shadow:none}
+#road.menu10 footer [data-r=tab10] i,#road.menu7 footer [data-r=tab7] i{box-shadow:0 0 0 3px #ffda83}
+@media(max-height:700px){
+ #road{--dock:calc(62px + env(safe-area-inset-bottom))}
+ #road footer{padding-top:3px}
+ #road footer i{margin-bottom:1px}
+ #road .loadout{padding:0 3% 3px}
+ #road .cultivate{margin-bottom:1px;min-height:30px}
+ #road:not(.managing) .ra{top:30%;transform:scale(.9)}
+ #road .summit small{line-height:14px}
+}
+@media(prefers-reduced-motion:reduce){#road .adept{animation:none}#road.menu8 article .formation button.flying{animation-play-state:paused}}
+/* Keep the drop target in reach when the sword list scrolls. */
+#road.menu8 article{display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}
+#road.menu8 article header,#road.menu8 article .formation{flex:none}
+#road.menu8 .rack{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding-inline:5px}
+#road.menu8 .rack>button{padding:6px 9px}
+#road.menu8 .rack .band{margin:5px auto}
+#road.menu8 .rack .tiles{margin:6px 0}
+#road.menu8 .formation .flying:focus-visible{outline:2px solid #245b4c}
+#road.menu8.movingSword article .formation button.flying{animation-play-state:paused}
+@media(max-height:710px){
+ #road.menu8 article .formation{height:130px}
+ #road.menu8 .adept{transform:translate(-50%,-50%) scale(.75)}
+ #road.menu8 .rack .blade small{margin:1px}
+ #road.menu8 .rack .stat{margin:3px 0}
+}

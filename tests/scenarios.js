@@ -38,7 +38,7 @@ for(let branch=0;branch<4;branch++){
  }
  assert(S.k>0,'inactive');if(branch===0)assert(giant&&shield,'sword skills');if(branch===1)assert(phoenix,'bird')
 }
-lab=true;test(0,2);buy(1);update(.05);assert(S.blades.filter(b=>b.guard).length===2,'minimum shield');
+lab=true;test(0,2);buy(1);update(.05);assert(S.blades.length===1&&!S.blades[0].guard,'shield needs two owned blades');
 reset();S.life=50;use('pill');assert(S.life===130&&S.pill===0,'heal');
 S.money=0;S.l[0]=1;buy(0);assert(rank(0)===0,'no funds');
 mob(0,0,true);let rich=S.m[S.m.length-1];hit(rich,99999);S.loot.forEach(collect);assert(S.money===42&&S.pot===1,'boss chest');
@@ -76,7 +76,7 @@ assert(defender.h===remain,'postmortem hit');
 print('attack timing OK')
 lab=false;reset();choose(0);S.life=5;heroDamage(S.m[0],12);update(1/60);assert(S.mode==='lost','hero defeat');
 reset();S.l[3]=5;S.money=500;buy(23);S.life=1;heroDamage({},99);assert(S.life>1&&S.saved,'revive');S.t=2;S.life=1;heroDamage({},99);assert(S.life===0,'double revive');
-reset();S.l[0]=2;S.money=200;start();buy(1);update(.02);S.shield=false;update(.02);assert(S.blades.length===1,'shield disabled');S.shield=true;update(.02);assert(S.blades.length===3,'shield enabled');
+reset();S.l[0]=2;S.money=200;start();buy(1);update(.02);S.shield=false;update(.02);assert(S.blades.length===1,'shield disabled');S.shield=true;update(.02);assert(S.blades.length===1&&!S.blades[0].guard,'shield cannot create blades');
 print('hero hp / revival / toggle OK')
 reset();choose(0);S.qi=100;advanceBranch();
 assert(S.l[0]===1&&S.qi===100,'early breakthrough');
@@ -142,3 +142,38 @@ assert(S.life<lifeBefore&&S.hp===0,'boss hits hero directly')
 S.hero.y=180;duelBoss.cd=0;duelBoss.swing=null;enemiesMove(.01)
 assert(duelBoss.swing.target===S.hero,'boss targets hero')
 print('Seamless field transition, pursuit, duel target and damage OK')
+
+// Field-only basic attack and independent skills must also work without first-node purchases.
+for(const l of [[0,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1],[2,1,1,1]]){
+ reset();S.field={scale:1,power:1};S.l=l;S.learn=[...Array(24)].map((_,i)=>i%6===2&&l[floor(i/6)]?1:0);start()
+ S.autoSeal=false
+ for(let j=0;j<600;j++){update(1/60);if(j%30===0)draw()}
+ assert(S.k>0,'Field cannot attack '+l)
+ if(l.every(Boolean))assert(S.chosen.length===0&&!S.blades.length&&!S.casts&&!S.pets.length,'Four independent schools')
+}
+print('No-skill attack, non-sword builds and independent field skills OK')
+reset();S.field={scale:1,power:1,puppets:[8]};S.l=[0,0,5,0];start()
+S.left=0;S.m=[];mob(0,0,false,0)
+const entering=S.m[0];entering.x=270;entering.y=35
+Object.assign(S.pets[0],{x:270,y:70,spawn:0})
+for(let i=0;i<60;i++)enemiesMove(1/60)
+assert(entering.y>55,'Enemy stopped above targeting line')
+print('Puppet at spawn cannot stall a wave OK')
+
+for(const count of [0,1,2]){
+ reset();S.field={scale:1,power:1,swordCount:count};S.l=[2,0,0,0];S.learn[1]=1;start()
+ update(.02)
+ assert(S.blades.length===count&&S.blades.filter(b=>b.guard).length===(count>=2?2:0),'Owned blade count '+count)
+}
+
+// No hidden tiers from passive skills, even with high legacy discipline levels.
+for(const count of [0,1,2,4]){
+ reset();S.field={scale:50,power:1,talismanCount:count,puppets:count?[6]:[]}
+ S.l=[0,5,5,5];S.learn[8]=3;S.learn[19]=1;start();S.autoSeal=false
+ assert(lifeMax()===200&&S.pets.length===(count?1:0)&&(!count||S.pets[0].kind===6),'Implicit body bonus or puppet swap')
+ S.m=[];mob(0,0,false,0);S.m[0].y=240;S.spawn=50;S.casts=2;S.cd[1]=0;S.pulse=0
+ update(.01)
+ assert(S.p.filter(p=>p.row===10).length===count&&S.pulse===0,'Unexpected talisman count or body pulse')
+ assert(S.p.every(p=>p.row!==10||p.l===1),'Bonus fire tiers')
+}
+print('Talisman bounds, puppet identity and body passives OK')

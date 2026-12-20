@@ -1,0 +1,31 @@
+// Exercise actual generated controls with the same isolated world harness as relic-ui.
+eval(readFile('tests/world-preview.js').split("click('tab:1')")[0].replace(/load\('([^']+)'\)/g,(_,path)=>";"+readFile(path)+";")+`
+function assert(ok,msg){if(!ok)throw Error(msg)}
+window.location={hash:'#test-relics',protocol:'file:'}
+localStorage.getItem=()=>JSON.stringify({pills:[2,0,0,0,0,0]})
+events.DOMContentLoaded()
+click('eq:tab:1')
+assert(nodes.routes.innerHTML.split('hudArt').length===5,'navigation')
+const slots=nodes.screen.innerHTML.split('<button class="bagSlot').slice(1).map(v=>v.split('</button>')[0])
+assert(slots.length===14,'10 relics, 3 active swords, 1 reserve stack')
+for(const slot of slots)assert(/^\\d+$/.test(('<button '+slot).replace(/<[^>]+>/g,'')),'only count is visible')
+const stack=slots.find(v=>v.includes('<b>9</b>'))
+assert(stack,'9 identical reserve swords')
+const id=stack.match(/eq:item:(\\d+)/)[1]
+click('eq:item:'+id)
+assert(nodes.popup.innerHTML.includes('itemRing')&&nodes.popup.innerHTML.includes('eq:wear:'+id),'equipment details')
+click('eq:wear:'+id)
+assert(saved.equipmentV1.worn.includes(+id)&&nodes.screen.innerHTML.includes('<b>8</b>'),'equip one')
+click('eq:tab:2')
+click('eq:mat:1')
+assert(nodes.popup.innerHTML.includes('Linh quặng')&&nodes.popup.innerHTML.includes('eq:pin:1'),'material details')
+click('close')
+click('inspect:0:sow')
+assert(nodes.popup.innerHTML.includes('Hạt giống')&&nodes.popup.innerHTML.includes('data-do="sow:0"'),'seed details')
+click('close')
+click('inspect:0:pill')
+assert(saved.pills[0]===2&&nodes.popup.innerHTML.includes('Tụ Khí Đan'),'inspect first')
+click('pill:0')
+assert(saved.pills[0]===1&&nodes.shade.hidden,'consume exactly one')
+print('HUD, slot labels, stacking, equipment and item details OK')
+`)

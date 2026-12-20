@@ -1,0 +1,215 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linh Sơn · Phi kiếm và pháp bảo</title><style>
+*{box-sizing:border-box}body{margin:0;color:#213932;background:#f9f7ef;font:16px/1.62 system-ui}main{max-width:1140px;margin:auto;padding:36px 5% 100px}h1,h2{font-family:Georgia,serif;line-height:1.2;color:#154c3f}h1{font-size:clamp(28px,5vw,54px);margin:0}h2{margin:54px 0 20px;padding-top:18px;border-top:1px solid #cabd97;font-size:29px}a{color:#215c4f}nav{columns:2;column-gap:22px;padding:18px 0}nav a{display:block;break-inside:avoid;margin:0 0 7px;text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}li{margin:9px 0}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;background:#fffdf6;font-size:14px;min-width:570px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #e0dccf;vertical-align:top}th{background:#205345;color:white}td:first-child{font-weight:650;color:#184d3c;min-width:85px}tr:nth-child(odd){background:#edf2e9}blockquote{border-left:4px solid #a74c35;margin:12px 0;padding:10px 24px;background:#f3ebd8;font:italic 19px/1.65 Georgia}pre{overflow:auto;padding:20px;background:#1b3b35;color:#f7f2dc}aside{font-size:12px;letter-spacing:.15em;color:#983f29;margin-bottom:12px}footer{position:fixed;bottom:12px;right:12px}footer a{background:#164e40;color:white;padding:9px 14px;text-decoration:none;border-radius:22px;font-size:13px}@media(max-width:630px){nav{columns:1}main{padding-inline:16px}h2{font-size:24px}}@media print{footer,nav{display:none}body,table{font-size:10pt}main{max-width:none;padding:0}.scroll{overflow:visible}th{color:black}tr,blockquote{break-inside:avoid}h2{break-after:avoid}}
+</style><main id="top"><aside>LINH SƠN　/　THIẾT KẾ GAME　·　01</aside><h1>Linh Sơn · Phi kiếm và pháp bảo</h1><p>Cập nhật pháp bảo · B11 thay K09. Mỗi thanh thật cộng một lượt Tịch Tà Thần Lôi. B06, B10 dùng từ túi một lần mỗi trận, không đeo và không cộng chỉ số. Các mẫu còn lại tự đánh khi đeo. Toàn bộ 11 kỹ năng dùng từ thanh bên trái. Tra skills trong js/equipment.js và js/relic-battle.js cho phiên bản hiện hành. Các bảng dưới lưu thiết kế ban đầu.</p><p>Đặc tả sản phẩm và kế hoạch triển khai · Bản đề xuất 01 · 18/12/2026</p><nav><a href="#s1">1. Trải nghiệm đích</a><a href="#s2">2. Luật trang bị và thần thức</a><a href="#s3">3. Chỉ số và phẩm chất</a><a href="#s4">4. Chín mẫu phi kiếm</a><a href="#s5">5. Nguồn rơi và nguyên liệu</a><a href="#s6">6. Lò luyện và mười pháp bảo</a><a href="#s7">7. Thiên Nam Đệ Nhất Kiếm Tu</a><a href="#s8">8. Màn hình và dữ liệu</a><a href="#s9">9. Kế hoạch triển khai</a><a href="#s10">10. Nghiệm thu và cân bằng</a></nav><p><strong>Phạm vi đã chốt.</strong> Quái rơi vũ khí có chỉ số cơ bản. Mỗi vũ khí đang đeo tạo một phi kiếm mang hình dáng riêng. Được dùng nhiều loại cùng lúc nếu đủ thần thức. Pháp bảo do người chơi luyện từ vật liệu, mạnh hơn và có thuộc tính riêng. Bí văn là loại vật phẩm đọc được. Kỹ năng đặc biệt của vũ khí đỏ để sau.</p>
+<p><strong>Đề xuất để thử nghiệm.</strong> Toàn bộ con số, tên, tỷ lệ, công thức và thời lượng dưới đây là phương án thiết kế. Đã tích hợp vào Thiên Địa. Tham khảo AGENTS.md cho đường dẫn thực tế và ANIMATION_GUIDE.md cho atlas. Phạm vi là Thiên Địa, không dùng kho đồ hoặc pháp bảo của Tháp cũ. Giữ combo kỹ năng tắt.</p>
+<h2 id="s1">1. Trải nghiệm đích</h2>
+<ol>
+<li>Vào game với 0 kiếm. Đánh thường vẫn hạ được quái. Thắng Rừng yêu thú lần đầu nhận Thanh Trúc Kiếm và một cuộn bí văn. Người đã có save nhận ở trận Rừng thắng tiếp theo.</li>
+<li>Chạm kiếm vừa nhặt để xem hình bay thử và mức thần thức sau khi đeo. Đeo xong thấy kiếm quay cạnh nhân vật trên bản đồ. Trận kế tiếp dùng đúng thanh ấy.</li>
+<li>Trận Rừng thắng thứ ba bảo đảm có thêm một kiếm khác loại. Đeo hai thanh, người chơi có thể thử Kiếm thuẫn hoặc giữ cả hai tấn công. Học chiêu không tặng kiếm.</li>
+<li>Đọc bí văn, chọn một pháp bảo và ghim nguyên liệu thiếu. Thu thập trên bản đồ, đánh quái lấy lõi rồi mở lò trong Động phủ. Xem trước thành phẩm, đổi vật liệu để so sánh trước khi luyện.</li>
+<li>Mục tiêu dài hạn là tự chọn đội kiếm. Một người có thể chuyên đánh nhanh bằng kiếm nhẹ, người khác dùng ít kiếm nặng và dành thần thức cho pháp bảo phòng thủ.</li>
+</ol>
+<p><strong>Mốc thử.</strong> Sau ba trận Rừng thắng, có hai loại kiếm, đã thấy một lựa chọn đánh đổi và biết tìm lõi đầu tiên ở đâu. Sau 5–8 trận thắng đầu, người chơi chủ động nhặt nguyên liệu có thể luyện món đầu tiên. Không ép đọc sách để mở lò.</p>
+<h2 id="s2">2. Luật trang bị và thần thức</h2>
+<p>Giữ một quỹ chung. Hiện tại kỹ năng dùng tối đa 24 ô. Đề xuất giữ trần 24 chiêu và tiếp tục tăng tổng thần thức sau mốc 24 để còn chỗ cho kiếm.</p>
+<ul>
+<li>Tổng thần thức = 4 + cấp tu vi nội bộ + số ải cốt truyện đã vượt lần đầu. Với 29 cấp và 8 ải hiện có, tối đa 41. Mỗi chiêu đang dùng tốn 1. Học mà chưa dùng tốn 0.</li>
+<li>Đã dùng = số chiêu đang dùng + tổng phí kiếm + tổng phí pháp bảo. Hiển thị “Đã dùng 7/9 · còn 2”. Phẩm chất tăng chỉ số, giữ nguyên phí theo mẫu.</li>
+<li>Mỗi kiếm có mã cá thể riêng. Cho phép hai thanh cùng loại khác mã. Một mã chỉ được đeo một lần. Giới hạn thử 12 kiếm hiện diện gồm cả kiếm từ pháp bảo, tối đa 2 pháp bảo khác mẫu. Vượt một giới hạn thì báo rõ phần thiếu và giữ nguyên bộ cũ.</li>
+<li>Số kiếm = số vũ khí đang đeo + kiếm phụ do pháp bảo đang đeo cấp. Kiếm phụ chỉ hiện khi có ít nhất 1 kiếm thật. Tính vào điều kiện kỹ năng, không chiếm thêm thần thức, không nhân bản chỉ số, không thể bán, tháo riêng hay dùng làm phôi. Tháo nguồn thì mất đúng kiếm phụ của nguồn đó.</li>
+<li>Thiếu tài nguyên vẫn được học chiêu. Khi tháo món làm mất điều kiện, xem trước danh sách chiêu sẽ ngừng, chấp nhận mới tháo và trả lại ô. Giữ cấp đã học. Đủ lại thì người chơi tự bật. Không tự gỡ các chiêu khác để nhường chỗ.</li>
+<li>Thay đổi trên bản đồ có hiệu lực ngay. Trận đang đánh giữ nguyên danh sách và chỉ số đến hết 5 đợt, cả lúc thu nhỏ. Auto chốt lại ở lượt kế. Không sinh lại kiếm hoặc hồi máu giữa đợt do đổi đồ.</li>
+</ul>
+<div class="scroll"><table>
+<tr><th>Tình huống</th><th>Kết quả mong đợi</th></tr>
+<tr><td>4 điểm, Thanh Trúc 1 + Hàn Thiết 2 + Kiếm thuẫn 1</td><td>Vừa đủ. Hai thanh phòng thủ, nhân vật vẫn đánh thường. Muốn phóng cả hai thì gỡ thuẫn.</td></tr>
+<tr><td>Còn 1 điểm, thử đeo kiếm cần 3</td><td>Hiện “Thiếu 2 thần thức”. Có thể chọn thay món và tính lại trong cùng thao tác.</td></tr>
+<tr><td>8 điểm, ba kiếm phí 1 + 1 + 2, Kiếm Hạp 3, Đại kiếm thuật 1</td><td>Đúng 4 kiếm hiện diện. Tháo Hạp còn 3, Đại kiếm thuật ngừng, đã dùng còn 4/8.</td></tr>
+<tr><td>4 kiếm, bật cả thuẫn và Đại kiếm thuật</td><td>Ưu tiên 2 kiếm giữ thuẫn. Đại kiếm chờ đủ 4 kiếm rảnh, không lấy kiếm đang thủ. Hiện “2/4 kiếm rảnh”.</td></tr>
+<tr><td>6 kiếm, bật cả hai chiêu</td><td>Thuẫn giữ 3, còn 3. Có thể tắt thuẫn hoặc thêm kiếm thứ 7 để còn 4 kiếm công.</td></tr>
+</table></div>
+<p><strong>Thứ tự điều khiển.</strong> Xếp theo danh sách người chơi, kiếm phụ ở cuối. Khi bật thuẫn và đủ 2, giữ max(2, phần nguyên của N/2) thanh đầu. Đại kiếm mượn 4 thanh rảnh cuối khi hết hồi chiêu, trả về sau đòn. Không xóa vật phẩm. Các thanh còn lại phóng bình thường. Nếu tất cả đang thủ thì dùng đòn cơ bản. Không kích hoạt thêm hiệu ứng khi ghép nhiều hệ kiếm.</p>
+<h2 id="s3">3. Chỉ số và phẩm chất</h2>
+<p>Trang nhân vật hiển thị gốc, cộng thêm, tổng và nguồn từng dòng. Tách <strong>uy lực từng thanh</strong> khỏi <strong>chỉ số nhân vật</strong>. Một thanh mạnh không cộng nguyên sát thương của nó lên mọi thanh khác.</p>
+<div class="scroll"><table>
+<tr><th>Chỉ số</th><th>Gốc và cách áp dụng</th></tr>
+<tr><td>Sinh lực</td><td>200 + Cường thân hiện có + HP từ đồ. Sang trận mới mới áp dụng mức tối đa mới.</td></tr>
+<tr><td>Công lực</td><td>Hệ số hiện tại 1,35 + 0,09 × cấp. Nhân thêm (1 + tổng % công), tối đa +40% từ đồ.</td></tr>
+<tr><td>Hộ thể</td><td>0%. Cộng các dòng giảm sát thương, tối đa 30%. Áp dụng một lần cho nhân vật, không áp lên tượng hay rối.</td></tr>
+<tr><td>Bạo kích</td><td>6% cơ bản, tối đa 40%. Sát thương chí mạng gốc ×1,7, tối đa ×2,2.</td></tr>
+<tr><td>Ngự kiếm</td><td>Tăng tốc bay đi và về tối đa 40%. Tăng tốc phóng tối đa 25%, tách riêng với tốc bay. Chia thời gian chờ hiện có cho (1 + tốc phóng).</td></tr>
+<tr><td>Hồi phục</td><td>Cộng HP mỗi giây khi còn sống, tối đa 10 HP/giây từ đồ. Không kích hoạt hồi sinh.</td></tr>
+<tr><td>Thần thức, số kiếm</td><td>Hiển thị đã dùng/tổng, kiếm thật, kiếm phụ, số thủ và số rảnh. Không cấp thần thức từ món tự tiêu thần thức.</td></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>Phẩm chất</th><th>Hệ số uy lực và dòng cơ bản</th><th>Số dòng ngoài uy lực</th><th>Tỷ lệ khi rơi kiếm thường</th></tr>
+<tr><td>Trắng · Phàm</td><td>1,00</td><td>1</td><td>55%</td></tr>
+<tr><td>Lục · Linh</td><td>1,10</td><td>1</td><td>27%</td></tr>
+<tr><td>Lam · Huyền</td><td>1,22</td><td>2</td><td>12%</td></tr>
+<tr><td>Tím · Địa</td><td>1,36</td><td>2</td><td>5%</td></tr>
+<tr><td>Cam · Thiên</td><td>1,52</td><td>3</td><td>0,9%</td></tr>
+<tr><td>Đỏ · Cổ</td><td>1,70</td><td>3</td><td>0,1%</td></tr>
+</table></div>
+<p>Dòng đầu cố định theo loại. Dòng bổ sung lấy từ nhóm HP +20, công +2%, hộ thể +2%, bạo kích +1 điểm %, sát thương chí mạng +5 điểm %, tốc bay +5%, hồi +0,5 HP/giây. Không trùng chỉ số trên cùng món. Nhân hệ số phẩm chất, làm tròn một chữ số thập phân. Lưu kết quả ngay khi rơi. Kiếm đỏ dành trường specialId rỗng, không phát hiệu ứng ngầm.</p>
+<p><strong>Sát thương thử nghiệm.</strong> Với N kiếm đang phóng thường trong một lượt, mỗi kiếm gây uy lực × hệ số phẩm × (1 + 0,12 × cấp Kiếm ý) × công lực / √N, rồi xét chí mạng và giáp qua deal một lần. Kiếm phụ dùng 65% uy lực sau phẩm của thanh thật đầu tiên. Ví dụ hai kiếm trắng 86 và 98, cấp 0, chưa có buff, không chí mạng, tổng khoảng 176 trước giáp. Công thức chỉ áp cho đòn phi kiếm thường. Đòn hợp kiếm và va chạm thuẫn giữ công thức kỹ năng riêng. Đo lại bằng mô phỏng trước khi chốt.</p>
+<h2 id="s4">4. Chín mẫu phi kiếm</h2>
+<p>Số trong cột ải là số ải đã vượt để mở loại trong bảng rơi. Kiếm đã mở vẫn có thể rơi ở Rừng. Mỗi thanh có một thân kiếm dễ phân biệt ở kích thước 40–52 px.</p>
+<div class="scroll"><table>
+<tr><th>ID · tên</th><th>Ải</th><th>Phí</th><th>Uy lực</th><th>Dòng đầu</th><th>Hình dáng và dấu hiệu chuyển động</th></tr>
+<tr><td>K01 Thanh Trúc Kiếm</td><td>0</td><td>1</td><td>86</td><td>Tốc bay +6%</td><td>Xanh trúc có đốt, vệt lá mảnh khi về</td></tr>
+<tr><td>K02 Tùng Văn Kiếm</td><td>0</td><td>1</td><td>80</td><td>HP +25</td><td>Gỗ nâu vân thông, tua vải rung nhẹ</td></tr>
+<tr><td>K03 Hàn Thiết Kiếm</td><td>1</td><td>2</td><td>98</td><td>Hộ thể +3%</td><td>Bản dày đen, cạnh bạc lóe khi quay đầu</td></tr>
+<tr><td>K04 Bạch Lộ Kiếm</td><td>1</td><td>2</td><td>94</td><td>Hồi +1 HP/giây</td><td>Lưỡi trắng ngà, giọt sương ở chuôi</td></tr>
+<tr><td>K05 Xích Sa Kiếm</td><td>2</td><td>2</td><td>104</td><td>Công +3%</td><td>Lưỡi son răng nhỏ, vệt đỏ ngắn</td></tr>
+<tr><td>K06 Lưu Vân Kiếm</td><td>3</td><td>2</td><td>96</td><td>Bạo kích +2 điểm %</td><td>Thân cong xanh khói, đuôi mây cong</td></tr>
+<tr><td>K07 Tử Điện Kiếm</td><td>4</td><td>3</td><td>118</td><td>Chí mạng +10 điểm % sát thương</td><td>Lưỡi tím chẻ ngọn, nét sáng gãy lúc phóng</td></tr>
+<tr><td>K08 Trọng Nhạc Kiếm</td><td>5</td><td>3</td><td>124</td><td>HP +40</td><td>Thân rộng vuông xám, vòng bay trầm</td></tr>
+<tr><td>B11 Thanh Trúc Phong Vân Kiếm</td><td>8</td><td>3</td><td>160</td><td>Công +6%, tốc bay +12%, bạo kích +5% trước hệ số đỏ</td><td>Pháp bảo đỏ, thưởng vượt Trụy Ma Cốc lần đầu hoặc cấp bù. Luyện thêm tại lò. Trúc ngọc viền vàng, điện quang, không phân giải.</td></tr>
+</table></div>
+<p><strong>Chuyển động.</strong> Lúc đứng, mũi kiếm hướng lên, bay dọc theo quỹ đạo elip quanh thân. 1–6 thanh một vòng, 7–12 chia hai vòng lệch pha. Cùng vòng chia đều góc, giữ thứ tự ổn định. Đổi độ sâu để vẽ trước/sau nhân vật. Lúc phóng, mũi hướng theo vận tốc, quay về đúng vị trí cũ. Khi mục tiêu chết, kiếm quay về, không tạo bản sao. Mỗi thanh giữ cùng mã từ lúc bay quanh đến khi về. Màu phẩm chỉ ở chuôi và viền icon. Vệt son, sương, điện chỉ là hình ảnh.</p>
+<h2 id="s5">5. Nguồn rơi và nguyên liệu</h2>
+<p><strong>Vũ khí.</strong> Đề xuất chốt thưởng cuối trận thắng để khớp reward hiện tại. Quái có thể hiện vệt rơi trong trận. Mỗi trận có tối đa một kiếm. Rừng 18%, ải cốt truyện 30%, boss bản đồ 60%. Sau 5 trận thắng liên tiếp không ra kiếm, trận thắng tiếp theo chắc chắn có. Mỗi lần nhận kiếm, kể cả quà bảo đảm, đặt lại bộ đếm. Chọn đều giữa các loại đã mở, sau đó xét phẩm. Lần thắng Rừng thứ 1 và 3 thay lượt quay bằng K01 trắng và K02 lục, không nhận hai lần. Thua hoặc dừng không tăng bộ đếm.</p>
+<p><strong>Auto và túi.</strong> Auto trực tuyến và nhận bù offline dùng cùng quy tắc theo từng lượt đã được advance tính. Chỉ cấp một bí văn cho mỗi save. Khi túi đạt 120 trang bị, lưu đồ mới trong danh sách chờ nhận và dừng Auto sau đợt kết toán. Không xóa món đỏ hoặc món khóa. Cho phân giải thủ công kiếm chưa đeo để thu 1/2/3/5/8/12 linh quặng theo phẩm. Xác nhận riêng từ tím trở lên. Chưa phân giải pháp bảo ở bản đầu.</p>
+<div class="scroll"><table>
+<tr><th>Mã</th><th>Nguyên liệu</th><th>Tính chất</th><th>Nguồn và sản lượng đề xuất</th></tr>
+<tr><td>M01</td><td>Linh quặng</td><td>Nền luyện</td><td>Dùng p.ore đang có, +3 mỗi mỏ hoặc +1 mỗi lượt thắng</td></tr>
+<tr><td>M02</td><td>Thanh Trúc</td><td>Mộc</td><td>Dùng p.herbs[6] từ bản đồ và Dược viên</td></tr>
+<tr><td>M03</td><td>Huyền Thiết</td><td>Kim</td><td>Mỏ hiện tại cho thêm 1, hồi cùng mỏ</td></tr>
+<tr><td>M04</td><td>Hàn Ngọc</td><td>Thủy</td><td>Điểm khe suối mới, +1 mỗi 30 phút</td></tr>
+<tr><td>M05</td><td>Xích Sa</td><td>Hỏa</td><td>Điểm vách đá mới, +1 mỗi 30 phút</td></tr>
+<tr><td>M06</td><td>Hoàng Tinh</td><td>Thổ</td><td>Điểm sườn núi mới, +1 mỗi 30 phút</td></tr>
+<tr><td>M07</td><td>Yêu hạch</td><td>Lõi phổ thông</td><td>Mỗi trận Rừng thắng +1, dùng được từ đầu</td></tr>
+<tr><td>M08</td><td>Sơn Tủy</td><td>Lõi phòng thủ</td><td>Thắng Sơn Nhạc +1</td></tr>
+<tr><td>M09</td><td>Hồ Tâm</td><td>Lõi linh động</td><td>Thắng Cửu Vĩ +1</td></tr>
+<tr><td>M10</td><td>Độc Tinh</td><td>Lõi sinh cơ</td><td>Thắng Thiên Độc +1</td></tr>
+<tr><td>M11</td><td>Ma Tinh</td><td>Lõi công kích</td><td>Thắng Ma Tôn +1</td></tr>
+</table></div>
+<p>M08–M11 cũng rơi khi thắng ải có cùng lord, kể cả đánh lại. Bổ sung chọn lại ải đã qua ngay tại cổng xanh để tránh mất nguồn farm khi đổi cảnh giới. Giữ hồi boss bản đồ 4 giờ. Lõi không mọc trên bản đồ. Điểm mới thêm cuối mảng, giữ ID cổng và vị trí Dược viên. Bộ lọc Vật liệu, tự nhặt và ghim mục tiêu phải nhận các điểm mới.</p>
+<h2 id="s6">6. Lò luyện và mười pháp bảo</h2>
+<p><strong>Cách mở.</strong> Khi nhận Yêu hạch đầu tiên, mở vĩnh viễn Lò luyện trong Động phủ, tách khỏi Luyện đan. Chọn mẫu → chọn chủ liệu → chọn phụ liệu → xem tên, hai dòng cơ bản, hiệu ứng riêng, phí đeo và chi phí → luyện → cất vào túi. Luyện thành công 100%, không tự đeo. Thiếu thần thức vẫn luyện được. Thiếu nguyên liệu thì nút chính dẫn tới nguồn thiếu.</p>
+<p><strong>Công thức chung.</strong> Mỗi món dùng 3 đơn vị chủ liệu + 2 đơn vị phụ liệu + linh quặng + lõi và linh thạch theo bậc. Chọn hai loại khác nhau trong M02–M06. Chủ liệu quyết định tiền tố tên, màu điểm nhấn và dòng chính. Phụ liệu cho dòng phụ. Lõi quyết định mẫu có thể luyện. Không đảo ngẫu nhiên sau khi xác nhận.</p>
+<div class="scroll"><table>
+<tr><th>Vật liệu</th><th>Tiền tố</th><th>Dòng cơ sở R</th><th>Dấu hiệu trên pháp bảo</th></tr>
+<tr><td>Thanh Trúc</td><td>Thanh Trúc</td><td>+40 HP</td><td>Vân lá ngọc</td></tr>
+<tr><td>Huyền Thiết</td><td>Huyền Thiết</td><td>+5% công</td><td>Viền thép sẫm</td></tr>
+<tr><td>Hàn Ngọc</td><td>Hàn Ngọc</td><td>+2 HP/giây</td><td>Giọt lam</td></tr>
+<tr><td>Xích Sa</td><td>Xích Sa</td><td>+4 điểm % bạo kích</td><td>Ấn son</td></tr>
+<tr><td>Hoàng Tinh</td><td>Hoàng Tinh</td><td>+5% hộ thể</td><td>Gân đá vàng</td></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>Bậc</th><th>Phí luyện</th><th>Hệ số chính / phụ</th><th>Điều kiện mở</th></tr>
+<tr><td>I · Lam</td><td>6 quặng + 60 thạch</td><td>1,5R / 1R</td><td>Đã nhận M07</td></tr>
+<tr><td>II · Tím</td><td>12 quặng + 120 thạch</td><td>2R / 1,25R</td><td>Qua ải 2</td></tr>
+<tr><td>III · Cam</td><td>20 quặng + 220 thạch</td><td>2,5R / 1,5R</td><td>Qua ải 4</td></tr>
+</table></div>
+<p><strong>Tên = tiền tố chủ liệu + tên mẫu.</strong> Mỗi pháp bảo có hai dòng trên và một nội tại. Pháp bảo có ngân sách chỉ số cao hơn kiếm cùng phẩm. Không món nào tự cấp thần thức. Mỗi dòng làm tròn một chữ số thập phân trước khi cộng.</p>
+<div class="scroll"><table>
+<tr><th>ID · mẫu</th><th>Bậc</th><th>Lõi</th><th>Phí đeo</th><th>Nội tại</th><th>Dấu hiệu khi kích hoạt</th></tr>
+<tr><td>B01 Kiếm Hạp</td><td>I</td><td>3 M07</td><td>3</td><td>+1 kiếm phụ khi có kiếm thật</td><td>Hộp mở, kiếm nhỏ rời vỏ</td></tr>
+<tr><td>B02 Hộ Tâm Kính</td><td>I</td><td>3 M07</td><td>2</td><td>Chặn 25 sát thương đầu mỗi đợt, phần dư trừ HP</td><td>Mặt gương lóe rồi mờ</td></tr>
+<tr><td>B03 Truy Phong Linh</td><td>I</td><td>4 M07</td><td>2</td><td>+15% tốc bay đi và về</td><td>Chuông nghiêng khi kiếm rời vòng</td></tr>
+<tr><td>B04 Định Sơn Ấn</td><td>II</td><td>2 M08</td><td>3</td><td>Giảm 15% sát thương từ boss sau hộ thể</td><td>Ấn vuông dưới chân khi bị đánh</td></tr>
+<tr><td>B05 Huyễn Nguyệt Luân</td><td>II</td><td>2 M09</td><td>3</td><td>Mỗi lượt phóng thường thứ ba, tăng 25% sát thương lượt đó</td><td>Vành trăng sáng dần ba nấc</td></tr>
+<tr><td>B06 Dưỡng Sinh Bình</td><td>II</td><td>2 M10</td><td>3</td><td>Khi kết thúc đợt còn sống, hồi 8% HP tối đa</td><td>Một giọt ngọc rơi xuống</td></tr>
+<tr><td>B07 Tụ Khí Phiên</td><td>II</td><td>2 M07 + 1 M08</td><td>3</td><td>+12% tốc phóng kiếm</td><td>Dải cờ tung khi bắt đầu tích lực</td></tr>
+<tr><td>B08 Phá Quân Toa</td><td>III</td><td>2 M11</td><td>4</td><td>Đòn kiếm thường gây thêm 20% sát thương lên boss</td><td>Đầu thoi lóe tại điểm trúng</td></tr>
+<tr><td>B09 Vạn Kiếm Đồ</td><td>III</td><td>2 M09 + 2 M11</td><td>5</td><td>+2 kiếm phụ khi có kiếm thật</td><td>Cuộn tranh mở, hai bóng kiếm tách ra</td></tr>
+<tr><td>B10 Niết Bàn Đăng</td><td>III</td><td>2 M10 + 2 M08</td><td>4</td><td>Một lần mỗi trận, hồi 15% HP tối đa khi còn sống dưới 25% HP</td><td>Đèn sáng rồi tắt tới trận sau</td></tr>
+</table></div>
+<p><strong>Ví dụ đối chiếu.</strong> 3 Thanh Trúc + 2 Huyền Thiết + 6 quặng + 3 Yêu hạch + 60 thạch → Thanh Trúc Kiếm Hạp, +60 HP, +5% công, +1 kiếm phụ. Đảo hai loại nguyên liệu và đổi lượng tương ứng → Huyền Thiết Kiếm Hạp, +7,5% công, +40 HP, cùng nội tại. Nếu trang bị cả B01 và B09, cộng tối đa 3 kiếm phụ, vẫn phải tuân thủ trần 12.</p>
+<p><strong>Thứ tự xử lý.</strong> Sát thương vào → giảm theo kỹ năng và hộ thể → B04 nếu đúng nguồn → B02 hấp thụ dần cho đến hết 25 điểm → trừ HP → xét hồi sinh hiện có. B10 chỉ xét khi HP sau đòn còn dương và không vừa hồi sinh. B06 không cứu nhân vật đã chết. Khi sang đợt chỉ nạp lại B02. Hiệu ứng phóng tính theo lượt, không tính theo số mục tiêu hay số thanh.</p>
+<h2 id="s7">7. Thiên Nam Đệ Nhất Kiếm Tu</h2>
+<p><strong>Loại mới · Bí văn.</strong> Mã BOOK01, duy nhất, vĩnh viễn. Nằm trong Túi trữ vật → Bí văn. Chạm cuộn trúc để mở, đọc lại tùy ý, nhớ trang cuối và chỉ mục đã xem. Đóng sách quay về đúng màn trước. Phân biệt với mảnh đan phương đang có. Không tiêu hao, không cộng chỉ số, không bắt buộc đọc.</p>
+<p><strong>Mẫu lời mở đầu trong game</strong></p>
+<blockquote>
+<p>Năm ấy ở Thiên Nam, ta thắng trận đầu bằng một thanh kiếm trúc. Đến khi có bốn thanh, ta thua. Hai thanh còn giữ bên mình, hai thanh đã bay đi. Ta gọi đại kiếm giữa lúc chẳng còn lấy một thanh rảnh.</p>
+<p></p>
+<p>Từ đó, trước khi rút kiếm, ta đếm ba lần. Một lần xem mình có bao nhiêu. Một lần xem giữ được bao nhiêu. Lần cuối, xem còn bao nhiêu có thể trở về.</p>
+</blockquote>
+<div class="scroll"><table>
+<tr><th>Quyển</th><th>Nội dung đọc được</th><th>Hành động</th></tr>
+<tr><td>I · Ngự kiếm</td><td>Thần thức, kiếm thật và kiếm phụ, thuẫn và hợp kiếm. Minh họa bằng chính bộ đang đeo.</td><td>Xem chậm quỹ đạo và số kiếm rảnh</td></tr>
+<tr><td>II · Cửu kiếm</td><td>9 trang theo K01–K09. Tên, tranh mực, hình dáng, cách luyện, dòng gốc, nơi tìm và phí đeo.</td><td>Ghim điểm rơi hoặc xem thanh đã nhặt</td></tr>
+<tr><td>III · Ngũ chất</td><td>So sánh hai lần đảo chủ liệu và phụ liệu bằng công thức B01.</td><td>Ghim nguyên liệu thiếu</td></tr>
+<tr><td>IV · Thập bảo</td><td>10 trang theo B01–B10. Hiển thị nguyên liệu đang có/cần, nội tại, dự kiến tên và dòng thành phẩm.</td><td>Mở lò với công thức đã điền hoặc chỉ nơi lấy lõi</td></tr>
+</table></div>
+<p><strong>Nội dung chín trang kiếm.</strong> Đây là lời truyền nghề trong thế giới game. Bản đầu kiếm thành phẩm vẫn rơi khi đánh quái. Chỉ pháp bảo có nút Luyện. Nếu mở rèn kiếm về sau, dùng phôi nhặt từ quái để giữ vai trò của việc đi farm.</p>
+<div class="scroll"><table>
+<tr><th>Trang</th><th>Lời bí văn</th></tr>
+<tr><td>K01</td><td>Chọn đốt Thanh Trúc thẳng. Chẻ theo thớ, ép quanh sống Huyền Thiết, giữ một đốt nơi chuôi. Kiếm nhẹ, dễ gọi về.</td></tr>
+<tr><td>K02</td><td>Hong khô Tùng Chi, ghép hai nửa ôm lõi Hoàng Tinh. Để nguyên đường vân nơi tay nắm, khí theo đó trở về thân.</td></tr>
+<tr><td>K03</td><td>Gấp Huyền Thiết thành nhiều lớp, lấy Hàn Ngọc làm nguội sống kiếm. Đừng mài quá mỏng, bản dày mới đỡ được lực.</td></tr>
+<tr><td>K04</td><td>Hứng sương trên Bạch Liên, hòa cùng bột Hàn Ngọc. Phủ lên kiếm khi ánh lò vừa tắt, giữ một giọt nơi đốc kiếm.</td></tr>
+<tr><td>K05</td><td>Rắc Xích Sa lên phôi Huyền Thiết, nung đến khi đường son liền một mạch. Rèn lưỡi ngắn để dồn lực vào mũi.</td></tr>
+<tr><td>K06</td><td>Uốn Thanh Trúc theo dáng mây rồi bọc thép mỏng. Soi qua Hàn Ngọc, nơi ánh sáng tụ lại chính là điểm đặt mũi.</td></tr>
+<tr><td>K07</td><td>Khắc hai rãnh song song lên phôi Huyền Thiết. Điền Xích Sa và Hồ Tâm vào giữa, giữ khe hở đến tận đầu kiếm.</td></tr>
+<tr><td>K08</td><td>Nghiền Sơn Tủy cùng Hoàng Tinh, ép vào lõi Huyền Thiết. Giữ vai vuông và sống rộng, lấy sức nặng trấn thân.</td></tr>
+</table></div>
+<p><strong>Trang mẫu · Kiếm Hạp</strong></p>
+<blockquote>
+<p>Hạp có thể giữ bóng kiếm, song không thể đúc kiếm từ hư vô. Hãy đặt một thanh thật vào vòng ngự kiếm trước. Dùng trúc làm thân hạp thì dưỡng người. Dùng sắt làm thân hạp thì dưỡng lực.</p>
+</blockquote>
+<p>Dưới lời văn hiển thị số liệu trực tiếp từ công thức và save. Ví dụ “Yêu hạch 2/3 · còn 1 trận Rừng”. Không sao chép giá trị cân bằng vào nội dung tĩnh. Mỗi trang chỉ giữ văn bản, minh họa và ID tham chiếu.</p>
+<h2 id="s8">8. Màn hình và dữ liệu</h2>
+<div class="scroll"><table>
+<tr><th>Điểm vào</th><th>Giao diện tối thiểu</th></tr>
+<tr><td>Thiên Địa</td><td>Kiếm bay quanh người, thông báo nhặt có icon và phẩm. Chạm để xem. Không thêm tab chính.</td></tr>
+<tr><td>Chân dung → Ngự kiếm</td><td>Xem chỉ số, quỹ thần thức, thứ tự kiếm, 2 vị trí pháp bảo. Chạm chọn thanh rồi chạm vị trí để đổi thứ tự. Xem chênh lệch trước khi thay.</td></tr>
+<tr><td>Túi trữ vật</td><td>Nhóm Kiếm, Pháp bảo, Nguyên liệu, Bí văn. Lọc phẩm, khóa món, so sánh, trang bị, tháo. Giữ hạt, linh thảo và đan hiện có.</td></tr>
+<tr><td>Động phủ → Lò luyện</td><td>Dùng hình lò và vị trí đặt chủ liệu, phụ liệu, lõi. Chạm vật liệu thiếu để ghim. Kết quả luyện hiện ngay tại lò.</td></tr>
+<tr><td>Trong trận</td><td>Chỉ hiện số kiếm công/thủ và hiệu ứng ngắn khi nội tại phát. Giữ thoáng vùng giữa, không thêm bảng quản lý đồ vào combat.</td></tr>
+</table></div>
+<p><strong>Tổ chức code đề xuất</strong></p>
+<ul>
+<li>Thêm js/equipment-data.js cho K, B, M và BOOK. Thêm js/equipment.js cho tính chỉ số, kiểm tra thay đồ, bảng rơi, tính công thức, danh sách phi kiếm. Hàm thuần nhận trạng thái và bộ sinh số ngẫu nhiên có thể cố định khi test. Nạp trước world.js, chạy offline.</li>
+<li>world.js sở hữu dữ liệu lưu. Tách capacity thành tổng thần thức và chi phí. Dùng chung một hàm tính cho profile, skills, bag, missing, loadout và begin. Tích hợp reward, advance, populate, pick và bộ lọc bản đồ. Không cấp vật phẩm lâu dài trong game.js → collect.</li>
+<li>game.js nhận bản chụp bất biến từ begin. Thay số đếm đơn lẻ trong makeBlades bằng danh sách có mã thanh, nguồn, hình, chỉ số và trạng thái. slot, swords, blade dùng cùng danh sách. Thay dòng dùng chung một hình trong blade và sửa điều kiện merge xét kiếm rảnh. Phân biệt trường nguồn sát thương boss khi vào heroDamage.</li>
+<li>Bổ sung CSS và lớp vẽ bản đồ. Dùng cùng atlas với combat. Không mở thêm vòng render cho từng thanh. Tránh đụng S.gear, S.relics và linhson.run.7 của Tháp.</li>
+</ul>
+<p><strong>Save linhson.world.1.</strong> Thêm equipmentV1 gồm items theo UID, thứ tự swordIds, relicIds, số lượng vật liệu mới, số trận Rừng thắng, số lần trượt kiếm, mốc đã nhận, phần chờ nhận và dữ liệu đọc. Mỗi món lưu templateId, grade, rolls, locked và vật liệu nếu có. M01, M02 dùng dữ liệu sẵn có. Không lưu trùng chỉ số tổng hoặc số kiếm phụ.</p>
+<ul>
+<li>Save cũ giữ nguyên tu vi, thần thức, chiêu, cây, túi nguyên liệu và legacy. Nếu chỉ có swordCount dương, chuyển một lần thành số K01 trắng tương ứng, không cộng thêm lần sau. Chỉ đeo phần hợp lệ sau khi giữ chỗ cho chiêu cũ. Phần dư vào túi. Báo chiêu thiếu điều kiện. Không chuyển đồ legacy thành kiếm mới.</li>
+<li>Thay đồ, luyện, phân giải và nhận thưởng tính trên bản sao, xác thực UID và số dư, ghi save thành công rồi mới cập nhật màn. Lỗi ghi giữ trạng thái cũ và báo thử lại. Mỗi lượt thắng, lần luyện và nhận bù có mã xử lý duy nhất. Không phát lại khi nhấn hai lần hoặc tải lại.</li>
+<li>Art theo <a href="../ANIMATION_GUIDE.md">ANIMATION_GUIDE.md</a>. Đề xuất swords.png 6 cột × 8 hàng theo K01–K08, mỗi ô 128², neo giữa, mũi hướng lên. relics.png 5×2, materials.png 3×3 cho M03–M11. Cuộn bí văn 8×1 từ cuộn kín tới mở phẳng. Chữ và con số do game vẽ. Dùng lại icon M01, M02. Kiểm tra đủ file ở dist.</li>
+</ul>
+<p><strong>Dữ liệu mẫu cho bài test 8 điểm.</strong> Ba thanh K01, K02, K03 và B01 đều có UID riêng. Kiếm phụ chỉ tồn tại trong danh sách chiến đấu và lớp vẽ bản đồ.</p>
+<pre>
+{
+  &quot;lv&quot;: 3, &quot;chapter&quot;: 1,
+  &quot;swordIds&quot;: [&quot;w01&quot;, &quot;w02&quot;, &quot;w03&quot;],
+  &quot;relicIds&quot;: [&quot;r01&quot;],
+  &quot;activeSkillIds&quot;: [3],
+  &quot;expected&quot;: {&quot;used&quot;: 8, &quot;free&quot;: 0, &quot;real&quot;: 3, &quot;extra&quot;: 1, &quot;mergeReady&quot;: true}
+}
+</pre>
+<h2 id="s9">9. Kế hoạch triển khai</h2>
+<p>Ước lượng cho một người làm tuần tự cả code và tích hợp hình, tái sử dụng engine. Mỗi mốc bàn giao được một bản chơi thử. Thời gian chưa gồm vòng duyệt lại mỹ thuật hoặc phát hành.</p>
+<div class="scroll"><table>
+<tr><th>Mốc</th><th>Phụ thuộc</th><th>Công việc và tiêu chí hoàn thành</th><th>Ngày công</th></tr>
+<tr><td>P0.1 · Nền dữ liệu</td><td>V6 hiện tại</td><td>Khai báo mẫu, UID, save cũ, tính thần thức và thay đồ nguyên tử. Test đủ/thiếu đúng 1 điểm và tải lại hai lần.</td><td>1–2</td></tr>
+<tr><td>P0.2 · Hai thanh đầu tiên</td><td>P0.1</td><td>K01, K02, rơi đồ, túi, trang bị, bản đồ và combat. Qua 3 trận Rừng thấy hai thanh khác nhau cùng bay, tháo về 0 vẫn đánh được.</td><td>2–3</td></tr>
+<tr><td>P0.3 · Đội kiếm</td><td>P0.2</td><td>Đủ 8 mẫu, 6 phẩm, thuộc tính nhân vật, thứ tự kiếm, thuẫn, hợp kiếm, Auto và offline. Duyệt quỹ đạo 1/2/4/7/12 thanh.</td><td>2–3</td></tr>
+<tr><td>P1.1 · Lò đầu tiên</td><td>P0.3</td><td>M01–M07, ba điểm mới, B01–B03, xem trước công thức. Luyện Kiếm Hạp, đổi chủ liệu, tháo khi Đại kiếm đang dùng.</td><td>2–3</td></tr>
+<tr><td>P1.2 · Farm và bí văn</td><td>P1.1</td><td>M08–M11, đánh lại ải, B04–B10, BOOK01, ghim nguyên liệu. Kiểm đủ mọi đường lấy lõi và đọc lại sách.</td><td>2–3</td></tr>
+<tr><td>P1.3 · Cân bằng</td><td>P1.2</td><td>Mô phỏng có seed, kiểm tra trên điện thoại, kiểm tra save và đóng gói. Chỉ chỉnh dữ liệu sau khi đo.</td><td>1–2</td></tr>
+</table></div>
+<p><strong>Tổng 10–16 ngày công.</strong> Bản kiểm chứng vòng chơi đầu tiên sau 3–5 ngày công. Phát triển dạng nội bộ theo mốc. Chỉ bật thông báo tặng sách khi có trình đọc, cấp bù cho người đã vượt mốc. Để sau phần kỹ năng đỏ, rèn kiếm, khảm đá, cường hóa và giao dịch.</p>
+<h2 id="s10">10. Nghiệm thu và cân bằng</h2>
+<div class="scroll"><table>
+<tr><th>Mã</th><th>Cách thử</th><th>Đạt khi</th></tr>
+<tr><td>AC01</td><td>Save mới, học thuẫn, chưa nhặt đồ</td><td>0 kiếm, không hiệu ứng thuẫn, đòn thường hoạt động</td></tr>
+<tr><td>AC02</td><td>Đeo K01, K02 và K01 khác UID, thử đeo lại UID đầu</td><td>Ba thanh đúng hình và thứ tự, không nhân đôi chỉ số hoặc UID</td></tr>
+<tr><td>AC03</td><td>Dùng hết thần thức, thử đeo thêm rồi đổi món ngang phí</td><td>Thao tác đầu bị chặn, thao tác sau thành công, quỹ không âm</td></tr>
+<tr><td>AC04</td><td>Dùng 2, 4, 6, 7 kiếm cùng thuẫn và hợp kiếm</td><td>Kết quả đúng bảng mục 2, không dùng một thanh hai lần</td></tr>
+<tr><td>AC05</td><td>Thử B01 và B09 ở 0, 1, 9, 10 kiếm thật</td><td>Tương ứng 0, 4, 12 và chặn thao tác vượt trần. Không để lại kiếm ảo sau tháo</td></tr>
+<tr><td>AC06</td><td>Đổi đồ khi thu nhỏ và Auto</td><td>Trận cũ giữ nguyên, trận sau cập nhật đúng một lần, không hồi máu do thay đồ</td></tr>
+<tr><td>AC07</td><td>Luyện thiếu 1 lõi, đủ lõi, nhấn đôi, lỗi lưu, đảo vật liệu</td><td>Không trừ sai, một lần thành công sinh một UID, đúng tên và dòng như xem trước</td></tr>
+<tr><td>AC08</td><td>So 100 lượt online với 100 lượt bù cùng seed và cấp điểm</td><td>Cùng kết quả rơi theo lượt, không lặp quà đầu, không mất đồ khi đầy</td></tr>
+<tr><td>AC09</td><td>Mở sách, đóng giữa trang, tải lại, ghim lõi đã qua</td><td>Sách còn nguyên, nhớ trang, đi được đến đúng nguồn</td></tr>
+<tr><td>AC10</td><td>Thử 12 kiếm, 2 pháp bảo, nhiều quái, giảm chuyển động</td><td>Đủ 12 thực thể, giảm vệt sáng, không kẹt khi mục tiêu chết. Mục tiêu ≥30 fps trên thiết bị thử đã ghi tên</td></tr>
+<tr><td>AC11</td><td>Kích hoạt riêng từng nội tại B01–B10</td><td>Đúng nguồn, số lần và thời điểm ở mục 6. B02 nạp mỗi đợt, B10 chỉ một lần mỗi trận</td></tr>
+<tr><td>AC12</td><td>Save V6 cũ và dữ liệu Tháp trước/sau chuyển đổi</td><td>Không đổi thành tựu, không phát lại kiếm, không sửa save Tháp</td></tr>
+</table></div>
+<p><strong>Đo trước khi mở rộng.</strong> Đề xuất thêm tests/equipment.js, tests/forge.js và tests/field-balance.js. Chạy cùng combat, world-preview, progression, smoke và garden. Mỗi cấu hình chạy 100 seed ở Rừng, ải 1, 4, 8. So tỷ lệ thắng, thời gian qua ải, HP còn lại, số lần kiếm mắc ngoài màn, thời điểm có hai kiếm và pháp bảo đầu. So các bộ cùng ngân sách thần thức. Nếu một bộ vừa nhanh hơn 20% vừa sống tốt hơn ở mọi điểm, rà phí và chỉ số trước khi thêm loại mới.</p></main><footer><a href="#top">↑ Mục lục</a></footer></html>

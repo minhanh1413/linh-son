@@ -1,0 +1,88 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linh Sơn · Diễn võ pháp bảo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#112723;color:#fff3cf;font:15px system-ui;display:grid;place-items:center;min-height:100dvh}
+main{display:grid;grid-template-columns:minmax(300px,490px) 330px;gap:24px;padding:18px;align-items:center}
+canvas{width:100%;display:block;border-radius:8px;background:linear-gradient(#e6dec4af,#bccdb4dc),url(assets/sprites/valley.png) center/cover}
+small{letter-spacing:3px;color:#b7d4bf}h1{font:30px Georgia,serif;margin:.55em 0}p{color:#cae1d1;line-height:1.5;min-height:3em}
+button,a{font:inherit;color:inherit;cursor:pointer;border-radius:5px;padding:8px;border:1px solid #8da79455;background:#ffffff08;text-decoration:none}
+nav{display:grid;gap:5px;margin-bottom:14px}nav button{text-align:left;display:flex;align-items:center;gap:10px}
+button:hover,button.on{background:#ffe4a9;color:#173933}i{width:27px;height:27px;background:url(assets/sprites/relics.png);background-size:500% 400%}
+footer{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:740px){main{display:flex;flex-direction:column;gap:10px;padding:10px;width:100%}canvas{max-width:40vh}section{width:100%}nav{grid-template-columns:1fr 1fr;font-size:12px}h1{font-size:23px;margin:4px 0}p{margin:6px 0;font-size:13px}small{display:none}}
+</style>
+<link rel="stylesheet" href="css/loading.css"><body><script src="js/loading.js"></script><main><canvas width="540" height="644"></canvas><section><small>LINH SƠN · DIỄN VÕ</small>
+<h1></h1><p></p><nav></nav><footer><button id="repeat">Phát lại</button><button id="audio">Bật tiếng</button><button id="rate">1×</button><button id="auto">Tự chuyển ✓</button><a id="sheetLink" target="_blank" rel="noopener">Xem sprite sheet</a><a id="charge" target="_blank" href="assets/sprites/relic-12.png">Tụ lực</a><a id="arrow" target="_blank" href="assets/sprites/relic-13.png">Tên xuyên phá</a><a id="bolt" target="_blank" href="assets/sprites/relic-14.png">Sét lan</a><a href="test.html">Vào trận</a></footer></section></main>
+<div id="relicBar" hidden></div>
+<script src="js/systems.js"></script><script src="js/equipment.js"></script><script src="js/relic-battle.js"></script>
+<script>
+const $=k=>document.querySelector(k),ctx=$('canvas').getContext('2d'),pics=[],A=Armory
+let id=8,s,battle,hits=[],last=0,speed=1,auto=true,cast=false,trigger=0
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
+function start(n){
+ if(loader.ensure('Đang tải '+A.relics[n][0],loader.relics([n]),()=>{start(n);last=performance.now()}))return
+ $('#sheetLink').href='assets/sprites/relic-'+String(n).padStart(2,'0')+'.png'
+ $('#charge').hidden=$('#arrow').hidden=n!==8
+ $('#bolt').hidden=n!==11
+ id=n;hits=[];cast=false;trigger=0
+ const kit={effects:{},tools:[],thunder:0}
+ if(n===11)kit.thunder=1
+ else if(A.portable(n))kit.tools.push(n)
+ else kit.effects[n]=true
+ const hero={x:270,y:494},y=n===10?398:219
+ const m=(n===8?[[270,y],[160,270],[380,240],[273,350],[270,108]]:n===11?[[270,232],[155,275],[123,139],[266,99],[417,157]]:[[270,y],[176,y+55],[365,y-36],[314,y+92],[189,y-76]]).map(([x,y],j)=>({x,y,b:!j,h:5000,max:5000}))
+ s={hero,m,t:0,mode:'play',field:{kit},life:55,zones:[],pets:[]}
+ battle=relicBattle(s,{ctx,pics,dist,deal(e,v){e.h-=v;e.flash=s.t+.1;hits.push({x:e.x,y:e.y,t:s.t,v})},heal(v){s.life+=v;hits.push({...hero,t:s.t,v:'+'+v})},lifeMax:()=>100,stillFX:()=>false})
+ $('h1').textContent=A.skills[n][0];$('p').textContent=A.skills[n][2]
+ Array.from($('nav').children).forEach((el,i)=>el.classList.toggle('on',i+1===n))
+}
+function frame(ms){
+ if(loader.busy){last=ms;requestAnimationFrame(frame);return}
+ const dt=Math.min(.04,(ms-last)/1000)*speed;last=ms;s.t+=dt
+ if(!cast&&s.t>.34){$('#relicBar button').click();cast=true}
+ if(id===2&&s.t>1+trigger*.76&&trigger<3)battle.intercept(s.m[trigger++],48)
+ if(id===10&&s.t>2&&!trigger){trigger=1;s.life=0;battle.rescue()}
+ battle.tick(dt,s.m)
+ ctx.clearRect(0,0,540,644)
+ function unit(i,o,w,row,f){
+  ctx.save();ctx.fillStyle='#213b3430';ctx.beginPath();ctx.ellipse(o.x,o.y+w*.38,w*.27,7,0,0,7);ctx.fill()
+  if(o.flash>s.t)ctx.filter='brightness(2)'
+  ctx.drawImage(pics[i],128*f,row*128,128,128,o.x-w/2,o.y-w/2,w,w);ctx.restore()
+ }
+ for(const m of s.m)unit(2,m,m.b?116:71,m.b?3:0,Math.floor(s.t*9)%6)
+ unit(0,s.hero,106,s.t>.34&&s.t<.85?4:0,Math.floor(s.t*16)%16)
+ battle.draw()
+ for(const z of hits){
+  const a=s.t-z.t;if(a>.62)continue
+  ctx.save();ctx.globalAlpha=1-a/.62;ctx.textAlign='center';ctx.font='bold 25px Georgia';ctx.lineWidth=4;ctx.strokeStyle='#402415';ctx.fillStyle='#fff4ce'
+  ctx.strokeText(z.v,z.x,z.y-34-76*a);ctx.fillText(z.v,z.x,z.y-34-76*a);ctx.restore()
+ }
+ if(s.t>[0,3,4,4,2.3,2.9,2.6,6,3.15,5,3.7,2.35][id])start(auto?id%11+1:id)
+ requestAnimationFrame(frame)
+}
+for(let i=1;i<=11;i++){
+ const b=document.createElement('button'),ic=document.createElement('i')
+ if(i===11){ic.style.backgroundImage='url(assets/sprites/swords.png)';ic.style.backgroundSize='300% 300%';ic.style.backgroundPosition='100% 100%'}
+ else ic.style.backgroundPosition=(i-1)%5*25+'% '+Math.floor((i-1)/5)*100/3+'%'
+ b.append(ic,A.relics[i][0]);b.onclick=()=>{auto=false;$('#auto').textContent='Tự chuyển';start(i)};$('nav').append(b)
+}
+$('#auto').onclick=()=>{$('#auto').textContent=(auto=!auto)?'Tự chuyển ✓':'Tự chuyển'}
+$('#rate').onclick=()=>{$('#rate').textContent=(speed=speed===1?.5:1)+'×'}
+$('#repeat').onclick=()=>start(id)
+$('#audio').onclick=()=>{
+ LS.meta.sound=$('#audio').textContent==='Bật tiếng'
+ if(LS.meta.sound)LS.enable()
+ $('#audio').textContent=LS.meta.sound?'Tắt tiếng':'Bật tiếng'
+ start(id)
+}
+if(window.LS)LS.meta.sound=false
+const loader=window.LinhLoad
+const common={0:'hero',2:'spirits',17:'swords',18:'relics',19:'relic-fx'}
+const base=['assets/sprites/valley.png']
+for(const [i,name] of Object.entries(common)){
+ const url='assets/sprites/'+name+'.png'
+ pics[i]=loader.image(url);base.push(url)
+}
+for(let n=1;n<=14;n++)pics[19+n]=loader.image('assets/sprites/relic-'+String(n).padStart(2,'0')+'.png')
+loader.load('Đang mở Diễn võ',[...base,...loader.relics([8])],true).then(()=>{start(8);requestAnimationFrame(frame)})
+</script></html>

@@ -71,17 +71,100 @@ var LS=(()=>{
   try{localStorage.setItem(key,JSON.stringify({...meta,version:7}));available=true}catch{available=false}
  }
  let audio,last=0;
+ const bank=new Map(),playing=new Set(),played={}
+ function prepare(){
+  if(!audio||typeof window==='undefined'||!window.spritePilot||bank.size)return
+  for(const [name,encoded] of Object.entries(window.spritePilot)){
+   const bytes=Uint8Array.from(atob(encoded),ch=>ch.charCodeAt(0))
+   audio.decodeAudioData(bytes.buffer,buffer=>bank.set(name,buffer),()=>{})
+  }
+  bank.set('_loaded',true)
+ }
+ function sample(id,t){
+  const buffer=bank.get(id)
+  if(!buffer)return false
+  const delay={cast:.72,steel:.18,fall:.32,pickup:.3,hurt:.45,thunder:.65,impact:.18}[id]||.12
+  if(t-(played[id]??-5)<delay)return true
+  played[id]=t
+  if(playing.size>=10)playing.values().next().value.stop()
+  const src=audio.createBufferSource(),volume=audio.createGain()
+  src.buffer=buffer
+  volume.gain.value={tap:.09,cast:.085,swing:.15,steel:.14,hit:.14,impact:.13,fall:.095,pickup:.105,paw:.17,flame:.19,thunder:.22,land:.1}[id]||.26
+  src.connect(volume);volume.connect(audio.destination)
+  playing.add(src);src.onended=()=>playing.delete(src);src.start(t)
+  return true
+ }
+ function silence(){for(const src of playing)src.stop();playing.clear()}
+ if(typeof document!=='undefined')document.addEventListener?.('visibilitychange',()=>{if(document.hidden)silence()})
  function enable(){
-  try{if(meta.sound&&typeof AudioContext!=='undefined'){audio??=new AudioContext();if(audio.state==='suspended')audio.resume()}}catch{}
+  try{if(meta.sound&&typeof AudioContext!=='undefined'){audio??=new AudioContext();if(audio.state==='suspended')audio.resume();prepare()}}catch{}
  }
  if(typeof document!=='undefined'){
   document.addEventListener?.('pointerdown',enable);
   document.addEventListener?.('keydown',enable);
  }
  const notes={hit:[200,56,.07],cut:[960,96,.12],loot:[1046,1568,.12],buy:[554,1108,.23],rise:[330,1320,.48],boss:[132,38,.85],boom:[90,28,.24],chest:[784,1568,.4],tap:[540,440,.05]};
+ // Each layer is [start Hz, end Hz, duration, gain, delay, noise bandwidth Q].
+ const cues={
+  cast:[[640,190,.16,.024,0,1.4]],swing:[[2900,430,.19,.043,0,1]],
+  impact:[[137,43,.13,.065],[950,170,.08,.06,0,.6]],
+  steel:[[2100,920,.07,.036,0,.9],[1420,1380,.17,.018],[2210,2160,.11,.012]],
+  paw:[[163,48,.22,.08],[770,145,.14,.064,0,.9]],
+  hurt:[[100,32,.23,.065],[620,90,.15,.07,0,1]],
+  fall:[[590,102,.26,.05,0,.8]],pickup:[[988,1110,.09,.026],[1480,1480,.16,.022,.05]],
+  flame:[[480,1900,.15,.064,0,.6],[1400,94,.42,.09,.09,.7],[115,36,.3,.05,.09]],
+  forge:[[159,48,.2,.09],[4100,940,.15,.1,0,.55],[970,953,.42,.042],[1580,1576,.51,.04,.28],[2360,2350,.62,.026,.29]],
+  paper:[[3600,640,.17,.072,0,.7],[880,1320,.26,.028,.1]],
+  brew:[[320,550,.15,.041],[440,820,.16,.04,.12],[880,1318,.3,.03,.26]],
+  assemble:[[470,130,.12,.09,0,.9],[860,120,.16,.09,.16,1],[184,47,.31,.08,.31]],
+  break:[[2700,350,.32,.094,0,.5],[1900,1180,.18,.025,.09]],
+  bell:[[523,523,1.1,.045],[1049,1049,.85,.024],[1582,1582,.45,.018]],
+  summon:[262,392,523,784,1047].map((v,i)=>[v,v,.49,.034,i*.09])
+ }
+ const recent={}
+ let noise
+ function playCue(id,t){
+  if(t-(recent[id]??-2)<(id==='hurt'?.5:.11))return
+  recent[id]=t
+  for(const [a,b,d,vol,delay=0,q] of cues[id]){
+   const start=t+delay,g=audio.createGain()
+   const src=q?audio.createBufferSource():audio.createOscillator()
+   let tone=src
+   if(q){
+    if(!noise){
+     noise=audio.createBuffer(1,audio.sampleRate,audio.sampleRate)
+     const data=noise.getChannelData(0)
+     for(let i=0;i<data.length;i++)data[i]=2*Math.random()-1
+    }
+    src.buffer=noise;tone=audio.createBiquadFilter();tone.type='bandpass';tone.Q.value=q;src.connect(tone)
+   }
+   tone.frequency.setValueAtTime(a,start);tone.frequency.exponentialRampToValueAtTime(b,start+d)
+   g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(vol,start+.006)
+   g.gain.exponentialRampToValueAtTime(.0001,start+d)
+   tone.connect(g);g.connect(audio.destination);src.start(start);src.stop(start+d+.01)
+  }
+ }
  function sound(id){
   if(!audio||!meta.sound||audio.state!=='running')return;
   const t=audio.currentTime;
+  if(sample(id,t))return
+  id=({open:"tap",close:"tap",equip:"steel",bowshot:"swing",victory:"chest",defeat:"boom",dash:"swing",land:"impact"})[id]||id
+  if(cues[id])return playCue(id,t)
+  if(id==='thunder'){
+   // A sharp transient followed by a rolling low-frequency tail.
+   if(t-(audio.lastThunder??-1)<.075)return
+   audio.lastThunder=t
+   const rate=audio.sampleRate,buf=audio.createBuffer(1,Math.floor(rate*1.18),rate)
+   const data=buf.getChannelData(0)
+   let bass=0
+   for(let i=0;i<data.length;i++){
+    const u=i/rate,noise=Math.random()*2-1
+    bass+=.026*(noise-bass)
+    data[i]=(.28*noise*Math.exp(-u*53)+1.45*bass*Math.exp(-u*3)+.11*Math.sin(2*Math.PI*(46*u+5*(1-Math.exp(-u*12))))*Math.exp(-u*6))*Math.min(1,u*1800,(1.18-u)*40)
+   }
+   const source=audio.createBufferSource()
+   source.buffer=buf;source.connect(audio.destination);source.start();return
+  }
   if(['hit','loot','cut'].includes(id)&&t-last<.095)return;
   last=t;
   const [a,b,d]=notes[id],g=audio.createGain(),o=audio.createOscillator();
@@ -90,5 +173,5 @@ var LS=(()=>{
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(id==='boss'?.048:.08,t+.008);
   g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+d+.02)
  }
- return {meta,valid,persist,sound,enable,fortunes,relics,links,bosses,mobs,unlocks,get available(){return available}}
+ return {meta,valid,persist,sound,silence,enable,fortunes,relics,links,bosses,mobs,unlocks,get available(){return available}}
 })();

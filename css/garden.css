@@ -1,0 +1,59 @@
+/* All 16 cells share the same source. Plant roots sit at y=112/128. */
+.botanical{display:block;flex:none;width:48px;aspect-ratio:1;background:url(../assets/sprites/garden.png) no-repeat;background-size:400% 400%;margin:auto;pointer-events:none}
+.gardenGate .botanical{width:clamp(48px,15cqw,70px);filter:drop-shadow(0 3px 2px #3b2a2066)}
+#atlas .gardenGate small{display:block;color:#fff9d6;background:#244935;top:86%;padding:2px 7px;border:1px solid #f4d79a;border-radius:4px}
+#atlas .gardenGate.ready:after{background:#ffd668;box-shadow:0 0 8px 3px #ffda72}
+.yardGate,.largeHerb{width:96px}
+#realm.gardening #atlas{transform:translate(var(--focus-x),var(--focus-y)) scale(var(--zoom));pointer-events:none;overflow:visible}
+.gardening :is(#routes,#crown,#ticker,#kit){visibility:hidden;opacity:0;pointer-events:none}
+.gardening #points .pin:not(:has(.gardenGate)){opacity:0;transition:opacity .25s}
+#realm.gardening #atlas button{pointer-events:none}
+#gardenScene{position:absolute;inset:0;z-index:8;isolation:isolate;overflow:hidden;background:#eed4ab url(../assets/sprites/garden-valley.jpg) center/100% 100% no-repeat;visibility:hidden;opacity:0;transform:scale(.94);transition:opacity .28s,transform .44s,visibility 0s .45s;user-select:none;-webkit-user-select:none}
+.gardening #gardenScene{visibility:visible;opacity:1;transform:none;transition:opacity .43s .27s,transform .65s .23s cubic-bezier(.22,.62,.26,1),visibility 0s}
+#gardenAir,#gardenUI,.gardenBeds{position:absolute;inset:0;width:100%;height:100%}
+#gardenAir{pointer-events:none}
+#gardenScene button{border:0;padding:0;margin:0;box-shadow:none;background:none;color:inherit;font:600 13px/1.25 system-ui;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#gardenScene button:active{filter:brightness(1.15)}
+#gardenScene button:focus-visible{outline:2px solid #f8efb0;outline-offset:1px}
+#gardenScene .gardenHead{position:absolute;z-index:2;left:3%;right:3%;top:calc(10px + env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;color:#fff8d9}
+.gardenHead strong{font:700 clamp(21px,6.3cqw,32px) Georgia,serif;color:#2e402e;text-shadow:0 0 4px #fffbe9,0 0 9px #fffbe9,0 1px 1px white}
+#gardenScene .gardenHead button,#gardenScene .gardenTools button,#gardenScene .extend{display:flex;align-items:center;justify-content:center;min-height:44px;gap:4px;background:linear-gradient(160deg,#264a3ff5,#172e23f5);color:#fff3d1;border:1px solid #dec186;border-radius:40px;box-shadow:0 2px 6px #48251655,inset 0 0 0 2px #173b30}
+#gardenScene .gardenHead button{font-size:12px;width:24%;max-width:102px}
+#gardenScene .gardenHead .gardenBack{font:26px Georgia}
+.gardenBack span{font:600 11px system-ui}
+#gardenScene .dew .wood{margin:0}
+#gardenScene .bed{position:absolute;transform:translate(-50%,-50%);width:min(26cqw,calc(var(--size)*1.9));height:max(44px,var(--size));overflow:visible;display:grid;place-items:center}
+.bed .soil{position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;filter:drop-shadow(0 3px 2px #482f1e52)}
+.bed .crop{position:absolute;bottom:49%;width:min(87%,var(--size));margin-bottom:calc(var(--size)*-.12);transform-origin:50% 87.5%;filter:drop-shadow(1px 4px 2px #25190655);animation:herbWind var(--period) ease-in-out var(--delay) infinite}
+.bed.phase1 .crop{width:min(56%,calc(var(--size)*.55));bottom:54%}
+.bed.phase2 .crop{width:min(70%,calc(var(--size)*.78));bottom:52%}
+@keyframes herbWind{0%,100%{transform:rotate(-3deg)}34%{transform:rotate(4deg) skewX(-1deg)}55%{transform:rotate(1deg)}70%{transform:rotate(2.5deg)}}
+.bed>b,.bed>span{position:absolute;display:block;white-space:nowrap;color:#fff4d7;text-shadow:0 1px 3px #482609}
+.bed>b{font:400 22px Georgia;opacity:.85}
+.bed>span{top:65%;padding:1px 6px;background:#37281bd9;border-radius:9px;font:600 10px/1.5 system-ui}
+.bed.phase3>b{right:8%;top:4%;color:#fff8bd;opacity:1;text-shadow:0 0 4px #ffb323,0 0 10px #ffba22;animation:goldPollen 1.8s ease-in-out infinite alternate}
+@keyframes goldPollen{to{transform:translateY(-6px) scale(.79);opacity:.75}}
+#gardenScene .extend{position:absolute;top:76%;left:50%;transform:translate(-50%,-50%);min-height:32px;padding:4px 13px;font-size:11px;background:#fff6d9dc;color:#544424;border-color:#866c45;box-shadow:0 2px 4px #32231229}
+#gardenScene .gardenTools{position:absolute;bottom:max(7.5%,env(safe-area-inset-bottom));left:3%;right:3%;display:flex;align-items:center;justify-content:center;gap:2.3cqw}
+#gardenScene .gardenTools .gardenAction{width:19%;max-width:78px;aspect-ratio:1;flex-direction:column;gap:0;font-size:clamp(10px,2.7cqw,13px);white-space:nowrap}
+.gardenAction .botanical{width:min(10cqw,42px);margin:0}
+#gardenScene .gardenTools button:disabled{filter:saturate(.4);color:#dedac9}
+#gardenScene .gardenTools .seedPouch{width:52%;padding:6px 4px;min-height:56px;color:#402e19;background:linear-gradient(125deg,#fff8db,#edcf9d);border-color:#624931;box-shadow:0 3px 5px #472b1666,inset 0 0 0 2px #ffe9b8;font-size:clamp(11px,3.1cqw,15px)}
+.seedPouch .botanical{width:11cqw;margin:0}
+.seedPouch small{display:block;margin-top:3px;font:500 11px system-ui}
+.gardenSeeds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#realm #popup .gardenSeeds button{padding:4px 0;font-size:11px;border-radius:8px}
+#popup .gardenSeeds small{margin:2px 0}
+#realm .gardenSeeds .chosen{background:#dce9d7}
+#realm.gardening #notice{bottom:22%}
+#realm:is(.calm,.eco) #gardenScene,#realm.eco #gardenScene *{animation:none;transition:none}
+@media(max-height:640px){#gardenScene .gardenTools{bottom:max(3%,env(safe-area-inset-bottom))}#gardenScene .gardenAction{max-height:60px}.gardenAction .botanical{max-width:31px}#gardenScene .extend{top:75.5%}}
+@media(prefers-reduced-motion:reduce){#gardenScene,#gardenScene *{transition:none!important;animation:none!important}}
+
+.sowHint{position:absolute;top:30%;width:100%;text-align:center;color:#513715;font:italic 600 clamp(13px,3.7cqw,17px) Georgia,serif;text-shadow:0 1px 3px #ffedc8;pointer-events:none}
+#gardenScene .bed:active{transform:translate(-50%,-50%) scale(.95)}
+#gardenScene .bed .crop{pointer-events:auto}
+#gardenScene .bed.phase3 .crop{filter:drop-shadow(0 0 6px #fff7a6) drop-shadow(0 3px 2px #653c18a6)}
+#gardenScene .gardenTools .seedPouch small{white-space:nowrap}
+#gardenScene .gardenAction:disabled{opacity:.85}
+#realm.gardening #atlas .gardenGate{pointer-events:none}

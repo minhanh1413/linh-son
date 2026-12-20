@@ -1,3 +1,5 @@
+> Tư liệu thiết kế Tháp trước khi chuyển sang bản đồ GPS. Xem [README.md](README.md) cho giao diện hiện tại. Số liệu cân bằng bên dưới thuộc lần chạy cũ.
+
 # Linh Sơn • Duyên khởi | Đánh giá sau triển khai
 
 ## Các quyết định thiết kế

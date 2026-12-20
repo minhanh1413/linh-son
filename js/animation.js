@@ -54,6 +54,7 @@
     node.style.transform = flip ? "scaleX(-1)" : "";
   }
   function load(url) {
+    if (root.LinhLoad) return root.LinhLoad.load('Đang tải hoạt ảnh',[url]).then(images=>images[0]);
     if (cache.has(url)) return cache.get(url);
     const p = new Promise((resolve,reject)=>{const img = new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error("Atlas not loaded: "+url));img.src=url;});
     cache.set(url,p);

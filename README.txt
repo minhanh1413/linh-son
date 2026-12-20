@@ -1,3 +1,5 @@
+TƯ LIỆU THÁP V6 · Hướng dẫn chơi hiện tại ở README.md. Chỉ tra phần dưới khi cần đối chiếu cơ chế cũ.
+
 LINH SƠN • Thủ trận
 Mở index.html bằng Microsoft Edge hoặc Safari. Không cần máy chủ, không cần cài thêm phần mềm.
 Giữ nguyên thư mục assets, css và js cạnh index.html.
