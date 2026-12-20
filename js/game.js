@@ -535,6 +535,7 @@ function swords(dt,targets){
   const special=s.field&&available>=2&&s.t>=s.nextForm
   if(available&&(special||s.volley>=wait)&&targets.length&&(s.field||s.t-s.at>.42)){
    s.volley=0;if(s.t-s.at>.42){s.at=s.t;s.act=3} s.face=targets[0].x<s.hero.x?-1:1;s.rounds++;
+   if(s.field?.motion)s.field.motion.sword(s.t,list[guards+(s.rounds-1)%available].k||1,available)
    const merge=rank(3)&&s.great&&available>=4&&
     (s.field?special&&!s.lastMerge:s.t>=s.nextGreat)
    if(special){
@@ -618,6 +619,7 @@ function swords(dt,targets){
      hit(m,amount*(m===dest?1:.55)*(pierce?1.2:1))
     }
     fx(dest,29,62,.22,b.angle-PI/2);b.phase='return'
+    if(s.field?.motion&&b.k)s.fx[s.fx.length-1].realmEffect=b.k-1
    }else{b.phase='orbit';b.angle=0;b.trail=[]}
   }
  }
@@ -991,6 +993,7 @@ function update(dt){
    s.cd[0]=.56*h
    if(s.t-s.at>.42){s.act=4;s.at=s.t}
    shoot(hero,e,-1,34,0,.12)
+   s.field?.motion?.hand(s.t,s.field.artRank)
   }
   const range=k===1?61:165
   if(s.blades.length)keepDistance(s,dt,targets)
@@ -1001,12 +1004,13 @@ function update(dt){
   }
   if(!s.blades.length&&k===1&&s.cd[0]<=0&&dist(hero,e)<91&&s.t-s.at>.43){
    s.act=2;s.at=s.t;s.cd[0]=.57*h*(1-.07*rank(2));s.pending=s.t+.207;
+   s.field?.motion?.hand(s.t,s.field.artRank)
   }
   if(f&&s.cd[1]<=0&&(s.field||s.t-s.at>.41)){
    if(s.t-s.at>.41){s.act=4;s.at=s.t} s.cd[1]=1.46*h;s.casts++;
    const requested=(f===5?3:f===1?1:2)+(s.casts%3===0?rank(8):0)
    const shots=s.field?.road?s.field.consume():s.field?min(requested,s.field.talismanCount):requested
-   if(shots)sound("flame");
+   if(shots){sound("flame");s.field?.motion?.charm(s.t,s.field.charmKind)}
    for(let i=0;i<shots;i++)
     shoot(hero,targets[i%targets.length],10,30+f*11+10*rank(6),f,.216+i*.14);
   }
@@ -1025,6 +1029,7 @@ function update(dt){
    const r=(p.l>=3?100:62)*(1+.12*rank(7));
    s.blasts.push({x:p.x,y:p.y,r,power:p.power,l:p.l,delay:.166});
    fx(p,27,r*2,.4);
+   if(s.field?.motion)s.fx[s.fx.length-1].realmEffect=11
   }else deal(p.e,p.power,p.row===-1?3:2);
   return false;
  });
@@ -1219,8 +1224,14 @@ let elapsed=s.t-s.at,row=s.mode==='lost'&&s.life<=0?7:elapsed<.46?s.act:s.run?1:
 let fr=row===7?min(15,floor((clock-s.end)*20)):row===0?floor(t*7)%16:row===1?floor(t*24)%16:floor(elapsed/.46*16);
 const hero=s.hero,H=s.mode==='choose'&&!s.w?120:89;
 oval(hero.x,hero.y+H*.39,H*.29,7,'#5a9f5377');
+c.save()
+c.globalAlpha=s.flash>0?.58:1
+const painted=s.field?.motion?.paint(c,s.field.artRank,s.t,hero.x,hero.y,H,s.face<0,stillFX())
+c.restore()
+if(!painted){
 if(gear(7))tile(16,row,floor(fr/2),hero.x,hero.y,H*1.14,s.face<0,0,s.flash>0?.58:1);
 else tile(gear(5)||max(...s.l)>=4?8:0,row+(s.face<0?8:0),fr,hero.x,hero.y,H,false,0,s.flash>0?.58:1);
+}
 if(s.mode==='play'&&s.ward>s.t)for(const a of [hero,...(s.duel?[]:[home]),...s.pets.filter(p=>p.h>0)])sealTile(3,(s.t*1.6)%1,a.x,a.y,a===home?136:112);
 for(const b of s.blades)if(b.depth>=0)blade(b);
 s.relicBattle?.draw()
@@ -1239,7 +1250,8 @@ for(const d of s.loot){
 }
 c.fillStyle='#292e25';c.fillRect(hero.x-30,hero.y-H*.5-6,60,7);c.fillStyle='#82c195';c.fillRect(hero.x-29,hero.y-H*.5-5,58*s.life/lifeMax(),5);
 for(const p of s.p)if(p.delay<=0){
- if(p.row===-1){oval(p.x,p.y,10,10,"#579e8866");oval(p.x,p.y,6,6,"#29735e");oval(p.x-1,p.y-1,3,3,"#faffeb")}else if(p.row===10&&rank(6))tile(9,4,floor(t*13)%6,p.x,p.y,57,false,p.a);else if(p.row===10)tile(6,1,floor(t*15)%6,p.x,p.y,45,false,.14*sin(t*18));
+ if(s.field?.motion&&p.row===10)window.RealmArt.effect(c,s.field.charmKind===2?10:9,(s.t*4)%1,p.x,p.y,55,cos(p.a)<0)
+ else if(p.row===-1){oval(p.x,p.y,10,10,"#579e8866");oval(p.x,p.y,6,6,"#29735e");oval(p.x-1,p.y-1,3,3,"#faffeb")}else if(p.row===10&&rank(6))tile(9,4,floor(t*13)%6,p.x,p.y,57,false,p.a);else if(p.row===10)tile(6,1,floor(t*15)%6,p.x,p.y,45,false,.14*sin(t*18));
  else sprite(18,p.x,p.y,52,F,false,p.a);
 }
 extraDraw(s,t);
@@ -1251,6 +1263,7 @@ for(const z of s.fx){
   c.restore();continue
  }
  const v=z.t/z.d;
+  if(z.realmEffect!=null){window.RealmArt.effect(c,z.realmEffect,v,z.x,z.y,z.size);continue}
  if(z.row===51||z.row===53)skillFrame(z.row===51?0:3,min(7,floor(v*8)),hero.x,hero.y,z.size)
  else if(z.row===52){
   // Only stretch the connector. The two end seals retain their proportions.

@@ -239,3 +239,177 @@
  #road.menu8 .rack .blade small{margin:1px}
  #road.menu8 .rack .stat{margin:3px 0}
 }
+/* Thanh Vân Sơn: keep progress visible above the fight. */
+#road .resources,#road .guide,#road .status{position:absolute;left:4%;right:4%;display:flex;justify-content:center;align-items:center}
+#road .resources{top:calc(67px + env(safe-area-inset-top));border-block:1px solid #98764466;background:linear-gradient(90deg,transparent,#fffaeae6 12% 88%,transparent)}
+#road .resources button,#road .guide button{min-height:32px;min-width:0;margin:0;padding:3px 5px;color:#23473e;font-size:12px;background:none;border:none;box-shadow:none;border-radius:0}
+#road .resources button{flex:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+#road .resources b{color:#8b3824}
+#road .summit{top:calc(max(105px,13%) + env(safe-area-inset-top))}
+#road .guide{bottom:calc(var(--dock) + 110px);margin:auto;width:fit-content;max-width:95%;background:#fff9e9f2;border:1px solid #a58952;box-shadow:0 2px 6px #30433233;border-radius:20px;overflow:hidden}
+#road .guide:empty,#road.managing :is(.guide,.resources),#road .status:empty{display:none}
+#road .guide button{padding:5px 12px;font-size:13px}
+#road .guide button.on{background:#244c40;color:#fff1c6}
+#road .status{top:43%;z-index:12;background:#8d3526;color:white;padding:6px;text-align:center;pointer-events:none}
+#road footer button{position:relative}
+#road footer button.ready:after,#road .signal{content:"";display:inline-block;border-radius:50%;width:9px;height:9px;background:#bf3521;border:1px solid #ffecbb;box-shadow:0 0 0 1px #76312377}
+#road footer button.ready:after{position:absolute;top:5px;right:18%}
+#road .signal{margin-left:5px}
+#road article header{width:auto;align-self:stretch;margin-right:-4%;margin-left:-4%}
+#road article button[data-r=close]:not(.on){color:#28483d}
+#road article header button[data-r=close]:not(.on){background:#fff3ce;color:#633822;border-radius:50%;font-size:24px;height:38px;min-height:38px}
+#road .sanctuary strong{top:4%;left:auto;writing-mode:horizontal-tb;border:0;border-bottom:2px solid #974530;padding:3px 12px;font-size:16px}
+#road .sanctuary i{top:4%}
+#road.menu1 .sanctuary{height:clamp(130px,21dvh,210px)}
+#road.menu1 .sanctuary i{animation:none;transform:rotate(35deg) scale(2.15)}
+#road .gem .mineral{background:linear-gradient(65deg,#0003 35%,transparent 36%),linear-gradient(120deg,#fff9 30%,transparent 31%),linear-gradient(155deg,transparent 53%,#0003 54%),var(--tone);clip-path:polygon(49% 0,92% 30%,100% 71%,52% 100%,0 76%,15% 30%);width:26px;height:26px}
+#road .sanctuary+.tiles button.gem{border-color:var(--tone)}
+#road .delta,#road .welcome{background:#24493f;color:#fff6de;margin:10px auto;padding:12px;border-radius:10px}
+#road .delta b,#road .welcome small{color:#ffdd94}
+#road .welcome b{font-size:22px}
+#road .rewardRow{display:flex;justify-content:space-between;border-bottom:1px solid #bfac8355;margin:0 6%;padding:8px}
+#road .task button{width:90%;text-align:left}
+#road .compare{table-layout:fixed;width:100%;border-collapse:collapse;color:#243e33;font-size:13px}
+#road .compare td,#road .compare th{padding:5px 3px;border-bottom:1px solid #94775044}
+#road .compare th:first-child{text-align:left;width:27%}
+#road .compare thead{background:#eae1c6}
+#road .compare td:last-child{background:#dce8d680;color:#17503d;font-weight:700}
+#road .sanctuary strong{font-family:Georgia,serif}
+#road.menu14 article .band{margin:4px 0}
+#road.menu14 .delta{font-variant-numeric:tabular-nums}
+#road article button[data-r=recycle]{display:block;margin:5px auto}
+@media(max-height:650px){
+ #road .compare td,#road .compare th{font-size:12px;padding:2px}
+ #road.menu14 article header{margin-bottom:4px}
+ #road.menu14 article .tiles,#road.menu14 .delta{margin:4px auto}
+ #road.menu14 .delta{padding:7px}
+ #road.menu14 article>button.on{font-size:14px;padding:8px}
+}
+#road.menu14 article .tiles button{min-height:40px}
+@media(max-height:760px){
+ #road .rh{padding-top:calc(5px + env(safe-area-inset-top))}
+ #road .profile i{width:39px;height:39px}
+ #road .resources{top:calc(51px + env(safe-area-inset-top))}
+ #road .summit{top:calc(88px + env(safe-area-inset-top))}
+ #road .summit div{margin-top:3px}
+ #road .guide{bottom:calc(var(--dock) + 98px)}
+ #road .guide button{font-size:12px;padding-inline:8px}
+}
+@media(max-height:620px){
+ #road .summit small{display:none}
+ #road:not(.managing) .ra,#road .rail{top:26%}
+ #road .ra button.on{padding:10px;font-size:15px}
+ #road .guide{bottom:calc(var(--dock) + 93px)}
+}
+@media(max-width:360px){
+ #road .resources{left:1%;right:1%}
+ #road .resources button{padding-inline:2px;font-size:11px}
+ #road .guide button{padding-inline:7px;font-size:12px}
+}
+/* Thanh Vân Sơn · single dock, illustrated scene controls */
+#road{--dock:calc(72px + env(safe-area-inset-bottom));--top:env(safe-area-inset-top,0px);overflow:hidden}
+#road .rh{inset:var(--top) auto auto 3%;padding:6px 0 0;display:grid;background:none;justify-items:start}
+#road .rh button{padding:0;min-height:44px;text-align:left;gap:8px;font-size:15px}
+#road .portrait{background:url(../assets/frames/hero/01-01.png) center 45%/132% no-repeat,#f6f0dd}
+#road .rh .portrait{width:44px;height:44px;border:2px solid #335444;box-shadow:0 0 0 1px #bd9b62;border-radius:50%}
+#road .rh small{display:block;font:700 12px Georgia,serif;color:#8f402c;margin:0}
+#road .rh [data-r=preset]{font-size:12px;min-height:44px;padding-inline:10px;background:linear-gradient(transparent 16%,#f3ebd9 16% 82%,transparent 82%)}
+#road .resources{top:calc(6px + var(--top));left:auto;right:2%;width:53%;border:0;background:none}
+#road .resources button{display:grid;place-items:center;min-height:44px;font-size:12px;padding:1px 2px;color:#244536}
+#road .resources [data-r=tab20]{font-size:21px;width:44px;flex:none}
+#road .summit{top:calc(11% + var(--top));left:0}
+#road .summit b{font-size:clamp(17px,5cqw,24px);letter-spacing:1px;color:#213c34}
+#road .summit small{display:block;margin-top:4px;font:700 13px Georgia,serif}
+#road .rail{top:23%;left:3%;transform:none}
+#road .rail button{min-height:55px;background:#fff9e6bd;padding:5px 8px;border:1px solid #aa8a595e}
+#road:not(.managing) .ra{inset:27% 3% auto auto;transform:none;background:none;padding:0}
+#road .ra [data-r=boss]:not(.on){padding:0;gap:0;border:none;min-width:78px;background:none}
+#road .ra .gate,#road footer .furnace{display:block;background:url(../assets/sprites/van-dev.png) 0 33.333%/400% 400% no-repeat;width:clamp(68px,23cqw,110px);height:clamp(68px,23cqw,110px);box-shadow:none;border-radius:0}
+#road .ra [data-r=boss] span{background:#883c2d;color:#fff2cb;text-shadow:none;letter-spacing:1px;margin-top:-9px;border:3px double #e2c597;padding:4px 12px;font:700 13px Georgia,serif;border-radius:3px}
+#road .loadout{padding:0 5% 10px;background:none}
+#road .cultivate{min-height:36px;margin-bottom:0;border-radius:6px;box-shadow:0 2px 5px #1f352966}
+#road .guide{left:1%;right:auto;bottom:calc(var(--dock) + 53px);width:min(90%,370px);height:68px;padding:0 8%;border:none;border-radius:0;box-shadow:none;box-sizing:border-box;background:url(../assets/sprites/van-scroll.png) 0 0/100% 400% no-repeat}
+#road .guide button{min-height:44px;font:700 13px Georgia,serif;line-height:16px;padding:0 4px;color:#214539;flex:auto}
+#road .guide button:first-child{color:#8b3d2a;min-width:48px;max-width:74px;font-size:12px}
+#road .guide button i{display:none}
+#road .guide button+button{border-left:1px solid #ba9e6d;min-height:36px}
+#road footer{background:linear-gradient(#f7eed7ef,#eee1c2f9),url(../assets/sprites/hud-paper.png) center/cover;border-top:3px double #806748;padding-top:3px}
+#road footer button{font:700 clamp(11px,3.2cqw,14px) Georgia,serif;color:#223f36;white-space:nowrap}
+#road footer i{background-color:transparent;border-radius:0;box-shadow:none;margin:0 auto 3px}
+#road footer .portrait{border-radius:50%;border:1px solid #9f895c}
+#road footer [data-r=workshop]{color:#873626}
+#road footer .furnace{background-position:0 0;width:58px;height:58px;margin:-19px auto 0}
+#road footer button:not(.lit) .furnace{filter:saturate(.55)}
+#road.managing footer .furnace{height:43px;width:43px;margin:-4px auto 0}
+#road .music{display:none}
+#road .audioSettings{display:flex;justify-content:center;gap:16px;margin:20px}
+#road .audioSettings button.music{display:block;position:relative;inset:auto;width:auto;min-width:100px;color:#244636}
+#road .audioSettings button.music:before{content:'Nhạc  ';font-size:14px}
+#road .audioSettings button.effects:before{content:'Hiệu ứng  '}
+#road .audioSettings .music[aria-pressed=false]{opacity:.62}
+#road .bench{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin:0 0 10px}
+#road article .bench button{position:relative;min-width:0;min-height:44px;font-size:12px;padding:3px 1px;margin:0;border-radius:4px}
+#road .bench .signal{position:absolute;right:0;top:0;width:7px;height:7px}
+#road.menu18 .tiles button,#road.menu19 .tiles button{padding:9px 1px;min-height:52px}
+#road.menu18 em{font-style:normal;padding-left:4px;color:#99422b}
+#road.menu18 .on em{color:#ffe8b4}
+#road .sealClip{position:absolute;z-index:8;pointer-events:none;top:19%;left:calc(50% - 71px);width:142px;height:142px;background:url(../assets/sprites/van-rare.png) 0 100%/400% 400%}
+#road .sealClip.lotus{background-image:url(../assets/sprites/van-fx.png)}
+#road.managing .summit{display:none}
+#road.managing .rh [data-r=preset]{visibility:hidden}
+#road .rh button,#road .resources button{touch-action:manipulation}
+@media(max-height:700px){
+ #road{--dock:calc(62px + env(safe-area-inset-bottom))}
+ #road .summit{top:calc(16% + var(--top))}
+ #road .guide{height:56px;bottom:calc(var(--dock) + 44px)}
+ #road .loadout{padding-bottom:5px}
+ #road .rail{top:27%}
+ #road .ra .gate{width:66px;height:66px}
+ #road footer .furnace{width:49px;height:49px;margin-top:-11px}
+ #road footer i{margin-bottom:0}
+ #road.managing footer .furnace{width:38px;height:38px;margin-top:0}
+ #road .summit small{font-size:12px}
+}
+@media(max-width:355px){
+ #road .rh button{font-size:13px;gap:4px}
+ #road .rh small{font-size:11px}
+ #road .resources button{font-size:11px}
+ #road .guide{width:98%}
+ #road .guide button{font-size:12px}
+}
+#road .rh button,#road .ra button,#road footer button{box-shadow:none}
+#road .ra button[data-r=boss] span,#road .rh small,#road .sanctuary strong,#road .guide button,#road .resources button,#road footer button{font-family:"Times New Roman",serif}
+#road .rh small{font-size:13px}
+#road .rh [data-r=preset]{font-weight:700;color:#275347}
+#road .guide button:first-child{flex:0 0 30%;white-space:nowrap;padding-inline:0}
+#road .guide button+button{min-height:44px}
+#road .ra button[data-r=boss] span{letter-spacing:0;font-size:14px}
+#road .resources button{font-size:13px}
+#road article .bench button{font-family:"Times New Roman",serif;font-size:13px}
+#road footer button{font-size:clamp(12px,3.4cqw,14px)}
+#road .summit b,#road .summit small{text-shadow:0 0 6px #fff8df,0 1px 2px #fff8df}
+#road .summit b{font-family:"Times New Roman",serif;font-size:clamp(19px,5.5cqw,25px)}
+#road .guide{width:min(98%,390px)}
+#road .guide button{font-size:14px}
+#road .guide button:first-child{font-size:13px}
+#road .cultivate{min-height:40px}
+#road .rh [data-r=tab18]{text-decoration:none}
+#road .rh .portrait{flex-shrink:0}
+#road .resources [data-r=tab20]{font-family:system-ui,sans-serif}
+#road .gate{filter:drop-shadow(0 2px 2px #fff4da)}
+#road .bench .signal{margin:0}
+#road .guide button:active,#road .ra button:active{transform:none}
+@media(max-width:355px){
+ #road .resources button:not([data-r=tab20]){font-size:12px}
+ #road .rh small{font-size:12px}
+ #road .guide button{font-size:13px}
+ #road .guide button:first-child{font-size:12px}
+}
+@media(max-height:700px){
+ #road .cultivate{min-height:34px}
+ #road .guide{bottom:calc(var(--dock) + 42px)}
+}
+#road.menu8 .adept{animation:none;background-size:400% 400%;background-position:0 0}
+#road .loadout>.rankChoice{gap:3px;padding:0 3px}
+#road .loadout>.rankChoice button{min-height:44px;background:#fff7de;border:1px solid #a99367;border-radius:9px;padding:0;font-weight:bold}
+#road .loadout>.rankChoice button.on{background:#22584b;color:#ffefbf;border-color:#dcb960}

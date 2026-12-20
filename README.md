@@ -1,4 +1,25 @@
-# Linh Sơn · Thiên Địa
+# Linh Sơn · Thanh Vân Sơn
+
+## Thử động tác chiến đấu
+
+Mở [Đài diễn võ](realm-preview.html) để so sánh bốn cảnh giới, chọn kiếm, số lượng, biến thể và tốc độ. [Video mẫu](docs/Dien-Vo.webm) ghi lại sáu lượt diễn. Muốn xem nhân vật đánh mục tiêu bằng trang bị của mình, vào **Nhân vật → Thí Kiếm Đài** và chọn cảnh giới ở hàng dưới sân. Lựa chọn này chỉ thay ngoại hình trong lần thử. Tiến trình chính hiện từ Luyện Khí đến Trúc Cơ.
+
+Mỗi cảnh giới dùng bốn bảng ảnh `van-rank` có 16 động tác, mỗi động tác bốn khung. Bảng a chứa thở và ba đòn cơ bản, b chứa các thế kiếm, c chứa hai cách dùng mỗi loại hỏa phù, d chứa bốn thế điều khiển kiếm trận. Bốn bảng `van-arts` dùng chung cho hiệu ứng. Các biến thể phối hợp lại những hàng ảnh này. Nguồn nằm trong `assets/source`. Chạy `./tools/pack-realms.ps1` trong PowerShell để đóng gói lại thành các ô 128 × 128, chân ở y = 112. Kiểm tra bằng `node tests/realm-art.test.cjs`.
+
+## Lịch luyện
+
+Mở [index.html](index.html) để tự động diệt yêu. Chạm **Hành trình** để xem các mốc, hoặc chạm mục tiêu bên cạnh để đi thẳng đến thao tác tiếp theo.
+
+- **Nhân vật** hoặc chân dung mở trang bị, phù, khôi lỗi và công pháp. Chạm tên bộ dưới chân dung để đổi cấu hình. **Lò luyện** nhớ mục vừa dùng trong năm mục chế đồ. **Động phủ** mở Dược viên, Nhập định, Thí kiếm, Chiến báo, Khí vận và Thiết lập. Chạm cổng có cờ son để tiến ải hoặc đấu boss.
+- Tỉ lệ rơi khoáng thử nghiệm là 12% ở quái thường, 60% ở tinh anh và 0,8% mỗi quái ngoại tuyến. Phẩm khoáng vẫn do khí vận quyết định. Khi chưa rèn kiếm ở ải đầu, sau mỗi 6 quái đến quái thứ 36, nếu thiếu khoáng Phàm so với mốc, game bù 1 viên. Các vật phẩm khác giữ luật riêng.
+- Xem 24 dải chuyển động trong mục **Thanh Vân Sơn** ở [animation-preview.html](animation-preview.html). Tên tệp mới bắt đầu bằng `van-`. Ảnh gốc lưu trong assets/source. Sáu atlas 4×4 có ô 128 px, cuộn nhiệm vụ dùng bốn hàng 512×128. Nền tĩnh van-pass.png có kích thước 941×1672.
+
+- Rèn Thanh Trúc Kiếm cần 6 khoáng cùng phẩm. Chọn đeo thêm, thay kiếm, giữ lại hoặc phân giải. Điểm lực chiến là ước tính để so sánh, Thí kiếm đo DPS trong 60 giây.
+- **Lò luyện → Rèn kiếm → Tự phân giải** mặc định tắt. Khi bật, chỉ xét kiếm Phàm vừa rèn. Cả hai bộ phải có kiếm cùng loại, không còn đủ thần thức để đeo thêm và mọi cách thay hợp lệ đều làm giảm điểm. Kiếm cũ, khóa hoặc đang dùng được bảo vệ.
+- Thưởng ngoại tuyến tự cộng vào túi, tối đa 8 giờ sau khi có mẫu tốc độ đánh trong 20 giây ở ải hiện tại. Bảng kết quả hiển thị số lượng thay đổi sau khi trừ tiêu hao.
+- **Hành trang → Lưu Thanh Vân Sơn** cho phép xuất và nhập tiến độ riêng của Thanh Vân Sơn. Nhập tệp sẽ tắt tự phân giải. Dữ liệu chính dùng `linhson.path.7`, bản dự phòng dùng hậu tố `.backup`. Nếu cả hai hỏng, game chạy tạm và giữ nguyên bản lỗi.
+
+## Thiên Địa và hệ thống cũ
 
 Mở [index.html](index.html). Bản đồ dùng ảnh có sẵn, chơi được ngoại tuyến. Tiến độ lưu theo trình duyệt và địa chỉ trang.
 
