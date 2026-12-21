@@ -3,11 +3,9 @@ addEventListener('DOMContentLoaded',()=>{
 const $=id=>document.getElementById(id),engine=window.fieldEngine,main=document.querySelector('main'),testing=window.location?.hash==='#test-relics'&&('file:'===location.protocol||['localhost','127.0.0.1'].includes(location.hostname)),key=testing?'linhson.test.relics.1':'linhson.world.1',now=Date.now,minute=60000,hour=60*minute
 const tabs=['Động phủ','Công pháp','Thiên Địa',null,'Túi trữ vật'],icons=[0,1,2,0,3]
 const hudArt=i=>`<i class="hudArt" aria-hidden="true" style="background-position:${i%4*100/3}% ${i<4?0:100}%"></i>`
-const herbs=['Thanh Linh Thảo','Huyết Linh Chi','Tụ Khí Thảo','Tử Hầu Hoa','Thiên Linh Quả','Ngọc Tủy Chi','Thanh Trúc','Bạch Liên','Liên Ngẫu','Chu Lan','Tùng Chi','Bạch Mai']
+const C=window.LinhCraft,{herbs,names:recipes,pages:req}=C
 const chapters=['Thất Huyền Môn','Thái Nam Cốc','Hoàng Phong Cốc','Huyết Sắc Cấm Địa','Yến Gia Bảo','Loạn Tinh Hải','Hư Thiên Điện','Trụy Ma Cốc']
 const bosses=['Sơn Nhạc','Cửu Vĩ','Thiên Độc','Ma Tôn'],ranks=['Phàm Nhân','Luyện Khí','Trúc Cơ','Kết Đan','Nguyên Anh','Hóa Thần']
-const recipes=['Tụ Khí Đan','Bồi Nguyên Đan','Trúc Cơ Đan','Kết Kim Đan','Ngưng Anh Đan','Hóa Thần Đan']
-const materials=[[0,2],[1,6],[3,4,5],[7,8,6],[9,10,5],[11,4,10]],req=[0,2,4,6,8,10]
 const zeros=n=>Array(n).fill(0)
 let p={born:now(),last:now(),dewTime:now(),xp:0,lv:0,gold:45,chapter:0,dew:3,plants:zeros(6),seeds:Array(12).fill(1),herbs:zeros(12),pills:zeros(6),pages:zeros(6),books:[1,0,0,0,0,0],queue:[],ore:0,swordCount:0,talismanCount:0,puppets:[],learn:zeros(24),active:null,area:null,farm:null,auto:false,training:true,wins:{},runs:0,quiet:false,low:false,collect:false,filter:0,log:[],target:-1,marks:[]}
 if(testing){p.chapter=8;p.lv=29}
@@ -35,7 +33,7 @@ p.marks=p.marks.filter(m=>Number.isFinite(m.x)&&Number.isFinite(m.y))
 // Field resources are independent of learned techniques and cultivation.
 p.puppets=Array.isArray(p.puppets)?p.puppets.filter(kind=>[5,6,7,8].includes(kind)):[]
 if(!Number.isSafeInteger(p.talismanCount)||p.talismanCount<0)p.talismanCount=0
-A.init(p)
+A.init(p);C.init(p)
 if(testing)A.testKit(p)
 function missing(i){
  const swords=A.need[i]
@@ -55,6 +53,7 @@ function loadout(){
 const rank=()=>p.lv===0?0:p.lv<=13?1:Math.min(5,2+Math.floor((p.lv-14)/4))
 const stage=()=>ranks[rank()]+(!p.lv?'':p.lv<=13?' · '+p.lv:' · '+['Sơ kỳ','Trung kỳ','Hậu kỳ','Viên mãn'][(p.lv-14)%4])
 const need=()=>25+35*p.lv+5*p.lv*p.lv
+const itemIcon=(group,i,size=42,cl='wood')=>window.LinhDesign?.icon(group,i,size,cl)||''
 const art=(i,size=42)=>`<i class="wood" style="--s:${size}px;background-position:${i%6*20}% ${Math.floor(i/6)*20}%"></i>`
 const face=(file='hero',row=0,size=58,cols=6,count=cols,ms=1000)=>`<i class="actor" style="--s:${size}px;--n:${cols};--count:${count};--duration:${cols===16?2286:ms}ms;background-image:url(assets/sprites/${file}.png);background-position-y:-${row*size}px"></i>`
 const bossFace=id=>id===0?face('demons',3,58):face('lords',id-1,58,6,2,400)
@@ -100,12 +99,12 @@ function log(s){p.log.unshift(s);p.log.length=Math.min(12,p.log.length);note(s)}
 function modal(name,html){$('shade').hidden=false;$('popup').innerHTML='<div class="popupTop"><button class="x" data-do="close" aria-label="Đóng">×</button></div>'+html;$('popup').scrollTop=0}
 function close(){$('shade').hidden=true}
 function gain(n){p.xp=Math.min(need(),p.xp+n)}
-function grow(i){return [10,30,60,90,120,150,40,60,90,120,150,180][i]*minute}
+function grow(){return 10*minute}
 function advance(t=now()){
  const dt=Math.max(0,t-p.last);p.last=t
  const drops=Math.floor((t-p.dewTime)/(2*hour))
  if(drops>0){p.dew=Math.min(5+rank(),p.dew+drops);p.dewTime+=drops*2*hour}
- while(p.queue.length&&p.queue[0].end<=t){const {id,n}=p.queue.shift();p.pills[id]+=n;log('Đã luyện '+recipes[id]+' ×'+n)}
+ C.settle(p,t,(id,n)=>log('Đã luyện '+recipes[id]+' ×'+n))
  if(p.training)gain(Math.min(8*hour,dt)/1000*(1+rank()*.35)/4)
  if(dt>minute){
   const f=p.farm,w=f&&p.wins[f.id],count=p.auto&&w?Math.floor(Math.min(8*hour,dt)*.65/Math.max(45000,w)):0
@@ -119,8 +118,8 @@ function reward(f,count=1,idle=false){
  let loot='',drop
  for(let j=0;j<count;j++){
   const h=(p.runs-count+1+j+n)%12;p.herbs[h]++;p.seeds[h]++
-  const i=Math.min(5,1+Math.floor(Math.random()*Math.min(5,2+Math.floor(n/2))))
-  if(!p.books[i])p.pages[i]++;else p.gold+=4
+  if(f.boss)C.reward(p,n,false)
+  else if(!p.books[1])p.pages[1]++
   const x=A.loot(p,f,first&&j===0)
   if(x){drop=x;loot=' · '+A.name(x)}
  }
@@ -143,7 +142,7 @@ function begin(f,intro=0){
  const {levels,learn}=loadout()
  const scale=(.55+f.level*.28+(f.story ? .095*f.level**3 : 0))*(f.boss?1.3:1)
  const kit=A.build(p)
- engine.run({...f,scale,kit,swordCount:p.swordCount,talismanCount:p.talismanCount,puppets:p.puppets.slice(),power:(1.35+p.lv*.09)*(1+kit.stats.atk/100)},levels,learn,intro)
+ engine.run({...f,steps:window.LinhMotion?.create(),artRank:Math.max(0,rank()-1),scale,kit,swordCount:p.swordCount,talismanCount:p.talismanCount,puppets:p.puppets.slice(),power:(1.35+p.lv*.09)*(1+kit.stats.atk/100)},levels,learn,intro)
  save()
 }
 function trial(id){
@@ -163,7 +162,7 @@ function trial(id){
  stop()
  p.farm={name:'Thử · '+(id?A.relics[x.b][0]:'Cả bộ'),boss:true,trial:true,level:7,lord:3}
  playing=true;p.training=false;started=now()
- engine.run({...p.farm,kit,swordCount:kit.blades.length,scale:id?18:38,power:1.8},[kit.real?2:0,0,0,0],zeros(24))
+ engine.run({...p.farm,steps:window.LinhMotion?.create(),artRank:Math.max(0,rank()-1),kit,swordCount:kit.blades.length,scale:id?18:38,power:1.8},[kit.real?2:0,0,0,0],zeros(24))
  go(2,'watch')
 }
 function stop(){if(playing||next)engine.leave();playing=showFight=false;p.auto=false;next=0;p.training=true}
@@ -225,7 +224,7 @@ function paint(){
   const {type,i,h,at,x:a,y:b}=item
   if(at>now()||p.filter===1&&!['ore','herb','mineral'].includes(type)||p.filter===2&&['ore','herb','mineral'].includes(type))continue
   const name=item.m?A.mats[item.m]:type==='gate'?chapters[Math.min(7,p.chapter)]:type==='boss'?bosses[rank()%4]:type==='mob'?'Yêu thú':type==='ore'?'Linh quặng':herbs[h]
-  const pic=item.m?ui.icon(item.m+7,37):type==='gate'?art(27,51):type==='boss'?bossFace(rank()%4):type==='mob'?face('spirits',0,46):art(type==='ore'?26:12+h,38)
+  const pic=item.m?itemIcon('material',item.m,37):type==='gate'?art(27,51):type==='boss'?bossFace(rank()%4):type==='mob'?face('spirits',0,46):itemIcon(type==='ore'?'material':'herb',type==='ore'?1:h,38)
   put(a,b,btn('pick:'+i,pic+`<small>${name}</small>`,type+((type==='herb'&&h===p.target)||ui.mark(item,rank())?' hunt':'')))
  }
  const ready=ripeCount();lastRipe=ready
@@ -269,12 +268,12 @@ function sync(id,html){const e=$(id);if(e._html!==html){e._html=html;e.innerHTML
 let lastGold=p.gold
 function hud(){
  const full=p.xp>=need(),hero='<img src="assets/frames/'+avatar()+'/01-01.png"><span>Hàn Lập<small>'+stage()+'</small><i style="width:'+100*p.xp/need()+'%"></i></span>'
- sync('crown',btn('profile',hero,'player'+(full?' ready':''))+btn('tab:4',hudArt(5)+p.gold,'jade')+btn('settings',hudArt(4)+'<span class="srOnly">Thiết lập</span>','more'))
+ sync('crown',btn('profile',hero,'player'+(full?' ready':''))+btn('tab:4',(itemIcon('material',0,0,'hudArt')||hudArt(5))+p.gold,'jade')+btn('settings',hudArt(4)+'<span class="srOnly">Thiết lập</span>','more'))
  if(!showFight&&p.gold>lastGold&&!$('crown').hidden)afterPaint('ui_fx',0,'#crown .jade .hudArt',36)
  lastGold=p.gold
  if(showFight){
   $('fieldName').textContent=p.farm.name
-  $('fieldWave').textContent=next?'Lượt tiếp · '+time(next-now()):(returnRoad?'Đấu pháp':p.farm.trial?'Ma Tôn':'Đợt '+engine.wave()+' / 5')+(engine.formation?.()||'')+(p.auto?' · Auto':'')
+  $('fieldWave').textContent=next?'Lượt tiếp · '+time(next-now()):(returnRoad?'Vấn Đạo · '+engine.remaining()+'s':p.farm.trial?'Ma Tôn':'Đợt '+engine.wave()+' / 5')+(engine.formation?.()||'')+(p.auto?' · Auto':'')
   $('fieldLoop').hidden=p.farm.boss&&!p.farm.story
   $('fieldLoop').setAttribute('aria-pressed',String(p.auto))
  }
@@ -305,34 +304,35 @@ const botanical=(i,cl='')=>`<i aria-hidden="true" class="botanical ${cl}" style=
 const gardenPin=[-.61,-.72]
 const ripeCount=()=>p.plants.filter(g=>g&&g.end<=now()).length
 const gardenStages=()=>p.plants.map(g=>!g?0:g.end<=now()?3:g.end-now()>grow(g.id)*.6?1:2).join('')
-let lastStages='',lastDew=-1,lastRipe=-1
+const ages=()=>p.plants.map(g=>g?C.age(g,now()):0).join(',')
+let lastAges='',lastStages='',lastDew=-1,lastRipe=-1
 function garden(){
- lastStages=gardenStages();lastDew=p.dew
+ lastAges=ages();lastStages=gardenStages();lastDew=p.dew
  const rows=p.plants.length/3
  const plots=p.plants.map((g,i)=>{
   const stage=+lastStages[i],row=Math.floor(i/3),col=i%3
   const y=rows===2?44+row*18:38+row*(rows===5?34:30)/(rows-1)
   const x=50+(col-1)*(24+y*.055)
-  const plant=g?botanical(stage===1?12:g.id,'crop'):''
+  const plant=g?itemIcon(['','sprout','young','ripe'][stage],g.id,0,'botanical crop'):''
   const label=g?herbs[g.id]+(stage===3?' · Thu hoạch':' · Tưới lục dịch'):'Gieo '+herbs[seed]
-  const tag=!g?'<b>＋</b>':stage===3?'<b>✦</b>':clock(g.end)
+  const tag=!g?'<b>＋</b>':stage===3?'<span>'+C.age(g,now())+' năm</span>':clock(g.end)
   return `<button data-do="plot:${i}" aria-label="${label}" class="bed phase${stage}" style="left:${x}%;top:${y}%;--delay:-${(i*1.37)%4}s;--period:${3.1+i%4*.37}s;--size:${rows===5?8.4:rows===4?10:14}dvh">
    ${botanical(13,'soil')}${plant}${tag}</button>`
  }).join('')
  const ready=ripeCount()
  const more=rows<5?btn('extend','＋ Mở luống','extend'):''
- return `<div class="gardenHead">${btn('tab:2','‹ <span>Thiên Địa</span>','gardenBack')}<strong>Dược viên</strong>${btn('dew',art(10,29)+p.dew+'/'+(5+rank()),'dew')}</div>
+ return `<div class="gardenHead">${btn('tab:2','‹ <span>Thiên Địa</span>','gardenBack')}<strong>Dược viên</strong>${btn('dew',itemIcon('consumable',2,29)+p.dew+'/'+(5+rank()),'dew')}</div>
   ${p.plants.some(Boolean)?'':'<div class="sowHint">Chạm luống đất để gieo hạt</div>'}
   <div class="gardenBeds">${plots}</div>${more}
   <div class="gardenTools">
    ${btn('plant',botanical(12)+'Gieo hết','gardenAction',!p.seeds[seed]||p.plants.every(Boolean))}
-   ${btn('seeds',botanical(seed)+'<span>'+herbs[seed]+' ▴<small>'+p.seeds[seed]+' hạt · '+time(grow(seed))+'</small></span>','seedPouch')}
+   ${btn('seeds',itemIcon('seed',seed,0,'botanical')+'<span>'+herbs[seed]+' ▴<small>'+p.seeds[seed]+' hạt · '+time(grow(seed))+'</small></span>','seedPouch')}
    ${btn('harvest',botanical(15)+'Thu hái'+(ready?' ×'+ready:''),'gardenAction',!ready)}
   </div>`
 }
 function seedMenu(){
  modal('seeds',title('Túi hạt','Chọn hạt rồi chạm luống đất để gieo')+'<div class="gardenSeeds">'+herbs.map((name,i)=>
-  btn('seed:'+i,botanical(i)+name+'<small>'+p.seeds[i]+' hạt · '+time(grow(i))+'</small>',seed===i?'chosen':'')).join('')+'</div>')
+  btn('seed:'+i,itemIcon('seed',i,0,'botanical')+(C.plants[p.tracked]?.some(r=>r[0]===i)?'★ ':'')+name+'<small>'+p.seeds[i]+' hạt · '+time(grow(i))+'</small>',seed===i?'chosen':'')).join('')+'</div>')
 }
 function focusGarden(){
  const atlas=$('atlas'),z=2.25
@@ -341,13 +341,17 @@ function focusGarden(){
  atlas.style.setProperty('--focus-y',-(pan[1]+gardenPin[1]*scale())*z+'px')
 }
 function residence(){
- if(view==='brew')return title('Luyện đan phòng',p.queue.length+' / 3 mẻ đang chờ')+(p.queue.length?'<div class="kiln">'+art(3,72)+(reduced()?'':face('world_fx',4,92,8))+'</div>':'')+p.queue.map(q=>line(recipes[q.id],clock(q.end))).join('')+recipes.map((n,i)=>btn('formula:'+i,art(30+i,54)+n+'<small>'+(p.books[i]?'Đã học':p.pages[i]+'/'+req[i]+' mảnh')+'</small>','listrow')).join('')
+ if(view==='brew')return title('Luyện đan phòng',p.queue.length+' / 3 mẻ đang chờ')+(p.queue.length?'<div class="kiln">'+itemIcon('consumable',5,72)+(reduced()?'':face('world_fx',4,92,8))+'</div>':'')+p.queue.map(q=>line(recipes[q.id],clock(q.end))).join('')+recipes.map((n,i)=>btn('formula:'+i,itemIcon(p.books[i]?'book':'page',i%6,54)+(p.tracked===i?'★ ':'')+n+'<small>'+(p.books[i]?'Đủ '+C.batches(p,i)+' mẻ':p.pages[i]+'/'+req[i]+' mảnh')+'</small>','listrow')).join('')
  return '<div class="courtyard"><h2>Động phủ</h2>'+
   [['tab:1','Công pháp'],[p.equipmentV1.forest?'eq:forge':'hunt',p.equipmentV1.forest?'Lò luyện khí':'Mở lò · Rừng yêu thú'],['homeZen','Nhập định'],['brew','Luyện đan · '+p.queue.length],['garden','Dược viên'+(ripeCount()?' · '+ripeCount():'')],['journal','Nhật ký']].map(([cmd,name],i)=>btn(cmd,name,'place place'+i)).join('')+'</div>'
 }
 function formula(i){
- const ok=materials[i].every(h=>p.herbs[h]>=1),fee=10*(i+1)
- modal('formula',title(recipes[i],i<2?'Dùng để tăng tu vi':'Đột phá '+ranks[i])+art(30+i,86)+materials[i].map(h=>btn('track:'+h,art(12+h,32)+herbs[h]+'　'+p.herbs[h]+'/1','listrow')).join('')+(p.books[i]?btn('mix:'+i,'Luyện · '+fee+' thạch · '+(i+1)*2+' phút','solid',!ok||p.gold<fee||p.queue.length>=3):btn('book:'+i,'Ghép tàn quyển · '+p.pages[i]+'/'+req[i],'solid',p.pages[i]<req[i]))+btn('garden','Đến dược viên','plain'))
+ const core=C.cores[i]
+ modal('formula',title(recipes[i],C.xp[i]?'Tăng tu vi':'Đột phá '+ranks[i])+itemIcon('pill',i%6,64)+
+ C.plants[i].map(([h,n,y=10])=>btn('track:'+h,itemIcon('herb',h,32)+herbs[h]+' · ≥'+y+' năm　'+C.usable(p,h,y)+'/'+n,'listrow')).join('')+
+ (core?line(A.mats[core[0]]+' · Boss',p.equipmentV1.m[core[0]]+'/'+core[1]):'')+
+ (p.books[i]?btn('mix:'+i,'Luyện · '+C.fee(i)+' thạch · '+C.duration(i)+' phút','solid',!C.batches(p,i)||p.queue.length>=3):btn('book:'+i,'Ghép tàn quyển · '+p.pages[i]+'/'+req[i],'solid',p.pages[i]<req[i]))+
+ btn('watchRecipe:'+i,p.tracked===i?'Bỏ theo dõi':'Theo dõi công thức','plain')+btn('ancient:'+i,p.unlockAncient?'Cho phép dùng cây ≥500 năm':'Giữ cây ≥500 năm cho công thức cao cấp','plain'))
 }
 const price=i=>engine.arts[i][2]+p.learn[i]*13+p.learn[i]**2*3
 function skills(){
@@ -375,10 +379,10 @@ function skill(i){
  playPreview(activeClip)
 }
 const supplies={
- pill:['Đan dược','pills',recipes,i=>art(30+i,92)],
- track:['Linh thảo','herbs',herbs,i=>botanical(i)],
- sow:['Hạt giống','seeds',herbs,i=>art(12+i,92)],
- formula:['Mảnh đan phương','pages',recipes,()=>ui.icon(19,92)]
+ pill:['Đan dược','pills',recipes,i=>itemIcon('pill',i%6,92)],
+ track:['Linh thảo','herbs',herbs,i=>itemIcon('herb',i,92)],
+ sow:['Hạt giống','seeds',herbs,i=>itemIcon('seed',i,92)],
+ formula:['Mảnh đan phương','pages',recipes,i=>itemIcon('page',i%6,92)]
 }
 function bag(){
  let html=ui.bag()
@@ -391,13 +395,13 @@ function bag(){
 function inspect(i,cmd){
  const [label,key,names,picture]=supplies[cmd]
  const [desc,action]={
-  pill:i<2?['Tăng '+(i?150:50)+' tu vi.','Dùng một viên']:['Dùng để đột phá cảnh giới.','Xem cảnh giới'],
+  pill:C.xp[i]?['Tăng '+(C.gain(i,Math.max(0,rank()-1))*5)+' tu vi.','Dùng một viên']:['Dùng để đột phá cảnh giới.','Xem cảnh giới'],
   track:['Nguyên liệu luyện đan.',p.target===i?'Bỏ theo dõi':'Tìm trên bản đồ'],
   sow:['Gieo vào luống trống trong dược viên.','Đến dược viên'],
   formula:['Thu thập đủ mảnh để học cách luyện đan.','Xem đan phương']
  }[cmd]
  modal('supply',ui.portrait(picture(i),label,names[i],'Đang có ×'+p[key][i]+'<p>'+desc+'</p>')+
-  btn((cmd==='track'?'target':cmd)+':'+i,action,'solid',cmd==='pill'&&i<2&&p.xp>=need())+
+  btn((cmd==='track'?'target':cmd)+':'+i,action,'solid',cmd==='pill'&&C.xp[i]&&p.xp>=need())+
   (cmd==='track'?btn('sow:'+i,'Đến dược viên','plain'):''))
 }
 function render(){
@@ -442,8 +446,8 @@ function go(i,v=''){
 }
 function harvest(i){
  const g=p.plants[i];if(!g||g.end>now())return
- const count=1+Math.min(4,Math.floor((now()-g.end)/grow(g.id)))
- p.herbs[g.id]+=count;p.seeds[g.id]+=2;p.plants[i]=0;log(herbs[g.id]+' +'+count);LS.sound('loot')
+ const y=C.age(g,now()),count=1
+ C.add(p,g.id,y);p.seeds[g.id]+=2;p.plants[i]=0;log(herbs[g.id]+' · '+y+' năm +'+count);LS.sound('loot')
 }
 function act(cmd){
  if(returnRoad){if(cmd==='rest')window.journey.finish(false,0);return}
@@ -492,14 +496,17 @@ function act(cmd){
  }
  case 'garden':case 'brew':go(0,a);break
  case 'seeds':return seedMenu()
- case 'dew':return modal('dew',title('Lục dịch',p.dew+' / '+(5+rank())+' giọt')+art(10,80)+'<p>Chạm cây đang lớn để tưới. Mỗi giọt rút ngắn 2 giờ. Cứ 2 giờ hồi 1 giọt.</p>')
+ case 'dew':return modal('dew',title('Lục dịch',p.dew+' / '+(5+rank())+' giọt')+itemIcon('consumable',2,80)+'<p>Mỗi giọt thúc cây lớn thêm 2 giờ. Hồi 1 giọt sau 2 giờ. Có thể tưới cả cây đã chín.</p><p>10 năm sau 10 phút · 50 năm sau 1 giờ · 100 năm sau 4 giờ · 500 năm sau 12 giờ · 1.000 năm sau 24 giờ · 3.000 năm sau 72 giờ.</p>')
  case 'extend':return modal('extend',title('Mở thêm 3 luống',p.plants.length+' / 15 luống')+botanical(13,'largeHerb')+line('Linh thạch',p.gold+' / 120')+btn('expand','Mở luống · 120 thạch','solid',p.gold<120||p.plants.length>=15))
  case 'seed':seed=i;close();break
  case 'plant':case 'plot':{
   const g=p.plants[i]
   if(g){
-   if(g.end<=now()){harvest(i);life('herb','[data-do="plot:'+i+'"]');afterPaint('world_fx',0,'[data-do="plot:'+i+'"]')}
-   else return modal('plant',title(herbs[g.id],clock(g.end))+botanical(g.id,'largeHerb')+btn('water:'+i,'Dùng 1 giọt · −2 giờ','solid',!p.dew))
+   const t=now(),y=C.age(g,t),next=C.years.find(v=>v>y)
+   return modal('plant',title(herbs[g.id],y?y+' năm':'Đang lớn')+botanical(g.id,'largeHerb')+
+    (next?line('Đạt '+next+' năm sau',clock(g.end+(C.minutes[C.years.indexOf(next)]-10)*minute))+
+    btn('water:'+i,'Tưới 1 giọt · +2 giờ → '+C.age(g,t+2*hour)+' năm','solid',!p.dew):'')+
+    (y?btn('pluck:'+i,'Thu hái · '+y+' năm','plain'):'')+btn('close','Tiếp tục nuôi','plain'))
   }else if(!p.seeds[seed])return note('Cần hạt giống · Thu thập trên bản đồ')
   else {
    const first=p.plants.findIndex((v,j)=>!v&&(a==='plant'||j===i))
@@ -509,23 +516,20 @@ function act(cmd){
   }
   break
  }
- case 'water':if(p.dew&&p.plants[i]&&p.plants[i].end>now()){p.dew--;p.plants[i].end-=2*hour;life('water','[data-do="plot:'+i+'"]');afterPaint('world_fx',2,'[data-do="plot:'+i+'"]');LS.sound('rise');go(0,'garden')}else close();break
+ case 'pluck':harvest(i);close();life('herb','[data-do="plot:'+i+'"]');break
+ case 'water':if(p.dew&&p.plants[i]&&C.age(p.plants[i],now())<3000){p.dew--;p.plants[i].end-=2*hour;life('water','[data-do="plot:'+i+'"]');afterPaint('world_fx',2,'[data-do="plot:'+i+'"]');LS.sound('rise');go(0,'garden')}else close();break
  case 'harvest':if(p.plants.some(g=>g&&g.end<=now()))burst(0,null,'world_fx');p.plants.forEach((_,j)=>harvest(j));break
  case 'expand':if(p.gold>=120&&p.plants.length<15){p.gold-=120;p.plants.push(0,0,0);close()}break
  case 'formula':return formula(i)
- case 'track':return modal('herb',title(herbs[i],p.herbs[i]+' cây · '+p.seeds[i]+' hạt')+art(12+i,85)+btn('target:'+i,'Theo dõi trên bản đồ','solid')+btn('sow:'+i,'Đến dược viên','plain'))
+ case 'track':return modal('herb',title(herbs[i],p.herbs[i]+' cây · '+p.seeds[i]+' hạt')+itemIcon('herb',i,85)+btn('target:'+i,'Theo dõi trên bản đồ','solid')+btn('sow:'+i,'Đến dược viên','plain'))
  case 'target':p.equipmentV1.pin=-1;p.target=p.target===i?-1:i;p.filter=0;go(2);break
  case 'sow':seed=i;go(0,'garden');break
- case 'book':if(p.pages[i]>=req[i]){p.pages[i]-=req[i];p.books[i]=1;formula(i);afterPaint('ui_fx',1,'#popup .wood')}break
- case 'mix':{
-  const fee=10*(i+1)
-  if(!p.books[i]||p.gold<fee||p.queue.length>=3||materials[i].some(h=>p.herbs[h]<1))return
-  p.gold-=fee;materials[i].forEach(h=>p.herbs[h]--)
-  p.queue.push({id:i,end:(p.queue.at(-1)?.end||now())+2*(i+1)*minute,n:Math.random()<.15?2:1})
-  go(0,'brew');life('charge','.kiln');LS.sound('buy');break
- }
+ case 'ancient':p.unlockAncient=!p.unlockAncient;formula(i);break
+ case 'watchRecipe':p.tracked=p.tracked===i?-1:i;formula(i);break
+ case 'book':if(C.learn(p,i)){formula(i);afterPaint('ui_fx',1,'#popup .wood')}break
+ case 'mix':if(C.brew(p,i,now())){go(0,'brew');life('charge','.kiln');LS.sound('buy')}break
  case 'inspect':return inspect(i,cmd.split(':')[2])
- case 'pill':close();if(i>=2)return profile();if(p.pills[i]&&p.xp<need()){p.pills[i]--;gain(i?150:50);burst(5);note('Đã dùng '+recipes[i])}break
+ case 'pill':close();if(!C.xp[i])return profile();if(rank()-1<C.realm[i])return note('Chưa đủ cảnh giới');if(p.pills[i]&&p.xp<need()){p.pills[i]--;gain(C.gain(i,Math.max(0,rank()-1))*5);burst(5);note('Đã dùng '+recipes[i])}break
  case 'toggle':
   if(!p.learn[i]||!p.active[i]&&(missing(i)||used()>=capacity()))return
   p.active[i]=!p.active[i]
@@ -591,7 +595,7 @@ function tick(){
   sync('gardenUI',garden())
   if(justRipe>=0)afterPaint('world_fx',3,'[data-do="plot:'+justRipe+'"]')
  }
- if(view==='garden'&&lastDew!==p.dew)sync('gardenUI',garden())
+ if(view==='garden'&&(lastDew!==p.dew||lastAges!==ages()))sync('gardenUI',garden())
  if(tab===2&&lastRipe!==ripeCount())paint()
  if((done||n!==p.queue.length)&&tab===0&&view!=='garden'&&$('shade').hidden){
   render()
@@ -605,8 +609,8 @@ populate()
 travel=window.LinhTravel?.({$,get:()=>p,rank,stage,need,avatar,save,act,btn,modal,close,note,go,chapters,bosses,herbs,reduced,ui,ripeCount})
 if(window.cultivate&&!testing){
  p.auto=false;p.training=false;tab=0
- window.roadBridge={get:()=>p,save,visit(where){if(where==='zen'){go(2);act('zen')}else go(0,'garden')},
- home(){go(0)},fight(f,levels,learn,done){
+ window.roadBridge={get:()=>p,save,dewCap:()=>5+rank(),visit(where){if(Number.isInteger(where)){seed=where;go(0,'garden')}else if(where==='forge'){go(0);act('eq:forge')}else if(where==='zen'){go(2);act('zen')}else go(0,'garden')},
+ home(){close();go(0)},fight(f,levels,learn,done){
  if(!engine.ready())return false
  function launch(){
  returnRoad=done;playing=true;started=now();p.farm={name:f.name,level:f.level,boss:true,trial:true}

@@ -1,0 +1,2628 @@
+{
+  "total_sheets": 177,
+  "sheets": {
+    "digits-normal": {
+      "batch": "pilot",
+      "kind": "glyphs",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        768,
+        512
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "status": "PASS"
+    },
+    "digits-critical": {
+      "batch": "pilot",
+      "kind": "glyphs",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        768,
+        512
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "status": "PASS"
+    },
+    "hit-sword-a": {
+      "batch": "pilot",
+      "kind": "animation",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        2048,
+        128
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "frame_count": 16,
+      "frameMs_sum": 300,
+      "ms_target": 300,
+      "timing_ok": true,
+      "pivot": [
+        64,
+        64
+      ],
+      "status": "PASS"
+    },
+    "loot-beam-r2": {
+      "batch": "pilot",
+      "kind": "animation",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        2048,
+        128
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "frame_count": 16,
+      "frameMs_sum": 1200,
+      "ms_target": 1200,
+      "timing_ok": true,
+      "pivot": [
+        64,
+        112
+      ],
+      "status": "PASS"
+    },
+    "hud-cultivation": {
+      "batch": "pilot",
+      "kind": "static",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        512,
+        128
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "status": "PASS"
+    },
+    "loot-beam-r0": {
+      "batch": "batch01",
+      "kind": "animation",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        2048,
+        128
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "frame_count": 16,
+      "frameMs_sum": 1200,
+      "ms_target": 1200,
+      "timing_ok": true,
+      "pivot": [
+        64,
+        112
+      ],
+      "status": "PASS"
+    },
+    "loot-beam-r1": {
+      "batch": "batch01",
+      "kind": "animation",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        2048,
+        128
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "frame_count": 16,
+      "frameMs_sum": 1200,
+      "ms_target": 1200,
+      "timing_ok": true,
+      "pivot": [
+        64,
+        112
+      ],
+      "status": "PASS"
+    },
+    "loot-beam-r3": {
+      "batch": "batch01",
+      "kind": "animation",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        2048,
+        128
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "frame_count": 16,
+      "frameMs_sum": 1200,
+      "ms_target": 1200,
+      "timing_ok": true,
+      "pivot": [
+        64,
+        112
+      ],
+      "status": "PASS"
+    },
+    "loot-beam-r4": {
+      "batch": "batch01",
+      "kind": "animation",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        2048,
+        128
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "frame_count": 16,
+      "frameMs_sum": 1200,
+      "ms_target": 1200,
+      "timing_ok": true,
+      "pivot": [
+        64,
+        112
+      ],
+      "status": "PASS"
+    },
+    "digits-mega": {
+      "batch": "batch02",
+      "kind": "glyphs",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        768,
+        512
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "status": "PASS"
+    },
+    "digits-sword": {
+      "batch": "batch02",
+      "kind": "glyphs",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        768,
+        512
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "status": "PASS"
+    },
+    "digits-fire": {
+      "batch": "batch02",
+      "kind": "glyphs",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        768,
+        512
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "status": "PASS"
+    },
+    "digits-thunder": {
+      "batch": "batch02",
+      "kind": "glyphs",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        768,
+        512
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "status": "PASS"
+    },
+    "digits-puppet": {
+      "batch": "batch02",
+      "kind": "glyphs",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        768,
+        512
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "status": "PASS"
+    },
+    "digits-heal": {
+      "batch": "batch02",
+      "kind": "glyphs",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        768,
+        512
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "status": "PASS"
+    },
+    "digits-hurt": {
+      "batch": "batch02",
+      "kind": "glyphs",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        768,
+        512
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "status": "PASS"
+    },
+    "digits-block": {
+      "batch": "batch02",
+      "kind": "glyphs",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        768,
+        512
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "status": "PASS"
+    },
+    "item-r0": {
+      "batch": "batch01-v2",
+      "kind": "static",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        512,
+        256
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "status": "PASS"
+    },
+    "item-r1": {
+      "batch": "batch01-v2",
+      "kind": "static",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        512,
+        256
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "status": "PASS"
+    },
+    "item-r2": {
+      "batch": "batch01-v2",
+      "kind": "static",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        512,
+        256
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "status": "PASS"
+    },
+    "item-r3": {
+      "batch": "batch01-v2",
+      "kind": "static",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        512,
+        256
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "status": "PASS"
+    },
+    "item-r4": {
+      "batch": "batch01-v2",
+      "kind": "static",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        512,
+        256
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "status": "PASS"
+    },
+    "item-r5": {
+      "batch": "batch01-v2",
+      "kind": "static",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        512,
+        256
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "status": "PASS"
+    },
+    "item-r6": {
+      "batch": "batch01-v2",
+      "kind": "static",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        512,
+        256
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "status": "PASS"
+    },
+    "item-r7": {
+      "batch": "batch01-v2",
+      "kind": "static",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        512,
+        256
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "status": "PASS"
+    },
+    "item-shine": {
+      "batch": "batch01-v2",
+      "kind": "animation",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        2048,
+        128
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "frame_count": 16,
+      "frameMs_sum": 1400,
+      "ms_target": 1400,
+      "timing_ok": true,
+      "pivot": [
+        64,
+        64
+      ],
+      "min_adjacent_mad": 2.8067,
+      "status": "PASS"
+    },
+    "item-aura": {
+      "batch": "batch01-v2",
+      "kind": "animation",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        2048,
+        128
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "frame_count": 16,
+      "frameMs_sum": 1800,
+      "ms_target": 1800,
+      "timing_ok": true,
+      "pivot": [
+        64,
+        64
+      ],
+      "min_adjacent_mad": 0.3217,
+      "status": "PASS"
+    },
+    "item-idle-r1": {
+      "batch": "batch01-v2",
+      "kind": "animation",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        4096,
+        128
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "frame_count": 32,
+      "frameMs_sum": 3200,
+      "ms_target": 3200,
+      "timing_ok": true,
+      "pivot": [
+        64,
+        64
+      ],
+      "min_adjacent_mad": 0.1701,
+      "status": "PASS"
+    },
+    "item-idle-r2": {
+      "batch": "batch01-v2",
+      "kind": "animation",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        4096,
+        128
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "frame_count": 32,
+      "frameMs_sum": 2800,
+      "ms_target": 2800,
+      "timing_ok": true,
+      "pivot": [
+        64,
+        64
+      ],
+      "min_adjacent_mad": 1.7106,
+      "status": "PASS"
+    },
+    "item-idle-r3": {
+      "batch": "batch01-v2",
+      "kind": "animation",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        4096,
+        128
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "frame_count": 32,
+      "frameMs_sum": 2400,
+      "ms_target": 2400,
+      "timing_ok": true,
+      "pivot": [
+        64,
+        64
+      ],
+      "min_adjacent_mad": 1.5919,
+      "status": "PASS"
+    },
+    "item-idle-r4": {
+      "batch": "batch01-v2",
+      "kind": "animation",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        4096,
+        128
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "frame_count": 32,
+      "frameMs_sum": 2000,
+      "ms_target": 2000,
+      "timing_ok": true,
+      "pivot": [
+        64,
+        64
+      ],
+      "min_adjacent_mad": 1.4122,
+      "status": "PASS"
+    },
+    "item-idle-r5": {
+      "batch": "batch01-v2",
+      "kind": "animation",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        4096,
+        128
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "frame_count": 32,
+      "frameMs_sum": 2000,
+      "ms_target": 2000,
+      "timing_ok": true,
+      "pivot": [
+        64,
+        64
+      ],
+      "min_adjacent_mad": 3.6853,
+      "status": "PASS"
+    },
+    "item-idle-r6": {
+      "batch": "batch01-v2",
+      "kind": "animation",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        4096,
+        128
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "frame_count": 32,
+      "frameMs_sum": 1800,
+      "ms_target": 1800,
+      "timing_ok": true,
+      "pivot": [
+        64,
+        64
+      ],
+      "min_adjacent_mad": 3.9291,
+      "status": "PASS"
+    },
+    "item-idle-r7": {
+      "batch": "batch01-v2",
+      "kind": "animation",
+      "file_exists": true,
+      "size_ok": true,
+      "dimensions": [
+        4096,
+        128
+      ],
+      "has_true_alpha": true,
+      "margin_4px_violations": 0,
+      "empty_cells": [],
+      "duplicate_frame_pairs": [],
+      "frame_count": 32,
+      "frameMs_sum": 2000,
+      "ms_target": 2000,
+      "timing_ok": true,
+      "pivot": [
+        64,
+        64
+      ],
+      "min_adjacent_mad": 2.9196,
+      "status": "PASS"
+    },
+    "hit-normal-a": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        1536,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 240,
+      "frameMs_sum": 240,
+      "png_bytes": 222172
+    },
+    "hit-normal-b": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        1536,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 240,
+      "frameMs_sum": 240,
+      "png_bytes": 210241
+    },
+    "hit-normal-c": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        1536,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 240,
+      "frameMs_sum": 240,
+      "png_bytes": 256422
+    },
+    "hit-sword-b": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 300,
+      "frameMs_sum": 300,
+      "png_bytes": 348345
+    },
+    "hit-sword-c": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 300,
+      "frameMs_sum": 300,
+      "png_bytes": 366401
+    },
+    "hit-critical-a": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 360,
+      "frameMs_sum": 360,
+      "png_bytes": 352776
+    },
+    "hit-critical-b": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 360,
+      "frameMs_sum": 360,
+      "png_bytes": 336353
+    },
+    "hit-critical-c": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 360,
+      "frameMs_sum": 360,
+      "png_bytes": 342172
+    },
+    "hit-explosion-a": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        3072,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 520,
+      "frameMs_sum": 520,
+      "png_bytes": 518658
+    },
+    "hit-explosion-b": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        3072,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 520,
+      "frameMs_sum": 520,
+      "png_bytes": 580107
+    },
+    "hit-explosion-c": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        3072,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 520,
+      "frameMs_sum": 520,
+      "png_bytes": 523443
+    },
+    "hit-fire-a": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 400,
+      "frameMs_sum": 400,
+      "png_bytes": 340583
+    },
+    "hit-fire-b": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 400,
+      "frameMs_sum": 400,
+      "png_bytes": 346190
+    },
+    "hit-fire-c": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 400,
+      "frameMs_sum": 400,
+      "png_bytes": 341477
+    },
+    "hit-thunder-a": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 320,
+      "frameMs_sum": 320,
+      "png_bytes": 327223
+    },
+    "hit-thunder-b": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 320,
+      "frameMs_sum": 320,
+      "png_bytes": 352600
+    },
+    "hit-thunder-c": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 320,
+      "frameMs_sum": 320,
+      "png_bytes": 344111
+    },
+    "hit-puppet-a": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 360,
+      "frameMs_sum": 360,
+      "png_bytes": 406575
+    },
+    "hit-puppet-b": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 6,
+      "dup_adjacent": 0,
+      "ms": 360,
+      "frameMs_sum": 360,
+      "png_bytes": 390009
+    },
+    "hit-puppet-c": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 360,
+      "frameMs_sum": 360,
+      "png_bytes": 396506
+    },
+    "hit-shield-a": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 400,
+      "frameMs_sum": 400,
+      "png_bytes": 355721
+    },
+    "hit-shield-b": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 400,
+      "frameMs_sum": 400,
+      "png_bytes": 298225
+    },
+    "hit-shield-c": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 400,
+      "frameMs_sum": 400,
+      "png_bytes": 379339
+    },
+    "hit-break-a": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 350,
+      "frameMs_sum": 350,
+      "png_bytes": 358693
+    },
+    "hit-break-b": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 350,
+      "frameMs_sum": 350,
+      "png_bytes": 354719
+    },
+    "hit-break-c": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 350,
+      "frameMs_sum": 350,
+      "png_bytes": 422017
+    },
+    "hit-enemy-death-a": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        3072,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 650,
+      "frameMs_sum": 650,
+      "png_bytes": 535107
+    },
+    "hit-enemy-death-b": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        3072,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 650,
+      "frameMs_sum": 650,
+      "png_bytes": 393866
+    },
+    "hit-enemy-death-c": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        3072,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 650,
+      "frameMs_sum": 650,
+      "png_bytes": 547053
+    },
+    "hit-boss-death-a": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        4096,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 1100,
+      "frameMs_sum": 1100,
+      "png_bytes": 781201
+    },
+    "hit-boss-death-b": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        4096,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 1100,
+      "frameMs_sum": 1100,
+      "png_bytes": 670812
+    },
+    "hit-boss-death-c": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        4096,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 1100,
+      "frameMs_sum": 1100,
+      "png_bytes": 804844
+    },
+    "hit-execution-a": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2560,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 430,
+      "frameMs_sum": 430,
+      "png_bytes": 304378
+    },
+    "hit-execution-b": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2560,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 430,
+      "frameMs_sum": 430,
+      "png_bytes": 474102
+    },
+    "hit-execution-c": {
+      "batch": 3,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2560,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 430,
+      "frameMs_sum": 430,
+      "png_bytes": 374503
+    },
+    "loot-drop": {
+      "batch": 4,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 400,
+      "frameMs_sum": 400,
+      "png_bytes": 251327
+    },
+    "loot-land": {
+      "batch": 4,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 400,
+      "frameMs_sum": 400,
+      "png_bytes": 145243
+    },
+    "loot-rare-orbit": {
+      "batch": 4,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 1200,
+      "frameMs_sum": 1200,
+      "png_bytes": 309459
+    },
+    "loot-absorb": {
+      "batch": 4,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 400,
+      "frameMs_sum": 400,
+      "png_bytes": 338725
+    },
+    "loot-bag-flash": {
+      "batch": 4,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 400,
+      "frameMs_sum": 400,
+      "png_bytes": 278622
+    },
+    "loot-incense": {
+      "batch": 4,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 1200,
+      "frameMs_sum": 1200,
+      "png_bytes": 103201
+    },
+    "loot-ground-ring": {
+      "batch": 4,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 1200,
+      "frameMs_sum": 1200,
+      "png_bytes": 285721
+    },
+    "status-crit": {
+      "batch": 5,
+      "kind": "status",
+      "status": "PASS",
+      "size": [
+        1024,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 560,
+      "frameMs_sum": 560,
+      "png_bytes": 141358
+    },
+    "status-dodge": {
+      "batch": 5,
+      "kind": "status",
+      "status": "PASS",
+      "size": [
+        1024,
+        128
+      ],
+      "min_alpha_margin": 12,
+      "dup_adjacent": 0,
+      "ms": 560,
+      "frameMs_sum": 560,
+      "png_bytes": 88614
+    },
+    "status-block": {
+      "batch": 5,
+      "kind": "status",
+      "status": "PASS",
+      "size": [
+        1024,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 560,
+      "frameMs_sum": 560,
+      "png_bytes": 98623
+    },
+    "status-immune": {
+      "batch": 5,
+      "kind": "status",
+      "status": "PASS",
+      "size": [
+        1024,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 560,
+      "frameMs_sum": 560,
+      "png_bytes": 176380
+    },
+    "status-scorch": {
+      "batch": 5,
+      "kind": "status",
+      "status": "PASS",
+      "size": [
+        1024,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 560,
+      "frameMs_sum": 560,
+      "png_bytes": 74051
+    },
+    "status-stun": {
+      "batch": 5,
+      "kind": "status",
+      "status": "PASS",
+      "size": [
+        1024,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 560,
+      "frameMs_sum": 560,
+      "png_bytes": 122458
+    },
+    "status-slow": {
+      "batch": 5,
+      "kind": "status",
+      "status": "PASS",
+      "size": [
+        1024,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 560,
+      "frameMs_sum": 560,
+      "png_bytes": 158668
+    },
+    "status-poison": {
+      "batch": 5,
+      "kind": "status",
+      "status": "PASS",
+      "size": [
+        1024,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 560,
+      "frameMs_sum": 560,
+      "png_bytes": 107879
+    },
+    "status-regen": {
+      "batch": 5,
+      "kind": "status",
+      "status": "PASS",
+      "size": [
+        1024,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 560,
+      "frameMs_sum": 560,
+      "png_bytes": 103469
+    },
+    "status-attack-up": {
+      "batch": 5,
+      "kind": "status",
+      "status": "PASS",
+      "size": [
+        1024,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 560,
+      "frameMs_sum": 560,
+      "png_bytes": 129254
+    },
+    "status-haste": {
+      "batch": 5,
+      "kind": "status",
+      "status": "PASS",
+      "size": [
+        1024,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 560,
+      "frameMs_sum": 560,
+      "png_bytes": 119456
+    },
+    "status-shield": {
+      "batch": 5,
+      "kind": "status",
+      "status": "PASS",
+      "size": [
+        1024,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 560,
+      "frameMs_sum": 560,
+      "png_bytes": 178234
+    },
+    "status-rage": {
+      "batch": 5,
+      "kind": "status",
+      "status": "PASS",
+      "size": [
+        1024,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 560,
+      "frameMs_sum": 560,
+      "png_bytes": 141249
+    },
+    "status-charge": {
+      "batch": 5,
+      "kind": "status",
+      "status": "PASS",
+      "size": [
+        1024,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 560,
+      "frameMs_sum": 560,
+      "png_bytes": 256738
+    },
+    "status-execute": {
+      "batch": 5,
+      "kind": "status",
+      "status": "PASS",
+      "size": [
+        1024,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 560,
+      "frameMs_sum": 560,
+      "png_bytes": 117623
+    },
+    "status-lifesteal": {
+      "batch": 5,
+      "kind": "status",
+      "status": "PASS",
+      "size": [
+        1024,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 560,
+      "frameMs_sum": 560,
+      "png_bytes": 200554
+    },
+    "status-timer": {
+      "batch": 5,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 1000,
+      "frameMs_sum": 1000,
+      "png_bytes": 164287
+    },
+    "status-dispel": {
+      "batch": 5,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        1536,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 300,
+      "frameMs_sum": 300,
+      "png_bytes": 242431
+    },
+    "hud-hp-hero": {
+      "batch": 6,
+      "kind": "static",
+      "status": "PASS",
+      "size": [
+        512,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "png_bytes": 42382
+    },
+    "hud-hp-mob": {
+      "batch": 6,
+      "kind": "static",
+      "status": "PASS",
+      "size": [
+        512,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "png_bytes": 27565
+    },
+    "hud-hp-elite": {
+      "batch": 6,
+      "kind": "static",
+      "status": "PASS",
+      "size": [
+        512,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "png_bytes": 41091
+    },
+    "hud-hp-boss": {
+      "batch": 6,
+      "kind": "static",
+      "status": "PASS",
+      "size": [
+        512,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "png_bytes": 43726
+    },
+    "hud-crafting": {
+      "batch": 6,
+      "kind": "static",
+      "status": "PASS",
+      "size": [
+        512,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "png_bytes": 43432
+    },
+    "hud-pity": {
+      "batch": 6,
+      "kind": "static",
+      "status": "PASS",
+      "size": [
+        512,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "png_bytes": 31523
+    },
+    "hud-button-primary": {
+      "batch": 6,
+      "kind": "static",
+      "status": "PASS",
+      "size": [
+        512,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "png_bytes": 46416
+    },
+    "hud-button-secondary": {
+      "batch": 6,
+      "kind": "static",
+      "status": "PASS",
+      "size": [
+        512,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "png_bytes": 36429
+    },
+    "hud-dock": {
+      "batch": 6,
+      "kind": "static",
+      "status": "PASS",
+      "size": [
+        512,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "png_bytes": 26816
+    },
+    "hud-panel": {
+      "batch": 6,
+      "kind": "static",
+      "status": "PASS",
+      "size": [
+        512,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "png_bytes": 72316
+    },
+    "hud-tab": {
+      "batch": 6,
+      "kind": "static",
+      "status": "PASS",
+      "size": [
+        512,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "png_bytes": 33997
+    },
+    "hud-tooltip": {
+      "batch": 6,
+      "kind": "static",
+      "status": "PASS",
+      "size": [
+        512,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "png_bytes": 42472
+    },
+    "hud-notice": {
+      "batch": 6,
+      "kind": "static",
+      "status": "PASS",
+      "size": [
+        512,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "png_bytes": 88368
+    },
+    "hud-avatar": {
+      "batch": 6,
+      "kind": "static",
+      "status": "PASS",
+      "size": [
+        512,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "png_bytes": 68570
+    },
+    "hud-slider": {
+      "batch": 6,
+      "kind": "static",
+      "status": "PASS",
+      "size": [
+        512,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "png_bytes": 46985
+    },
+    "ui-tap": {
+      "batch": 7,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        1024,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 200,
+      "frameMs_sum": 200,
+      "png_bytes": 122770
+    },
+    "ui-menu-open": {
+      "batch": 7,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        1024,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 200,
+      "frameMs_sum": 200,
+      "png_bytes": 131317
+    },
+    "ui-menu-close": {
+      "batch": 7,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        1024,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 200,
+      "frameMs_sum": 200,
+      "png_bytes": 117525
+    },
+    "ui-drag": {
+      "batch": 7,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        1024,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 800,
+      "frameMs_sum": 800,
+      "png_bytes": 86389
+    },
+    "ui-drop": {
+      "batch": 7,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        1024,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 200,
+      "frameMs_sum": 200,
+      "png_bytes": 138011
+    },
+    "ui-equip": {
+      "batch": 7,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 800,
+      "frameMs_sum": 800,
+      "png_bytes": 334955
+    },
+    "ui-salvage": {
+      "batch": 7,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 800,
+      "frameMs_sum": 800,
+      "png_bytes": 296131
+    },
+    "ui-forge": {
+      "batch": 7,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 800,
+      "frameMs_sum": 800,
+      "png_bytes": 256406
+    },
+    "ui-rare-forge": {
+      "batch": 7,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 800,
+      "frameMs_sum": 800,
+      "png_bytes": 301885
+    },
+    "ui-brew": {
+      "batch": 7,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 800,
+      "frameMs_sum": 800,
+      "png_bytes": 436266
+    },
+    "ui-assemble": {
+      "batch": 7,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 800,
+      "frameMs_sum": 800,
+      "png_bytes": 385065
+    },
+    "ui-summon": {
+      "batch": 7,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 800,
+      "frameMs_sum": 800,
+      "png_bytes": 391686
+    },
+    "ui-combine": {
+      "batch": 7,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 800,
+      "frameMs_sum": 800,
+      "png_bytes": 374533
+    },
+    "ui-breakthrough": {
+      "batch": 7,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 800,
+      "frameMs_sum": 800,
+      "png_bytes": 260118
+    },
+    "ui-unlock": {
+      "batch": 7,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 800,
+      "frameMs_sum": 800,
+      "png_bytes": 353927
+    },
+    "ui-win": {
+      "batch": 7,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 7,
+      "dup_adjacent": 0,
+      "ms": 800,
+      "frameMs_sum": 800,
+      "png_bytes": 318166
+    },
+    "ui-loss": {
+      "batch": 7,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 800,
+      "frameMs_sum": 800,
+      "png_bytes": 243761
+    },
+    "ui-pray": {
+      "batch": 7,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 800,
+      "frameMs_sum": 800,
+      "png_bytes": 182031
+    },
+    "gear-drag-trail": {
+      "batch": 8,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 480,
+      "frameMs_sum": 480,
+      "png_bytes": 199306
+    },
+    "gear-drop-valid": {
+      "batch": 8,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 1200,
+      "frameMs_sum": 1200,
+      "png_bytes": 308911
+    },
+    "gear-drop-invalid": {
+      "batch": 8,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 400,
+      "frameMs_sum": 400,
+      "png_bytes": 183144
+    },
+    "gear-snap": {
+      "batch": 8,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 320,
+      "frameMs_sum": 320,
+      "png_bytes": 279692
+    },
+    "forge-heat": {
+      "batch": 8,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 1200,
+      "frameMs_sum": 1200,
+      "png_bytes": 267526
+    },
+    "forge-quench": {
+      "batch": 8,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 680,
+      "frameMs_sum": 680,
+      "png_bytes": 236106
+    },
+    "zen-breath": {
+      "batch": 9,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        4096,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 3200,
+      "frameMs_sum": 3200,
+      "png_bytes": 804620
+    },
+    "zen-gather": {
+      "batch": 9,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        4096,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 1600,
+      "frameMs_sum": 1600,
+      "png_bytes": 700431
+    },
+    "zen-orbit": {
+      "batch": 9,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        4096,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 2400,
+      "frameMs_sum": 2400,
+      "png_bytes": 720231
+    },
+    "realm-condense": {
+      "batch": 9,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 1200,
+      "frameMs_sum": 1200,
+      "png_bytes": 473595
+    },
+    "realm-rise": {
+      "batch": 9,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 800,
+      "frameMs_sum": 800,
+      "png_bytes": 233509
+    },
+    "realm-settle": {
+      "batch": 9,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 960,
+      "frameMs_sum": 960,
+      "png_bytes": 405567
+    },
+    "relic-bamboo-charge": {
+      "batch": 10,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 960,
+      "frameMs_sum": 960,
+      "png_bytes": 322739
+    },
+    "relic-bamboo-arc": {
+      "batch": 10,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 320,
+      "frameMs_sum": 320,
+      "png_bytes": 311919
+    },
+    "relic-bamboo-impact": {
+      "batch": 10,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 480,
+      "frameMs_sum": 480,
+      "png_bytes": 326377
+    },
+    "relic-shuttle-charge": {
+      "batch": 10,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 1000,
+      "frameMs_sum": 1000,
+      "png_bytes": 345208
+    },
+    "relic-shuttle-pierce": {
+      "batch": 10,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 360,
+      "frameMs_sum": 360,
+      "png_bytes": 173161
+    },
+    "relic-shuttle-impact": {
+      "batch": 10,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        2048,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 400,
+      "frameMs_sum": 400,
+      "png_bytes": 239558
+    },
+    "env-leaf": {
+      "batch": 11,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        4096,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 3200,
+      "frameMs_sum": 3200,
+      "png_bytes": 241929
+    },
+    "env-mist": {
+      "batch": 11,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        4096,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 4800,
+      "frameMs_sum": 4800,
+      "png_bytes": 279886
+    },
+    "env-dust": {
+      "batch": 11,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        4096,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 4000,
+      "frameMs_sum": 4000,
+      "png_bytes": 114281
+    },
+    "env-ripple": {
+      "batch": 11,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        4096,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 2000,
+      "frameMs_sum": 2000,
+      "png_bytes": 525365
+    },
+    "env-firefly": {
+      "batch": 11,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        4096,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 3600,
+      "frameMs_sum": 3600,
+      "png_bytes": 411954
+    },
+    "env-breeze": {
+      "batch": 11,
+      "kind": "animation",
+      "status": "PASS",
+      "size": [
+        4096,
+        128
+      ],
+      "min_alpha_margin": 5,
+      "dup_adjacent": 0,
+      "ms": 2400,
+      "frameMs_sum": 2400,
+      "png_bytes": 277810
+    },
+    "icon-arts": {
+      "priority": "P0",
+      "status": "PASS",
+      "size": [
+        768,
+        512
+      ],
+      "expected_size": [
+        768,
+        512
+      ],
+      "icons": 24,
+      "avg_height_px": 100.5,
+      "mode": "center"
+    },
+    "icon-path": {
+      "priority": "P0",
+      "status": "PASS",
+      "size": [
+        384,
+        256
+      ],
+      "expected_size": [
+        384,
+        256
+      ],
+      "icons": 6,
+      "avg_height_px": 101.3,
+      "mode": "center"
+    },
+    "icon-active": {
+      "priority": "P0",
+      "status": "PASS",
+      "size": [
+        1408,
+        128
+      ],
+      "expected_size": [
+        1408,
+        128
+      ],
+      "icons": 11,
+      "avg_height_px": 96.0,
+      "mode": "center"
+    },
+    "icon-herb": {
+      "priority": "P0",
+      "status": "PASS",
+      "size": [
+        512,
+        384
+      ],
+      "expected_size": [
+        512,
+        384
+      ],
+      "icons": 12,
+      "avg_height_px": 98.8,
+      "mode": "center"
+    },
+    "icon-seed": {
+      "priority": "P0",
+      "status": "PASS",
+      "size": [
+        512,
+        384
+      ],
+      "expected_size": [
+        512,
+        384
+      ],
+      "icons": 12,
+      "avg_height_px": 104.0,
+      "mode": "center"
+    },
+    "icon-sprout": {
+      "priority": "P1",
+      "status": "PASS",
+      "size": [
+        512,
+        384
+      ],
+      "expected_size": [
+        512,
+        384
+      ],
+      "icons": 12,
+      "avg_height_px": 36.0,
+      "mode": "sprout"
+    },
+    "icon-young": {
+      "priority": "P1",
+      "status": "PASS",
+      "size": [
+        512,
+        384
+      ],
+      "expected_size": [
+        512,
+        384
+      ],
+      "icons": 12,
+      "avg_height_px": 64.0,
+      "mode": "young"
+    },
+    "icon-ripe": {
+      "priority": "P1",
+      "status": "PASS",
+      "size": [
+        512,
+        384
+      ],
+      "expected_size": [
+        512,
+        384
+      ],
+      "icons": 12,
+      "avg_height_px": 92.0,
+      "mode": "ripe"
+    },
+    "icon-pill": {
+      "priority": "P0",
+      "status": "PASS",
+      "size": [
+        384,
+        256
+      ],
+      "expected_size": [
+        384,
+        256
+      ],
+      "icons": 6,
+      "avg_height_px": 100.5,
+      "mode": "center"
+    },
+    "icon-page": {
+      "priority": "P0",
+      "status": "PASS",
+      "size": [
+        384,
+        256
+      ],
+      "expected_size": [
+        384,
+        256
+      ],
+      "icons": 6,
+      "avg_height_px": 101.2,
+      "mode": "center"
+    },
+    "icon-book": {
+      "priority": "P0",
+      "status": "PASS",
+      "size": [
+        384,
+        256
+      ],
+      "expected_size": [
+        384,
+        256
+      ],
+      "icons": 6,
+      "avg_height_px": 103.8,
+      "mode": "center"
+    },
+    "icon-material": {
+      "priority": "P0",
+      "status": "PASS",
+      "size": [
+        512,
+        384
+      ],
+      "expected_size": [
+        512,
+        384
+      ],
+      "icons": 12,
+      "avg_height_px": 101.6,
+      "mode": "center"
+    },
+    "icon-road": {
+      "priority": "P0",
+      "status": "PASS",
+      "size": [
+        512,
+        384
+      ],
+      "expected_size": [
+        512,
+        384
+      ],
+      "icons": 12,
+      "avg_height_px": 101.5,
+      "mode": "center"
+    },
+    "icon-ore": {
+      "priority": "P0",
+      "status": "PASS",
+      "size": [
+        640,
+        128
+      ],
+      "expected_size": [
+        640,
+        128
+      ],
+      "icons": 5,
+      "avg_height_px": 104.0,
+      "mode": "center"
+    },
+    "icon-sword": {
+      "priority": "P1",
+      "status": "PASS",
+      "size": [
+        384,
+        384
+      ],
+      "expected_size": [
+        384,
+        384
+      ],
+      "icons": 9,
+      "avg_height_px": 104.0,
+      "mode": "center"
+    },
+    "icon-relic": {
+      "priority": "P1",
+      "status": "PASS",
+      "size": [
+        640,
+        256
+      ],
+      "expected_size": [
+        640,
+        256
+      ],
+      "icons": 10,
+      "avg_height_px": 99.4,
+      "mode": "center"
+    },
+    "icon-inlay": {
+      "priority": "P1",
+      "status": "PASS",
+      "size": [
+        640,
+        128
+      ],
+      "expected_size": [
+        640,
+        128
+      ],
+      "icons": 5,
+      "avg_height_px": 104.0,
+      "mode": "center"
+    },
+    "icon-pet": {
+      "priority": "P1",
+      "status": "PASS",
+      "size": [
+        512,
+        128
+      ],
+      "expected_size": [
+        512,
+        128
+      ],
+      "icons": 4,
+      "avg_height_px": 104.0,
+      "mode": "center"
+    },
+    "icon-consumable": {
+      "priority": "P0",
+      "status": "PASS",
+      "size": [
+        512,
+        256
+      ],
+      "expected_size": [
+        512,
+        256
+      ],
+      "icons": 8,
+      "avg_height_px": 99.4,
+      "mode": "center"
+    },
+    "icon-fragment": {
+      "priority": "P1",
+      "status": "PASS",
+      "size": [
+        384,
+        256
+      ],
+      "expected_size": [
+        384,
+        256
+      ],
+      "icons": 6,
+      "avg_height_px": 104.0,
+      "mode": "center"
+    },
+    "icon-branch": {
+      "priority": "P1",
+      "status": "PASS",
+      "size": [
+        512,
+        128
+      ],
+      "expected_size": [
+        512,
+        128
+      ],
+      "icons": 4,
+      "avg_height_px": 103.5,
+      "mode": "center"
+    },
+    "icon-mount": {
+      "priority": "P2",
+      "status": "PASS",
+      "size": [
+        640,
+        256
+      ],
+      "expected_size": [
+        640,
+        256
+      ],
+      "icons": 10,
+      "avg_height_px": 96.9,
+      "mode": "center"
+    },
+    "icon-fortune": {
+      "priority": "P2",
+      "status": "PASS",
+      "size": [
+        1920,
+        128
+      ],
+      "expected_size": [
+        1920,
+        128
+      ],
+      "icons": 15,
+      "avg_height_px": 101.1,
+      "mode": "center"
+    },
+    "icon-run": {
+      "priority": "P2",
+      "status": "PASS",
+      "size": [
+        512,
+        256
+      ],
+      "expected_size": [
+        512,
+        256
+      ],
+      "icons": 8,
+      "avg_height_px": 99.8,
+      "mode": "center"
+    },
+    "icon-unlock": {
+      "priority": "P2",
+      "status": "PASS",
+      "size": [
+        1664,
+        128
+      ],
+      "expected_size": [
+        1664,
+        128
+      ],
+      "icons": 13,
+      "avg_height_px": 99.6,
+      "mode": "center"
+    },
+    "icon-link": {
+      "priority": "P2",
+      "status": "PASS",
+      "size": [
+        384,
+        256
+      ],
+      "expected_size": [
+        384,
+        256
+      ],
+      "icons": 6,
+      "avg_height_px": 101.2,
+      "mode": "center"
+    }
+  },
+  "overall_auto_status": "PASS"
+}

@@ -1,0 +1,134 @@
+{
+  "id": "icon-material",
+  "cols": 4,
+  "rows": 3,
+  "cell": 128,
+  "kind": "static",
+  "image": "sprites/icon-material.png",
+  "pivot": [
+    64,
+    64
+  ],
+  "cells": {
+    "material-00": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        20,
+        12,
+        88,
+        104
+      ]
+    },
+    "material-01": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        12,
+        12,
+        104,
+        104
+      ]
+    },
+    "material-02": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        13,
+        12,
+        102,
+        104
+      ]
+    },
+    "material-03": {
+      "row": 0,
+      "col": 3,
+      "bounds": [
+        12,
+        20,
+        104,
+        88
+      ]
+    },
+    "material-04": {
+      "row": 1,
+      "col": 0,
+      "bounds": [
+        22,
+        12,
+        83,
+        104
+      ]
+    },
+    "material-05": {
+      "row": 1,
+      "col": 1,
+      "bounds": [
+        12,
+        17,
+        104,
+        94
+      ]
+    },
+    "material-06": {
+      "row": 1,
+      "col": 2,
+      "bounds": [
+        16,
+        12,
+        95,
+        104
+      ]
+    },
+    "material-07": {
+      "row": 1,
+      "col": 3,
+      "bounds": [
+        15,
+        12,
+        98,
+        104
+      ]
+    },
+    "material-08": {
+      "row": 2,
+      "col": 0,
+      "bounds": [
+        13,
+        12,
+        102,
+        104
+      ]
+    },
+    "material-09": {
+      "row": 2,
+      "col": 1,
+      "bounds": [
+        12,
+        13,
+        104,
+        101
+      ]
+    },
+    "material-10": {
+      "row": 2,
+      "col": 2,
+      "bounds": [
+        16,
+        12,
+        95,
+        104
+      ]
+    },
+    "material-11": {
+      "row": 2,
+      "col": 3,
+      "bounds": [
+        25,
+        12,
+        78,
+        104
+      ]
+    }
+  }
+}

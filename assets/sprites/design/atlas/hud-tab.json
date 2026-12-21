@@ -1,0 +1,60 @@
+{
+  "id": "hud-tab",
+  "image": "sprites/hud-tab.png",
+  "kind": "static",
+  "cols": 4,
+  "rows": 1,
+  "cell": 128,
+  "pivot": [
+    64,
+    64
+  ],
+  "cells": {
+    "normal": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        5,
+        45,
+        118,
+        37
+      ]
+    },
+    "pressed": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        5,
+        45,
+        118,
+        37
+      ]
+    },
+    "selected": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        5,
+        44,
+        118,
+        39
+      ]
+    },
+    "disabled": {
+      "row": 0,
+      "col": 3,
+      "bounds": [
+        5,
+        13,
+        118,
+        102
+      ]
+    }
+  },
+  "slice": [
+    16,
+    16,
+    16,
+    16
+  ]
+}

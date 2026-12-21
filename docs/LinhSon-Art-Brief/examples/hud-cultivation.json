@@ -1,0 +1,36 @@
+{
+  "id": "hud-cultivation",
+  "image": "sprites/hud-cultivation.png",
+  "kind": "static",
+  "cols": 4,
+  "rows": 1,
+  "cell": 128,
+  "pivot": [
+    64,
+    64
+  ],
+  "cells": {
+    "rail": {
+      "row": 0,
+      "col": 0
+    },
+    "fill": {
+      "row": 0,
+      "col": 1
+    },
+    "cap": {
+      "row": 0,
+      "col": 2
+    },
+    "glow": {
+      "row": 0,
+      "col": 3
+    }
+  },
+  "slice": [
+    16,
+    16,
+    16,
+    16
+  ]
+}

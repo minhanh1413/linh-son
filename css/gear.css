@@ -1,0 +1,25 @@
+#road .gt{position:relative;display:inline-grid;place-items:center;vertical-align:middle;width:42px;aspect-ratio:1;background:var(--base);color:white;border:1px solid #554634;box-sizing:border-box;isolation:isolate;text-shadow:0 1px 2px #16130b,0 0 3px #16130b;font: bold 10px serif;white-space:nowrap}
+#road .gt.atlas{background-image:url(../assets/sprites/gear.png);background-size:800% 1300%}
+#road .gt:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse,transparent 36%,var(--edge) 88%);opacity:var(--a);z-index:-1}
+#road .gt em,#road .gt u{position:absolute;line-height:1;font-size:9px;text-decoration:none;font-style:normal}
+#road .gt em{top:1px;color:#ffe095;letter-spacing:-1px}
+#road .gt u{bottom:1px;right:2px}
+#road .rail .gt{width:36px}
+#road .rail [data-r=tab25]{min-height:36px;justify-content:center}
+#road .gearUI{text-align:center;font-size:13px;line-height:1.35}
+#road .gbody,#road .glines>div{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:center}
+#road .gcenter{align-self:stretch;display:flex;flex-direction:column;align-items:center;background:url(../assets/frames/hero/01-01.png) center 55%/contain no-repeat}
+#road .gcenter span:last-child{margin-top:auto}
+#road article .gbody button[data-r]{display:flex;width:100%;align-items:center;gap:4px;margin:2px 0;padding:2px;font-size:12px;min-height:0}
+#road .gbody>div:last-child button{flex-direction:row-reverse}
+#road .gqueue{display:flex;justify-content:center;flex-wrap:wrap}
+#road article .gqueue button[data-r]{padding:2px;margin:1px;min-height:0;min-width:0}
+#road .gqueue .gt{width:clamp(35px,9vw,44px)}
+#road .gpair,#road .gactions{display:grid;grid-template-columns:1fr 1fr}
+#road .gpair{padding:5px 0;background:#a28b5521}
+#road .glines>div{border-bottom:1px solid #987b4938;padding:2px}
+#road .glines .up{color:#146049}
+#road .glines .down{color:#a63721}
+#road .gdrop{position:absolute;pointer-events:none;animation:gearDrop 1.05s ease-out both}
+@keyframes gearDrop{0%{transform:translate(-50%,0) scale(.45)}25%{transform:translate(-50%,-66px)}55%{transform:translate(-50%,-44px)}100%{opacity:0;transform:translate(-50%,-84px) scale(.7)}}
+@media(prefers-reduced-motion:reduce){#road .gdrop{animation:none;display:none}}

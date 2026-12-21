@@ -1,0 +1,104 @@
+{
+  "id": "icon-sword",
+  "cols": 3,
+  "rows": 3,
+  "cell": 128,
+  "kind": "static",
+  "image": "sprites/icon-sword.png",
+  "pivot": [
+    64,
+    64
+  ],
+  "cells": {
+    "sword-01": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        15,
+        12,
+        97,
+        104
+      ]
+    },
+    "sword-02": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        16,
+        12,
+        96,
+        104
+      ]
+    },
+    "sword-03": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        15,
+        12,
+        98,
+        104
+      ]
+    },
+    "sword-04": {
+      "row": 1,
+      "col": 0,
+      "bounds": [
+        16,
+        12,
+        96,
+        104
+      ]
+    },
+    "sword-05": {
+      "row": 1,
+      "col": 1,
+      "bounds": [
+        15,
+        12,
+        98,
+        104
+      ]
+    },
+    "sword-06": {
+      "row": 1,
+      "col": 2,
+      "bounds": [
+        17,
+        12,
+        94,
+        104
+      ]
+    },
+    "sword-07": {
+      "row": 2,
+      "col": 0,
+      "bounds": [
+        15,
+        12,
+        98,
+        104
+      ]
+    },
+    "sword-08": {
+      "row": 2,
+      "col": 1,
+      "bounds": [
+        14,
+        12,
+        99,
+        104
+      ]
+    },
+    "sword-09": {
+      "row": 2,
+      "col": 2,
+      "bounds": [
+        15,
+        12,
+        98,
+        104
+      ]
+    }
+  }
+}

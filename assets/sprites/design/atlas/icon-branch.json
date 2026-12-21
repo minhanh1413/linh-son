@@ -1,0 +1,54 @@
+{
+  "id": "icon-branch",
+  "cols": 4,
+  "rows": 1,
+  "cell": 128,
+  "kind": "static",
+  "image": "sprites/icon-branch.png",
+  "pivot": [
+    64,
+    64
+  ],
+  "cells": {
+    "branch-00": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        23,
+        12,
+        81,
+        104
+      ]
+    },
+    "branch-01": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        23,
+        13,
+        82,
+        103
+      ]
+    },
+    "branch-02": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        18,
+        12,
+        91,
+        104
+      ]
+    },
+    "branch-03": {
+      "row": 0,
+      "col": 3,
+      "bounds": [
+        15,
+        13,
+        97,
+        103
+      ]
+    }
+  }
+}

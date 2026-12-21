@@ -1,0 +1,64 @@
+{
+  "id": "icon-ore",
+  "cols": 5,
+  "rows": 1,
+  "cell": 128,
+  "kind": "static",
+  "image": "sprites/icon-ore.png",
+  "pivot": [
+    64,
+    64
+  ],
+  "cells": {
+    "ore-00": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        12,
+        12,
+        103,
+        104
+      ]
+    },
+    "ore-01": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        24,
+        12,
+        79,
+        104
+      ]
+    },
+    "ore-02": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        39,
+        12,
+        50,
+        104
+      ]
+    },
+    "ore-03": {
+      "row": 0,
+      "col": 3,
+      "bounds": [
+        16,
+        12,
+        95,
+        104
+      ]
+    },
+    "ore-04": {
+      "row": 0,
+      "col": 4,
+      "bounds": [
+        22,
+        12,
+        84,
+        104
+      ]
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "id": "icon-fortune",
+  "cols": 15,
+  "rows": 1,
+  "cell": 128,
+  "kind": "static",
+  "image": "sprites/icon-fortune.png",
+  "pivot": [
+    64,
+    64
+  ],
+  "cells": {
+    "fortune-00": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        12,
+        14,
+        104,
+        100
+      ]
+    },
+    "fortune-01": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        12,
+        17,
+        104,
+        94
+      ]
+    },
+    "fortune-02": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        12,
+        12,
+        104,
+        104
+      ]
+    },
+    "fortune-03": {
+      "row": 0,
+      "col": 3,
+      "bounds": [
+        17,
+        12,
+        93,
+        104
+      ]
+    },
+    "fortune-04": {
+      "row": 0,
+      "col": 4,
+      "bounds": [
+        15,
+        13,
+        98,
+        103
+      ]
+    },
+    "fortune-05": {
+      "row": 0,
+      "col": 5,
+      "bounds": [
+        19,
+        12,
+        90,
+        104
+      ]
+    },
+    "fortune-06": {
+      "row": 0,
+      "col": 6,
+      "bounds": [
+        13,
+        12,
+        101,
+        104
+      ]
+    },
+    "fortune-07": {
+      "row": 0,
+      "col": 7,
+      "bounds": [
+        12,
+        13,
+        104,
+        102
+      ]
+    },
+    "fortune-08": {
+      "row": 0,
+      "col": 8,
+      "bounds": [
+        15,
+        12,
+        97,
+        104
+      ]
+    },
+    "fortune-09": {
+      "row": 0,
+      "col": 9,
+      "bounds": [
+        12,
+        18,
+        104,
+        92
+      ]
+    },
+    "fortune-10": {
+      "row": 0,
+      "col": 10,
+      "bounds": [
+        17,
+        12,
+        94,
+        104
+      ]
+    },
+    "fortune-11": {
+      "row": 0,
+      "col": 11,
+      "bounds": [
+        12,
+        15,
+        104,
+        98
+      ]
+    },
+    "fortune-12": {
+      "row": 0,
+      "col": 12,
+      "bounds": [
+        12,
+        13,
+        104,
+        102
+      ]
+    },
+    "fortune-13": {
+      "row": 0,
+      "col": 13,
+      "bounds": [
+        12,
+        14,
+        104,
+        99
+      ]
+    },
+    "fortune-14": {
+      "row": 0,
+      "col": 14,
+      "bounds": [
+        12,
+        12,
+        104,
+        103
+      ]
+    }
+  }
+}

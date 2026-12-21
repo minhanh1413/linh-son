@@ -1,0 +1,74 @@
+{
+  "id": "icon-fragment",
+  "cols": 3,
+  "rows": 2,
+  "cell": 128,
+  "kind": "static",
+  "image": "sprites/icon-fragment.png",
+  "pivot": [
+    64,
+    64
+  ],
+  "cells": {
+    "fragment-00": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        12,
+        12,
+        103,
+        104
+      ]
+    },
+    "fragment-01": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        12,
+        12,
+        103,
+        104
+      ]
+    },
+    "fragment-02": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        12,
+        12,
+        103,
+        104
+      ]
+    },
+    "fragment-03": {
+      "row": 1,
+      "col": 0,
+      "bounds": [
+        12,
+        12,
+        103,
+        104
+      ]
+    },
+    "fragment-04": {
+      "row": 1,
+      "col": 1,
+      "bounds": [
+        12,
+        12,
+        104,
+        104
+      ]
+    },
+    "fragment-05": {
+      "row": 1,
+      "col": 2,
+      "bounds": [
+        12,
+        12,
+        104,
+        104
+      ]
+    }
+  }
+}

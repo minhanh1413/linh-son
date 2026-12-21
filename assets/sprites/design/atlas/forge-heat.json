@@ -1,0 +1,64 @@
+{
+  "id": "forge-heat",
+  "image": "sprites/forge-heat.png",
+  "kind": "animation",
+  "cols": 16,
+  "rows": 1,
+  "cell": 128,
+  "pivot": [
+    64,
+    64
+  ],
+  "clips": [
+    {
+      "id": "forge-heat",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "pivot": [
+        64,
+        64
+      ],
+      "row": 0,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "ms": 1200,
+      "frameMs": [
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75
+      ],
+      "loop": true,
+      "end": "hold"
+    }
+  ]
+}

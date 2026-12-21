@@ -1,0 +1,74 @@
+{
+  "id": "icon-book",
+  "cols": 3,
+  "rows": 2,
+  "cell": 128,
+  "kind": "static",
+  "image": "sprites/icon-book.png",
+  "pivot": [
+    64,
+    64
+  ],
+  "cells": {
+    "book-00": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        12,
+        12,
+        104,
+        104
+      ]
+    },
+    "book-01": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        12,
+        12,
+        104,
+        104
+      ]
+    },
+    "book-02": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        12,
+        12,
+        104,
+        103
+      ]
+    },
+    "book-03": {
+      "row": 1,
+      "col": 0,
+      "bounds": [
+        12,
+        12,
+        104,
+        104
+      ]
+    },
+    "book-04": {
+      "row": 1,
+      "col": 1,
+      "bounds": [
+        12,
+        12,
+        104,
+        104
+      ]
+    },
+    "book-05": {
+      "row": 1,
+      "col": 2,
+      "bounds": [
+        12,
+        12,
+        104,
+        104
+      ]
+    }
+  }
+}

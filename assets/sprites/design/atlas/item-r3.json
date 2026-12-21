@@ -1,0 +1,105 @@
+{
+  "id": "item-r3",
+  "image": "sprites/item-r3.png",
+  "kind": "static",
+  "version": 3,
+  "cols": 4,
+  "rows": 2,
+  "cell": 128,
+  "pivot": [
+    64,
+    64
+  ],
+  "tier": 3,
+  "motif": "Thượng - tím thanh nhã",
+  "reserved": false,
+  "accentColor": "#A574DB",
+  "iconSafeBox": [
+    20,
+    20,
+    88,
+    88
+  ],
+  "cells": {
+    "base": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        9,
+        9,
+        110,
+        110
+      ]
+    },
+    "rim": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        7,
+        7,
+        114,
+        114
+      ]
+    },
+    "corners": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        6,
+        6,
+        116,
+        116
+      ]
+    },
+    "selected": {
+      "row": 0,
+      "col": 3,
+      "bounds": [
+        6,
+        6,
+        117,
+        117
+      ]
+    },
+    "equipped": {
+      "row": 1,
+      "col": 0,
+      "bounds": [
+        14,
+        90,
+        24,
+        24
+      ]
+    },
+    "new": {
+      "row": 1,
+      "col": 1,
+      "bounds": [
+        96,
+        14,
+        18,
+        18
+      ]
+    },
+    "lock": {
+      "row": 1,
+      "col": 2,
+      "bounds": [
+        15,
+        12,
+        18,
+        22
+      ]
+    },
+    "count": {
+      "row": 1,
+      "col": 3,
+      "bounds": [
+        75,
+        92,
+        43,
+        24
+      ]
+    }
+  }
+}

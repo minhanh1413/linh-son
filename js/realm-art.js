@@ -2,7 +2,7 @@
 // No combat clock, resource mutation or random rolls here.
 window.RealmArt=(()=>{
  'use strict'
- const ranks=['Luyện Khí','Trúc Cơ','Kết Đan','Nguyên Anh']
+ const ranks=['Luyện Khí','Trúc Cơ','Kết Đan','Nguyên Anh','Hóa Thần']
  const weapons=['Thanh Trúc','Tùng Văn','Hàn Thiết','Bạch Lộ','Xích Sa','Lưu Vân','Tử Điện','Trọng Nhạc','Thanh Trúc Phong Vân']
  const poses=['Thở','Chưởng lực','Kiếm chỉ','Giáng kiếm','Liêu trảm','Hồi phong','Dẫn lôi','Trấn áp','Hỏa Cầu · trực','Hỏa Cầu · ngưỡng','Liên Châu · quạt','Liên Châu · vòng','Song kiếm','Phân kiếm','Khai trận','Hợp trận']
  // Each pair selects a body row and one of the existing twelve flight paths.
@@ -23,11 +23,13 @@ window.RealmArt=(()=>{
  const spell=(id,turn)=>8+(id===2?2:0)+turn%2
  const sets=new Map(),fx=[]
  function image(file){
+  if(window.LinhLoad)return window.LinhLoad.image('assets/sprites/van-'+file+'.png')
   const img=new Image()
   img.src='assets/sprites/van-'+file+'.png'
   return img
  }
  function load(rank){
+  rank=Math.min(3,rank) // legacy fallback only
   if(!sets.has(rank)){
    const sheets=['a','b','c','d'].map(key=>image('rank'+rank+key))
    sets.set(rank,sheets)
@@ -71,9 +73,10 @@ window.RealmArt=(()=>{
    clear(){pose=null;next.clear()},
    hand(time,rank=0){
     const n=turn('hand')%3
-    start(time,[[1,2,5],[4,5,2],[3,7,6],[6,2,7]][rank][n],1,.48)
+    start(time,[[1,2,5],[4,5,2],[3,7,6],[6,2,7],[7,5,6]][rank][n],1,.48)
     return [1,5,2][n]
    },
+   nextPath(k){return strike(k,1,next.get(k)||0).path},
    sword(time,k,count){
     const n=turn(k),move=strike(k,1,n)
     if(!pose||time>=pose.start+pose.duration||pose.priority<2){

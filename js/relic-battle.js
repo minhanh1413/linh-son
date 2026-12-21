@@ -63,7 +63,7 @@ window.relicBattle=(s,{ctx:c,pics,dist,deal,heal,lifeMax,stillFX,playRate=()=>1}
   const i=x.id-1,el=document.createElement('button'),thunder=x.id===11
   el.type='button';el.title=A.skills[x.id][0]+' · '+A.skills[x.id][2]
   el.setAttribute('aria-label',el.title)
-  el.innerHTML='<i class="eqArt '+(thunder?'eqSword eqCrown':'')+'" style="background-position:'+(thunder?'100% 100%':i%5*25+'% '+Math.floor(i/5)*100/3+'%')+'"></i><b></b><span></span>'
+  el.innerHTML=(window.LinhDesign?.icon('active',x.id,0,'eqArt')||'<i class="eqArt '+(thunder?'eqSword eqCrown':'')+'" style="background-position:'+(thunder?'100% 100%':i%5*25+'% '+Math.floor(i/5)*100/3+'%')+'"></i>')+'<b></b><span></span>'
   x.el=el;el.onclick=()=>cast(x);bar.append(el)
  }
  function hud(){
@@ -237,11 +237,17 @@ window.relicBattle=(s,{ctx:c,pics,dist,deal,heal,lifeMax,stillFX,playRate=()=>1}
   const dx=z.to.x-z.x,dy=z.to.y-z.y,length=max(30,hypot(dx,dy))
   c.translate((z.x+z.to.x)/2,(z.y+z.to.y)/2)
   c.rotate(Math.atan2(dy,dx))
+  if(!low&&window.LinhDesign){c.scale(1,Math.min(1,90/length));window.LinhDesign.effect(c,'relic-bamboo-arc',.319*z.age/z.d,0,0,length*1.14);return}
   cel(14,low?6:16*z.age/z.d,0,0,length*1.13,min(147,55+length*.56))
  }
  function drawArrow(z,low){
   const {x,y,angle,age}=z
   c.translate(x,y);c.rotate(angle)
+  if(!low&&window.LinhDesign){
+   if(age<1){window.LinhDesign.effect(c,'relic-shuttle-charge',age,0,0,151);return}
+   if(!z.landed)window.LinhDesign.effect(c,'relic-shuttle-pierce',.359*(age-1)/z.flight,-40,0,122)
+   else window.LinhDesign.effect(c,'relic-shuttle-impact',max(0,age-1-z.flight),0,0,130)
+  }
   if(age<1){
    cel(12,low?9:age*16,0,0,151)
    return
@@ -317,6 +323,10 @@ window.relicBattle=(s,{ctx:c,pics,dist,deal,heal,lifeMax,stillFX,playRate=()=>1}
     }
     case 11:{
      if(z.jump){chain(z,low);break}
+     if(!low&&window.LinhDesign){
+      if(q<.25)window.LinhDesign.effect(c,'relic-bamboo-charge',q*3.84,x,y-28,100)
+      else window.LinhDesign.effect(c,'relic-bamboo-impact',(q-.25)*z.d,x,y,120)
+     }
      const k=low?6:one,height=max(165,min(620,(y+14)/.91))
      cel(11,k,x,y-height*.41,low?208:min(395,height*1.19),height)
      break

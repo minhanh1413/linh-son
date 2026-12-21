@@ -1,0 +1,74 @@
+{
+  "id": "icon-pill",
+  "cols": 3,
+  "rows": 2,
+  "cell": 128,
+  "kind": "static",
+  "image": "sprites/icon-pill.png",
+  "pivot": [
+    64,
+    64
+  ],
+  "cells": {
+    "pill-00": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        16,
+        12,
+        96,
+        104
+      ]
+    },
+    "pill-01": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        16,
+        12,
+        96,
+        104
+      ]
+    },
+    "pill-02": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        16,
+        12,
+        96,
+        104
+      ]
+    },
+    "pill-03": {
+      "row": 1,
+      "col": 0,
+      "bounds": [
+        12,
+        22,
+        104,
+        83
+      ]
+    },
+    "pill-04": {
+      "row": 1,
+      "col": 1,
+      "bounds": [
+        15,
+        12,
+        97,
+        104
+      ]
+    },
+    "pill-05": {
+      "row": 1,
+      "col": 2,
+      "bounds": [
+        16,
+        12,
+        96,
+        104
+      ]
+    }
+  }
+}

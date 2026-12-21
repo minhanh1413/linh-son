@@ -1,0 +1,124 @@
+{
+  "id": "icon-active",
+  "cols": 11,
+  "rows": 1,
+  "cell": 128,
+  "kind": "static",
+  "image": "sprites/icon-active.png",
+  "pivot": [
+    64,
+    64
+  ],
+  "cells": {
+    "active-01": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        12,
+        12,
+        103,
+        104
+      ]
+    },
+    "active-02": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        12,
+        19,
+        103,
+        90
+      ]
+    },
+    "active-03": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        12,
+        12,
+        104,
+        104
+      ]
+    },
+    "active-04": {
+      "row": 0,
+      "col": 3,
+      "bounds": [
+        12,
+        14,
+        104,
+        99
+      ]
+    },
+    "active-05": {
+      "row": 0,
+      "col": 4,
+      "bounds": [
+        12,
+        13,
+        104,
+        101
+      ]
+    },
+    "active-06": {
+      "row": 0,
+      "col": 5,
+      "bounds": [
+        12,
+        21,
+        104,
+        86
+      ]
+    },
+    "active-07": {
+      "row": 0,
+      "col": 6,
+      "bounds": [
+        12,
+        18,
+        104,
+        92
+      ]
+    },
+    "active-08": {
+      "row": 0,
+      "col": 7,
+      "bounds": [
+        13,
+        29,
+        103,
+        69
+      ]
+    },
+    "active-09": {
+      "row": 0,
+      "col": 8,
+      "bounds": [
+        13,
+        13,
+        101,
+        103
+      ]
+    },
+    "active-10": {
+      "row": 0,
+      "col": 9,
+      "bounds": [
+        15,
+        12,
+        98,
+        104
+      ]
+    },
+    "active-11": {
+      "row": 0,
+      "col": 10,
+      "bounds": [
+        17,
+        12,
+        94,
+        104
+      ]
+    }
+  }
+}

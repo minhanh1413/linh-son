@@ -16,14 +16,50 @@ window.LinhLoad=(()=>{
  const label=root.querySelector('span'),pct=root.querySelector('b'),bar=root.querySelector('progress')
  const info=root.querySelector('small'),retry=root.querySelector('button')
  const cache=new Map(),ready=new Set(),pending=new Map()
+ const audioPath='assets/audio/ascension-peak.wav'
+ const music=typeof Audio==='function'?new Audio():null
+ const font='assets/fonts/Philosopher-Bold.ttf'
+ const extras=new Map()
+ if(document.fonts)extras.set(font,async()=>{
+  const faces=await document.fonts.load('700 16px Philosopher')
+  if(!faces.length)throw Error(font)
+ })
+ if(music)extras.set(audioPath,async()=>{
+  music.preload='auto'
+  if(location.protocol!=='file:'){
+   const controller=new AbortController()
+   const timer=setTimeout(()=>controller.abort(),90000)
+   try{
+    const response=await fetch(audioPath,{signal:controller.signal})
+    if(!response.ok)throw Error(audioPath)
+    const blob=await response.blob()
+    if(!blob.size)throw Error(audioPath)
+    music.src=URL.createObjectURL(blob)
+   }finally{clearTimeout(timer)}
+  }else music.src=audioPath
+  if(music.readyState>=4)return
+  await new Promise((resolve,reject)=>{
+   const timer=setTimeout(fail,45000)
+   function finish(){clearTimeout(timer);music.removeEventListener('canplaythrough',finish);music.removeEventListener('error',fail);resolve()}
+   function fail(){reject(Error(audioPath));finish()}
+   music.addEventListener('canplaythrough',finish)
+   music.addEventListener('error',fail)
+   music.load()
+  })
+ })
  let busy=0,epoch=0
  function image(src){
   if(!cache.has(src))cache.set(src,new Image())
   return cache.get(src)
  }
  function decode(src){
-  if(ready.has(src))return Promise.resolve(image(src))
+  if(ready.has(src))return Promise.resolve(cache.get(src))
   if(pending.has(src))return pending.get(src)
+  if(extras.has(src)){
+   const job=extras.get(src)().then(()=>ready.add(src)).catch(()=>{throw Error(src)}).finally(()=>pending.delete(src))
+   pending.set(src,job)
+   return job
+  }
   const img=image(src)
   const task=new Promise((resolve,reject)=>{
    const timer=setTimeout(()=>reject(Error(src)),30000)
@@ -38,10 +74,13 @@ window.LinhLoad=(()=>{
  }
  function block(show){
   root.hidden=!show
-  for(const el of document.querySelectorAll('body > main,body > #realm'))el.inert=show
+  for(const el of document.querySelectorAll('body > main,body > #realm,#road,#roadBack'))el.inert=show
  }
  function load(title,urls,boot=false){
-  const list=[...new Set(urls)]
+  if(boot&&typeof OfflineAudioContext==='function'&&window.LS?.preloadSample){
+   for(const name of Object.keys(window.spritePilot||{}))extras.set('SFX/'+name,()=>window.LS.preloadSample(name))
+  }
+  const list=[...new Set(boot?[...extras.keys(),...(window.LinhAssets||[]),...urls]:urls)]
   if(!boot&&list.every(url=>ready.has(url)))return Promise.resolve(list.map(image))
   busy++
   const token=++epoch
@@ -53,19 +92,26 @@ window.LinhLoad=(()=>{
      if(token!==epoch||failed)return
      bar.max=list.length||1;bar.value=completed
      pct.textContent=Math.floor(completed/bar.max*100)+'%'
-     info.textContent=completed+' / '+list.length+' hình ảnh'
+     info.textContent=completed+' / '+list.length+' tài nguyên'
     }
     label.textContent=title;retry.disabled=true;retry.hidden=true;progress()
     try{
-     const result=await Promise.all(list.map(async src=>{
-      const img=await decode(src)
-      completed++;progress()
-      return img
-     }))
+     const result=[]
+     let next=0,problem
+     async function worker(){
+      while(next<list.length){
+       const i=next++
+       try{result[i]=await decode(list[i]);completed++;progress()}
+       catch(err){problem??=err}
+      }
+     }
+     await Promise.all(Array.from({length:Math.min(list.length,8)},worker))
+     if(problem)throw problem
+     if(boot)window.LinhDesign?.ready?.()
      busy--;resolve(result)
      requestAnimationFrame(()=>{if(!busy)block(false)})
     }catch(e){
-     failed=true;label.textContent='Không tải được hình ảnh'
+     failed=true;label.textContent='Không tải được tài nguyên'
      info.textContent=e.message.split('/').pop()
      pct.textContent='';retry.hidden=false;retry.disabled=false;retry.onclick=attempt;retry.focus()
     }
@@ -84,5 +130,5 @@ window.LinhLoad=(()=>{
   if(sheets.has(11))sheets.add(14)
   return [...sheets].map(i=>'assets/sprites/relic-'+String(i).padStart(2,'0')+'.png')
  }
- return {image,load,ensure,relics,has:src=>ready.has(src),get busy(){return busy>0}}
+ return {music,image,load,ensure,relics,has:src=>ready.has(src),get busy(){return busy>0}}
 })()

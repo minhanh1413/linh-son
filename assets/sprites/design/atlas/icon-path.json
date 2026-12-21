@@ -1,0 +1,74 @@
+{
+  "id": "icon-path",
+  "cols": 3,
+  "rows": 2,
+  "cell": 128,
+  "kind": "static",
+  "image": "sprites/icon-path.png",
+  "pivot": [
+    64,
+    64
+  ],
+  "cells": {
+    "path-00": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        12,
+        13,
+        104,
+        102
+      ]
+    },
+    "path-01": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        13,
+        14,
+        103,
+        100
+      ]
+    },
+    "path-02": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        12,
+        13,
+        104,
+        102
+      ]
+    },
+    "path-03": {
+      "row": 1,
+      "col": 0,
+      "bounds": [
+        12,
+        12,
+        104,
+        104
+      ]
+    },
+    "path-04": {
+      "row": 1,
+      "col": 1,
+      "bounds": [
+        12,
+        16,
+        104,
+        96
+      ]
+    },
+    "path-05": {
+      "row": 1,
+      "col": 2,
+      "bounds": [
+        12,
+        12,
+        103,
+        104
+      ]
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "sheets": [
+    {
+      "id": "digits-normal",
+      "image": "sprites/digits-normal.png",
+      "atlas": "atlas/digits-normal.json",
+      "kind": "glyphs"
+    },
+    {
+      "id": "digits-critical",
+      "image": "sprites/digits-critical.png",
+      "atlas": "atlas/digits-critical.json",
+      "kind": "glyphs"
+    },
+    {
+      "id": "hit-sword-a",
+      "image": "sprites/hit-sword-a.png",
+      "atlas": "atlas/hit-sword-a.json",
+      "kind": "animation"
+    },
+    {
+      "id": "item-r2",
+      "image": "sprites/item-r2.png",
+      "atlas": "atlas/item-r2.json",
+      "kind": "static"
+    },
+    {
+      "id": "loot-beam-r2",
+      "image": "sprites/loot-beam-r2.png",
+      "atlas": "atlas/loot-beam-r2.json",
+      "kind": "animation"
+    },
+    {
+      "id": "hud-cultivation",
+      "image": "sprites/hud-cultivation.png",
+      "atlas": "atlas/hud-cultivation.json",
+      "kind": "static"
+    }
+  ]
+}

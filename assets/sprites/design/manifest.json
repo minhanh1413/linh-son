@@ -1,0 +1,1220 @@
+{
+  "version": 3,
+  "lastBatch": 1,
+  "sheets": [
+    {
+      "id": "digits-normal",
+      "image": "sprites/digits-normal.png",
+      "atlas": "atlas/digits-normal.json",
+      "kind": "glyphs",
+      "batch": "pilot"
+    },
+    {
+      "id": "digits-critical",
+      "image": "sprites/digits-critical.png",
+      "atlas": "atlas/digits-critical.json",
+      "kind": "glyphs",
+      "batch": "pilot"
+    },
+    {
+      "id": "hit-sword-a",
+      "image": "sprites/hit-sword-a.png",
+      "atlas": "atlas/hit-sword-a.json",
+      "kind": "animation",
+      "batch": "pilot"
+    },
+    {
+      "id": "loot-beam-r2",
+      "image": "sprites/loot-beam-r2.png",
+      "atlas": "atlas/loot-beam-r2.json",
+      "kind": "animation",
+      "batch": "pilot"
+    },
+    {
+      "id": "hud-cultivation",
+      "image": "sprites/hud-cultivation.png",
+      "atlas": "atlas/hud-cultivation.json",
+      "kind": "static",
+      "batch": "pilot"
+    },
+    {
+      "id": "loot-beam-r0",
+      "image": "sprites/loot-beam-r0.png",
+      "atlas": "atlas/loot-beam-r0.json",
+      "kind": "animation",
+      "batch": "batch01"
+    },
+    {
+      "id": "loot-beam-r1",
+      "image": "sprites/loot-beam-r1.png",
+      "atlas": "atlas/loot-beam-r1.json",
+      "kind": "animation",
+      "batch": "batch01"
+    },
+    {
+      "id": "loot-beam-r3",
+      "image": "sprites/loot-beam-r3.png",
+      "atlas": "atlas/loot-beam-r3.json",
+      "kind": "animation",
+      "batch": "batch01"
+    },
+    {
+      "id": "loot-beam-r4",
+      "image": "sprites/loot-beam-r4.png",
+      "atlas": "atlas/loot-beam-r4.json",
+      "kind": "animation",
+      "batch": "batch01"
+    },
+    {
+      "id": "digits-mega",
+      "image": "sprites/digits-mega.png",
+      "atlas": "atlas/digits-mega.json",
+      "kind": "glyphs",
+      "batch": "batch02"
+    },
+    {
+      "id": "digits-sword",
+      "image": "sprites/digits-sword.png",
+      "atlas": "atlas/digits-sword.json",
+      "kind": "glyphs",
+      "batch": "batch02"
+    },
+    {
+      "id": "digits-fire",
+      "image": "sprites/digits-fire.png",
+      "atlas": "atlas/digits-fire.json",
+      "kind": "glyphs",
+      "batch": "batch02"
+    },
+    {
+      "id": "digits-thunder",
+      "image": "sprites/digits-thunder.png",
+      "atlas": "atlas/digits-thunder.json",
+      "kind": "glyphs",
+      "batch": "batch02"
+    },
+    {
+      "id": "digits-puppet",
+      "image": "sprites/digits-puppet.png",
+      "atlas": "atlas/digits-puppet.json",
+      "kind": "glyphs",
+      "batch": "batch02"
+    },
+    {
+      "id": "digits-heal",
+      "image": "sprites/digits-heal.png",
+      "atlas": "atlas/digits-heal.json",
+      "kind": "glyphs",
+      "batch": "batch02"
+    },
+    {
+      "id": "digits-hurt",
+      "image": "sprites/digits-hurt.png",
+      "atlas": "atlas/digits-hurt.json",
+      "kind": "glyphs",
+      "batch": "batch02"
+    },
+    {
+      "id": "digits-block",
+      "image": "sprites/digits-block.png",
+      "atlas": "atlas/digits-block.json",
+      "kind": "glyphs",
+      "batch": "batch02"
+    },
+    {
+      "id": "item-r0",
+      "image": "sprites/item-r0.png",
+      "atlas": "atlas/item-r0.json",
+      "kind": "static",
+      "batch": "batch01-v2"
+    },
+    {
+      "id": "item-r1",
+      "image": "sprites/item-r1.png",
+      "atlas": "atlas/item-r1.json",
+      "kind": "static",
+      "batch": "batch01-v2"
+    },
+    {
+      "id": "item-r2",
+      "image": "sprites/item-r2.png",
+      "atlas": "atlas/item-r2.json",
+      "kind": "static",
+      "batch": "batch01-v2"
+    },
+    {
+      "id": "item-r3",
+      "image": "sprites/item-r3.png",
+      "atlas": "atlas/item-r3.json",
+      "kind": "static",
+      "batch": "batch01-v2"
+    },
+    {
+      "id": "item-r4",
+      "image": "sprites/item-r4.png",
+      "atlas": "atlas/item-r4.json",
+      "kind": "static",
+      "batch": "batch01-v2"
+    },
+    {
+      "id": "item-r5",
+      "image": "sprites/item-r5.png",
+      "atlas": "atlas/item-r5.json",
+      "kind": "static",
+      "batch": "batch01-v2"
+    },
+    {
+      "id": "item-r6",
+      "image": "sprites/item-r6.png",
+      "atlas": "atlas/item-r6.json",
+      "kind": "static",
+      "batch": "batch01-v2"
+    },
+    {
+      "id": "item-r7",
+      "image": "sprites/item-r7.png",
+      "atlas": "atlas/item-r7.json",
+      "kind": "static",
+      "batch": "batch01-v2"
+    },
+    {
+      "id": "item-shine",
+      "image": "sprites/item-shine.png",
+      "atlas": "atlas/item-shine.json",
+      "kind": "animation",
+      "batch": "batch01-v2"
+    },
+    {
+      "id": "item-aura",
+      "image": "sprites/item-aura.png",
+      "atlas": "atlas/item-aura.json",
+      "kind": "animation",
+      "batch": "batch01-v2"
+    },
+    {
+      "id": "item-idle-r1",
+      "image": "sprites/item-idle-r1.png",
+      "atlas": "atlas/item-idle-r1.json",
+      "kind": "animation",
+      "batch": "batch01-v2"
+    },
+    {
+      "id": "item-idle-r2",
+      "image": "sprites/item-idle-r2.png",
+      "atlas": "atlas/item-idle-r2.json",
+      "kind": "animation",
+      "batch": "batch01-v2"
+    },
+    {
+      "id": "item-idle-r3",
+      "image": "sprites/item-idle-r3.png",
+      "atlas": "atlas/item-idle-r3.json",
+      "kind": "animation",
+      "batch": "batch01-v2"
+    },
+    {
+      "id": "item-idle-r4",
+      "image": "sprites/item-idle-r4.png",
+      "atlas": "atlas/item-idle-r4.json",
+      "kind": "animation",
+      "batch": "batch01-v2"
+    },
+    {
+      "id": "item-idle-r5",
+      "image": "sprites/item-idle-r5.png",
+      "atlas": "atlas/item-idle-r5.json",
+      "kind": "animation",
+      "batch": "batch01-v2"
+    },
+    {
+      "id": "item-idle-r6",
+      "image": "sprites/item-idle-r6.png",
+      "atlas": "atlas/item-idle-r6.json",
+      "kind": "animation",
+      "batch": "batch01-v2"
+    },
+    {
+      "id": "item-idle-r7",
+      "image": "sprites/item-idle-r7.png",
+      "atlas": "atlas/item-idle-r7.json",
+      "kind": "animation",
+      "batch": "batch01-v2"
+    },
+    {
+      "id": "hit-normal-a",
+      "image": "sprites/hit-normal-a.png",
+      "atlas": "atlas/hit-normal-a.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-normal-b",
+      "image": "sprites/hit-normal-b.png",
+      "atlas": "atlas/hit-normal-b.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-normal-c",
+      "image": "sprites/hit-normal-c.png",
+      "atlas": "atlas/hit-normal-c.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-sword-b",
+      "image": "sprites/hit-sword-b.png",
+      "atlas": "atlas/hit-sword-b.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-sword-c",
+      "image": "sprites/hit-sword-c.png",
+      "atlas": "atlas/hit-sword-c.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-critical-a",
+      "image": "sprites/hit-critical-a.png",
+      "atlas": "atlas/hit-critical-a.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-critical-b",
+      "image": "sprites/hit-critical-b.png",
+      "atlas": "atlas/hit-critical-b.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-critical-c",
+      "image": "sprites/hit-critical-c.png",
+      "atlas": "atlas/hit-critical-c.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-explosion-a",
+      "image": "sprites/hit-explosion-a.png",
+      "atlas": "atlas/hit-explosion-a.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-explosion-b",
+      "image": "sprites/hit-explosion-b.png",
+      "atlas": "atlas/hit-explosion-b.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-explosion-c",
+      "image": "sprites/hit-explosion-c.png",
+      "atlas": "atlas/hit-explosion-c.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-fire-a",
+      "image": "sprites/hit-fire-a.png",
+      "atlas": "atlas/hit-fire-a.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-fire-b",
+      "image": "sprites/hit-fire-b.png",
+      "atlas": "atlas/hit-fire-b.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-fire-c",
+      "image": "sprites/hit-fire-c.png",
+      "atlas": "atlas/hit-fire-c.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-thunder-a",
+      "image": "sprites/hit-thunder-a.png",
+      "atlas": "atlas/hit-thunder-a.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-thunder-b",
+      "image": "sprites/hit-thunder-b.png",
+      "atlas": "atlas/hit-thunder-b.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-thunder-c",
+      "image": "sprites/hit-thunder-c.png",
+      "atlas": "atlas/hit-thunder-c.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-puppet-a",
+      "image": "sprites/hit-puppet-a.png",
+      "atlas": "atlas/hit-puppet-a.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-puppet-b",
+      "image": "sprites/hit-puppet-b.png",
+      "atlas": "atlas/hit-puppet-b.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-puppet-c",
+      "image": "sprites/hit-puppet-c.png",
+      "atlas": "atlas/hit-puppet-c.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-shield-a",
+      "image": "sprites/hit-shield-a.png",
+      "atlas": "atlas/hit-shield-a.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-shield-b",
+      "image": "sprites/hit-shield-b.png",
+      "atlas": "atlas/hit-shield-b.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-shield-c",
+      "image": "sprites/hit-shield-c.png",
+      "atlas": "atlas/hit-shield-c.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-break-a",
+      "image": "sprites/hit-break-a.png",
+      "atlas": "atlas/hit-break-a.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-break-b",
+      "image": "sprites/hit-break-b.png",
+      "atlas": "atlas/hit-break-b.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-break-c",
+      "image": "sprites/hit-break-c.png",
+      "atlas": "atlas/hit-break-c.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-enemy-death-a",
+      "image": "sprites/hit-enemy-death-a.png",
+      "atlas": "atlas/hit-enemy-death-a.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-enemy-death-b",
+      "image": "sprites/hit-enemy-death-b.png",
+      "atlas": "atlas/hit-enemy-death-b.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-enemy-death-c",
+      "image": "sprites/hit-enemy-death-c.png",
+      "atlas": "atlas/hit-enemy-death-c.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-boss-death-a",
+      "image": "sprites/hit-boss-death-a.png",
+      "atlas": "atlas/hit-boss-death-a.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-boss-death-b",
+      "image": "sprites/hit-boss-death-b.png",
+      "atlas": "atlas/hit-boss-death-b.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-boss-death-c",
+      "image": "sprites/hit-boss-death-c.png",
+      "atlas": "atlas/hit-boss-death-c.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-execution-a",
+      "image": "sprites/hit-execution-a.png",
+      "atlas": "atlas/hit-execution-a.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-execution-b",
+      "image": "sprites/hit-execution-b.png",
+      "atlas": "atlas/hit-execution-b.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "hit-execution-c",
+      "image": "sprites/hit-execution-c.png",
+      "atlas": "atlas/hit-execution-c.json",
+      "kind": "animation",
+      "batch": 3
+    },
+    {
+      "id": "loot-drop",
+      "image": "sprites/loot-drop.png",
+      "atlas": "atlas/loot-drop.json",
+      "kind": "animation",
+      "batch": 4
+    },
+    {
+      "id": "loot-land",
+      "image": "sprites/loot-land.png",
+      "atlas": "atlas/loot-land.json",
+      "kind": "animation",
+      "batch": 4
+    },
+    {
+      "id": "loot-rare-orbit",
+      "image": "sprites/loot-rare-orbit.png",
+      "atlas": "atlas/loot-rare-orbit.json",
+      "kind": "animation",
+      "batch": 4
+    },
+    {
+      "id": "loot-absorb",
+      "image": "sprites/loot-absorb.png",
+      "atlas": "atlas/loot-absorb.json",
+      "kind": "animation",
+      "batch": 4
+    },
+    {
+      "id": "loot-bag-flash",
+      "image": "sprites/loot-bag-flash.png",
+      "atlas": "atlas/loot-bag-flash.json",
+      "kind": "animation",
+      "batch": 4
+    },
+    {
+      "id": "loot-incense",
+      "image": "sprites/loot-incense.png",
+      "atlas": "atlas/loot-incense.json",
+      "kind": "animation",
+      "batch": 4
+    },
+    {
+      "id": "loot-ground-ring",
+      "image": "sprites/loot-ground-ring.png",
+      "atlas": "atlas/loot-ground-ring.json",
+      "kind": "animation",
+      "batch": 4
+    },
+    {
+      "id": "status-crit",
+      "image": "sprites/status-crit.png",
+      "atlas": "atlas/status-crit.json",
+      "kind": "status",
+      "batch": 5
+    },
+    {
+      "id": "status-dodge",
+      "image": "sprites/status-dodge.png",
+      "atlas": "atlas/status-dodge.json",
+      "kind": "status",
+      "batch": 5
+    },
+    {
+      "id": "status-block",
+      "image": "sprites/status-block.png",
+      "atlas": "atlas/status-block.json",
+      "kind": "status",
+      "batch": 5
+    },
+    {
+      "id": "status-immune",
+      "image": "sprites/status-immune.png",
+      "atlas": "atlas/status-immune.json",
+      "kind": "status",
+      "batch": 5
+    },
+    {
+      "id": "status-scorch",
+      "image": "sprites/status-scorch.png",
+      "atlas": "atlas/status-scorch.json",
+      "kind": "status",
+      "batch": 5
+    },
+    {
+      "id": "status-stun",
+      "image": "sprites/status-stun.png",
+      "atlas": "atlas/status-stun.json",
+      "kind": "status",
+      "batch": 5
+    },
+    {
+      "id": "status-slow",
+      "image": "sprites/status-slow.png",
+      "atlas": "atlas/status-slow.json",
+      "kind": "status",
+      "batch": 5
+    },
+    {
+      "id": "status-poison",
+      "image": "sprites/status-poison.png",
+      "atlas": "atlas/status-poison.json",
+      "kind": "status",
+      "batch": 5
+    },
+    {
+      "id": "status-regen",
+      "image": "sprites/status-regen.png",
+      "atlas": "atlas/status-regen.json",
+      "kind": "status",
+      "batch": 5
+    },
+    {
+      "id": "status-attack-up",
+      "image": "sprites/status-attack-up.png",
+      "atlas": "atlas/status-attack-up.json",
+      "kind": "status",
+      "batch": 5
+    },
+    {
+      "id": "status-haste",
+      "image": "sprites/status-haste.png",
+      "atlas": "atlas/status-haste.json",
+      "kind": "status",
+      "batch": 5
+    },
+    {
+      "id": "status-shield",
+      "image": "sprites/status-shield.png",
+      "atlas": "atlas/status-shield.json",
+      "kind": "status",
+      "batch": 5
+    },
+    {
+      "id": "status-rage",
+      "image": "sprites/status-rage.png",
+      "atlas": "atlas/status-rage.json",
+      "kind": "status",
+      "batch": 5
+    },
+    {
+      "id": "status-charge",
+      "image": "sprites/status-charge.png",
+      "atlas": "atlas/status-charge.json",
+      "kind": "status",
+      "batch": 5
+    },
+    {
+      "id": "status-execute",
+      "image": "sprites/status-execute.png",
+      "atlas": "atlas/status-execute.json",
+      "kind": "status",
+      "batch": 5
+    },
+    {
+      "id": "status-lifesteal",
+      "image": "sprites/status-lifesteal.png",
+      "atlas": "atlas/status-lifesteal.json",
+      "kind": "status",
+      "batch": 5
+    },
+    {
+      "id": "status-timer",
+      "image": "sprites/status-timer.png",
+      "atlas": "atlas/status-timer.json",
+      "kind": "animation",
+      "batch": 5
+    },
+    {
+      "id": "status-dispel",
+      "image": "sprites/status-dispel.png",
+      "atlas": "atlas/status-dispel.json",
+      "kind": "animation",
+      "batch": 5
+    },
+    {
+      "id": "hud-hp-hero",
+      "image": "sprites/hud-hp-hero.png",
+      "atlas": "atlas/hud-hp-hero.json",
+      "kind": "static",
+      "batch": 6
+    },
+    {
+      "id": "hud-hp-mob",
+      "image": "sprites/hud-hp-mob.png",
+      "atlas": "atlas/hud-hp-mob.json",
+      "kind": "static",
+      "batch": 6
+    },
+    {
+      "id": "hud-hp-elite",
+      "image": "sprites/hud-hp-elite.png",
+      "atlas": "atlas/hud-hp-elite.json",
+      "kind": "static",
+      "batch": 6
+    },
+    {
+      "id": "hud-hp-boss",
+      "image": "sprites/hud-hp-boss.png",
+      "atlas": "atlas/hud-hp-boss.json",
+      "kind": "static",
+      "batch": 6
+    },
+    {
+      "id": "hud-crafting",
+      "image": "sprites/hud-crafting.png",
+      "atlas": "atlas/hud-crafting.json",
+      "kind": "static",
+      "batch": 6
+    },
+    {
+      "id": "hud-pity",
+      "image": "sprites/hud-pity.png",
+      "atlas": "atlas/hud-pity.json",
+      "kind": "static",
+      "batch": 6
+    },
+    {
+      "id": "hud-button-primary",
+      "image": "sprites/hud-button-primary.png",
+      "atlas": "atlas/hud-button-primary.json",
+      "kind": "static",
+      "batch": 6
+    },
+    {
+      "id": "hud-button-secondary",
+      "image": "sprites/hud-button-secondary.png",
+      "atlas": "atlas/hud-button-secondary.json",
+      "kind": "static",
+      "batch": 6
+    },
+    {
+      "id": "hud-dock",
+      "image": "sprites/hud-dock.png",
+      "atlas": "atlas/hud-dock.json",
+      "kind": "static",
+      "batch": 6
+    },
+    {
+      "id": "hud-panel",
+      "image": "sprites/hud-panel.png",
+      "atlas": "atlas/hud-panel.json",
+      "kind": "static",
+      "batch": 6
+    },
+    {
+      "id": "hud-tab",
+      "image": "sprites/hud-tab.png",
+      "atlas": "atlas/hud-tab.json",
+      "kind": "static",
+      "batch": 6
+    },
+    {
+      "id": "hud-tooltip",
+      "image": "sprites/hud-tooltip.png",
+      "atlas": "atlas/hud-tooltip.json",
+      "kind": "static",
+      "batch": 6
+    },
+    {
+      "id": "hud-notice",
+      "image": "sprites/hud-notice.png",
+      "atlas": "atlas/hud-notice.json",
+      "kind": "static",
+      "batch": 6
+    },
+    {
+      "id": "hud-avatar",
+      "image": "sprites/hud-avatar.png",
+      "atlas": "atlas/hud-avatar.json",
+      "kind": "static",
+      "batch": 6
+    },
+    {
+      "id": "hud-slider",
+      "image": "sprites/hud-slider.png",
+      "atlas": "atlas/hud-slider.json",
+      "kind": "static",
+      "batch": 6
+    },
+    {
+      "id": "ui-tap",
+      "image": "sprites/ui-tap.png",
+      "atlas": "atlas/ui-tap.json",
+      "kind": "animation",
+      "batch": 7
+    },
+    {
+      "id": "ui-menu-open",
+      "image": "sprites/ui-menu-open.png",
+      "atlas": "atlas/ui-menu-open.json",
+      "kind": "animation",
+      "batch": 7
+    },
+    {
+      "id": "ui-menu-close",
+      "image": "sprites/ui-menu-close.png",
+      "atlas": "atlas/ui-menu-close.json",
+      "kind": "animation",
+      "batch": 7
+    },
+    {
+      "id": "ui-drag",
+      "image": "sprites/ui-drag.png",
+      "atlas": "atlas/ui-drag.json",
+      "kind": "animation",
+      "batch": 7
+    },
+    {
+      "id": "ui-drop",
+      "image": "sprites/ui-drop.png",
+      "atlas": "atlas/ui-drop.json",
+      "kind": "animation",
+      "batch": 7
+    },
+    {
+      "id": "ui-equip",
+      "image": "sprites/ui-equip.png",
+      "atlas": "atlas/ui-equip.json",
+      "kind": "animation",
+      "batch": 7
+    },
+    {
+      "id": "ui-salvage",
+      "image": "sprites/ui-salvage.png",
+      "atlas": "atlas/ui-salvage.json",
+      "kind": "animation",
+      "batch": 7
+    },
+    {
+      "id": "ui-forge",
+      "image": "sprites/ui-forge.png",
+      "atlas": "atlas/ui-forge.json",
+      "kind": "animation",
+      "batch": 7
+    },
+    {
+      "id": "ui-rare-forge",
+      "image": "sprites/ui-rare-forge.png",
+      "atlas": "atlas/ui-rare-forge.json",
+      "kind": "animation",
+      "batch": 7
+    },
+    {
+      "id": "ui-brew",
+      "image": "sprites/ui-brew.png",
+      "atlas": "atlas/ui-brew.json",
+      "kind": "animation",
+      "batch": 7
+    },
+    {
+      "id": "ui-assemble",
+      "image": "sprites/ui-assemble.png",
+      "atlas": "atlas/ui-assemble.json",
+      "kind": "animation",
+      "batch": 7
+    },
+    {
+      "id": "ui-summon",
+      "image": "sprites/ui-summon.png",
+      "atlas": "atlas/ui-summon.json",
+      "kind": "animation",
+      "batch": 7
+    },
+    {
+      "id": "ui-combine",
+      "image": "sprites/ui-combine.png",
+      "atlas": "atlas/ui-combine.json",
+      "kind": "animation",
+      "batch": 7
+    },
+    {
+      "id": "ui-breakthrough",
+      "image": "sprites/ui-breakthrough.png",
+      "atlas": "atlas/ui-breakthrough.json",
+      "kind": "animation",
+      "batch": 7
+    },
+    {
+      "id": "ui-unlock",
+      "image": "sprites/ui-unlock.png",
+      "atlas": "atlas/ui-unlock.json",
+      "kind": "animation",
+      "batch": 7
+    },
+    {
+      "id": "ui-win",
+      "image": "sprites/ui-win.png",
+      "atlas": "atlas/ui-win.json",
+      "kind": "animation",
+      "batch": 7
+    },
+    {
+      "id": "ui-loss",
+      "image": "sprites/ui-loss.png",
+      "atlas": "atlas/ui-loss.json",
+      "kind": "animation",
+      "batch": 7
+    },
+    {
+      "id": "ui-pray",
+      "image": "sprites/ui-pray.png",
+      "atlas": "atlas/ui-pray.json",
+      "kind": "animation",
+      "batch": 7
+    },
+    {
+      "id": "gear-drag-trail",
+      "image": "sprites/gear-drag-trail.png",
+      "atlas": "atlas/gear-drag-trail.json",
+      "kind": "animation",
+      "batch": 8
+    },
+    {
+      "id": "gear-drop-valid",
+      "image": "sprites/gear-drop-valid.png",
+      "atlas": "atlas/gear-drop-valid.json",
+      "kind": "animation",
+      "batch": 8
+    },
+    {
+      "id": "gear-drop-invalid",
+      "image": "sprites/gear-drop-invalid.png",
+      "atlas": "atlas/gear-drop-invalid.json",
+      "kind": "animation",
+      "batch": 8
+    },
+    {
+      "id": "gear-snap",
+      "image": "sprites/gear-snap.png",
+      "atlas": "atlas/gear-snap.json",
+      "kind": "animation",
+      "batch": 8
+    },
+    {
+      "id": "forge-heat",
+      "image": "sprites/forge-heat.png",
+      "atlas": "atlas/forge-heat.json",
+      "kind": "animation",
+      "batch": 8
+    },
+    {
+      "id": "forge-quench",
+      "image": "sprites/forge-quench.png",
+      "atlas": "atlas/forge-quench.json",
+      "kind": "animation",
+      "batch": 8
+    },
+    {
+      "id": "zen-breath",
+      "image": "sprites/zen-breath.png",
+      "atlas": "atlas/zen-breath.json",
+      "kind": "animation",
+      "batch": 9
+    },
+    {
+      "id": "zen-gather",
+      "image": "sprites/zen-gather.png",
+      "atlas": "atlas/zen-gather.json",
+      "kind": "animation",
+      "batch": 9
+    },
+    {
+      "id": "zen-orbit",
+      "image": "sprites/zen-orbit.png",
+      "atlas": "atlas/zen-orbit.json",
+      "kind": "animation",
+      "batch": 9
+    },
+    {
+      "id": "realm-condense",
+      "image": "sprites/realm-condense.png",
+      "atlas": "atlas/realm-condense.json",
+      "kind": "animation",
+      "batch": 9
+    },
+    {
+      "id": "realm-rise",
+      "image": "sprites/realm-rise.png",
+      "atlas": "atlas/realm-rise.json",
+      "kind": "animation",
+      "batch": 9
+    },
+    {
+      "id": "realm-settle",
+      "image": "sprites/realm-settle.png",
+      "atlas": "atlas/realm-settle.json",
+      "kind": "animation",
+      "batch": 9
+    },
+    {
+      "id": "relic-bamboo-charge",
+      "image": "sprites/relic-bamboo-charge.png",
+      "atlas": "atlas/relic-bamboo-charge.json",
+      "kind": "animation",
+      "batch": 10
+    },
+    {
+      "id": "relic-bamboo-arc",
+      "image": "sprites/relic-bamboo-arc.png",
+      "atlas": "atlas/relic-bamboo-arc.json",
+      "kind": "animation",
+      "batch": 10
+    },
+    {
+      "id": "relic-bamboo-impact",
+      "image": "sprites/relic-bamboo-impact.png",
+      "atlas": "atlas/relic-bamboo-impact.json",
+      "kind": "animation",
+      "batch": 10
+    },
+    {
+      "id": "relic-shuttle-charge",
+      "image": "sprites/relic-shuttle-charge.png",
+      "atlas": "atlas/relic-shuttle-charge.json",
+      "kind": "animation",
+      "batch": 10
+    },
+    {
+      "id": "relic-shuttle-pierce",
+      "image": "sprites/relic-shuttle-pierce.png",
+      "atlas": "atlas/relic-shuttle-pierce.json",
+      "kind": "animation",
+      "batch": 10
+    },
+    {
+      "id": "relic-shuttle-impact",
+      "image": "sprites/relic-shuttle-impact.png",
+      "atlas": "atlas/relic-shuttle-impact.json",
+      "kind": "animation",
+      "batch": 10
+    },
+    {
+      "id": "env-leaf",
+      "image": "sprites/env-leaf.png",
+      "atlas": "atlas/env-leaf.json",
+      "kind": "animation",
+      "batch": 11
+    },
+    {
+      "id": "env-mist",
+      "image": "sprites/env-mist.png",
+      "atlas": "atlas/env-mist.json",
+      "kind": "animation",
+      "batch": 11
+    },
+    {
+      "id": "env-dust",
+      "image": "sprites/env-dust.png",
+      "atlas": "atlas/env-dust.json",
+      "kind": "animation",
+      "batch": 11
+    },
+    {
+      "id": "env-ripple",
+      "image": "sprites/env-ripple.png",
+      "atlas": "atlas/env-ripple.json",
+      "kind": "animation",
+      "batch": 11
+    },
+    {
+      "id": "env-firefly",
+      "image": "sprites/env-firefly.png",
+      "atlas": "atlas/env-firefly.json",
+      "kind": "animation",
+      "batch": 11
+    },
+    {
+      "id": "env-breeze",
+      "image": "sprites/env-breeze.png",
+      "atlas": "atlas/env-breeze.json",
+      "kind": "animation",
+      "batch": 11
+    },
+    {
+      "id": "icon-arts",
+      "kind": "static",
+      "atlas": "atlas/icon-arts.json",
+      "image": "sprites/icon-arts.png"
+    },
+    {
+      "id": "icon-path",
+      "kind": "static",
+      "atlas": "atlas/icon-path.json",
+      "image": "sprites/icon-path.png"
+    },
+    {
+      "id": "icon-active",
+      "kind": "static",
+      "atlas": "atlas/icon-active.json",
+      "image": "sprites/icon-active.png"
+    },
+    {
+      "id": "icon-herb",
+      "kind": "static",
+      "atlas": "atlas/icon-herb.json",
+      "image": "sprites/icon-herb.png"
+    },
+    {
+      "id": "icon-seed",
+      "kind": "static",
+      "atlas": "atlas/icon-seed.json",
+      "image": "sprites/icon-seed.png"
+    },
+    {
+      "id": "icon-sprout",
+      "kind": "static",
+      "atlas": "atlas/icon-sprout.json",
+      "image": "sprites/icon-sprout.png"
+    },
+    {
+      "id": "icon-young",
+      "kind": "static",
+      "atlas": "atlas/icon-young.json",
+      "image": "sprites/icon-young.png"
+    },
+    {
+      "id": "icon-ripe",
+      "kind": "static",
+      "atlas": "atlas/icon-ripe.json",
+      "image": "sprites/icon-ripe.png"
+    },
+    {
+      "id": "icon-pill",
+      "kind": "static",
+      "atlas": "atlas/icon-pill.json",
+      "image": "sprites/icon-pill.png"
+    },
+    {
+      "id": "icon-page",
+      "kind": "static",
+      "atlas": "atlas/icon-page.json",
+      "image": "sprites/icon-page.png"
+    },
+    {
+      "id": "icon-book",
+      "kind": "static",
+      "atlas": "atlas/icon-book.json",
+      "image": "sprites/icon-book.png"
+    },
+    {
+      "id": "icon-material",
+      "kind": "static",
+      "atlas": "atlas/icon-material.json",
+      "image": "sprites/icon-material.png"
+    },
+    {
+      "id": "icon-road",
+      "kind": "static",
+      "atlas": "atlas/icon-road.json",
+      "image": "sprites/icon-road.png"
+    },
+    {
+      "id": "icon-ore",
+      "kind": "static",
+      "atlas": "atlas/icon-ore.json",
+      "image": "sprites/icon-ore.png"
+    },
+    {
+      "id": "icon-sword",
+      "kind": "static",
+      "atlas": "atlas/icon-sword.json",
+      "image": "sprites/icon-sword.png"
+    },
+    {
+      "id": "icon-relic",
+      "kind": "static",
+      "atlas": "atlas/icon-relic.json",
+      "image": "sprites/icon-relic.png"
+    },
+    {
+      "id": "icon-inlay",
+      "kind": "static",
+      "atlas": "atlas/icon-inlay.json",
+      "image": "sprites/icon-inlay.png"
+    },
+    {
+      "id": "icon-pet",
+      "kind": "static",
+      "atlas": "atlas/icon-pet.json",
+      "image": "sprites/icon-pet.png"
+    },
+    {
+      "id": "icon-consumable",
+      "kind": "static",
+      "atlas": "atlas/icon-consumable.json",
+      "image": "sprites/icon-consumable.png"
+    },
+    {
+      "id": "icon-fragment",
+      "kind": "static",
+      "atlas": "atlas/icon-fragment.json",
+      "image": "sprites/icon-fragment.png"
+    },
+    {
+      "id": "icon-branch",
+      "kind": "static",
+      "atlas": "atlas/icon-branch.json",
+      "image": "sprites/icon-branch.png"
+    },
+    {
+      "id": "icon-mount",
+      "kind": "static",
+      "atlas": "atlas/icon-mount.json",
+      "image": "sprites/icon-mount.png"
+    },
+    {
+      "id": "icon-fortune",
+      "kind": "static",
+      "atlas": "atlas/icon-fortune.json",
+      "image": "sprites/icon-fortune.png"
+    },
+    {
+      "id": "icon-run",
+      "kind": "static",
+      "atlas": "atlas/icon-run.json",
+      "image": "sprites/icon-run.png"
+    },
+    {
+      "id": "icon-unlock",
+      "kind": "static",
+      "atlas": "atlas/icon-unlock.json",
+      "image": "sprites/icon-unlock.png"
+    },
+    {
+      "id": "icon-link",
+      "kind": "static",
+      "atlas": "atlas/icon-link.json",
+      "image": "sprites/icon-link.png"
+    }
+  ],
+  "totalSheets": 177
+}

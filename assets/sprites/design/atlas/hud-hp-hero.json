@@ -1,0 +1,60 @@
+{
+  "id": "hud-hp-hero",
+  "image": "sprites/hud-hp-hero.png",
+  "kind": "static",
+  "cols": 4,
+  "rows": 1,
+  "cell": 128,
+  "pivot": [
+    64,
+    64
+  ],
+  "cells": {
+    "rail": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        5,
+        54,
+        118,
+        19
+      ]
+    },
+    "fill": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        5,
+        56,
+        118,
+        15
+      ]
+    },
+    "cap": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        11,
+        5,
+        106,
+        118
+      ]
+    },
+    "glow": {
+      "row": 0,
+      "col": 3,
+      "bounds": [
+        30,
+        5,
+        68,
+        118
+      ]
+    }
+  },
+  "slice": [
+    16,
+    16,
+    16,
+    16
+  ]
+}

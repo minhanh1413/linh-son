@@ -1,0 +1,46 @@
+{
+  "id": "item-r2",
+  "image": "sprites/item-r2.png",
+  "kind": "static",
+  "cols": 4,
+  "rows": 2,
+  "cell": 128,
+  "pivot": [
+    64,
+    64
+  ],
+  "cells": {
+    "base": {
+      "row": 0,
+      "col": 0
+    },
+    "rim": {
+      "row": 0,
+      "col": 1
+    },
+    "corners": {
+      "row": 0,
+      "col": 2
+    },
+    "selected": {
+      "row": 0,
+      "col": 3
+    },
+    "equipped": {
+      "row": 1,
+      "col": 0
+    },
+    "new": {
+      "row": 1,
+      "col": 1
+    },
+    "lock": {
+      "row": 1,
+      "col": 2
+    },
+    "count": {
+      "row": 1,
+      "col": 3
+    }
+  }
+}

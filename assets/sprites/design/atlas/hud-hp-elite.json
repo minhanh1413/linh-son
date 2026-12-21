@@ -1,0 +1,60 @@
+{
+  "id": "hud-hp-elite",
+  "image": "sprites/hud-hp-elite.png",
+  "kind": "static",
+  "cols": 4,
+  "rows": 1,
+  "cell": 128,
+  "pivot": [
+    64,
+    64
+  ],
+  "cells": {
+    "rail": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        5,
+        55,
+        118,
+        18
+      ]
+    },
+    "fill": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        5,
+        56,
+        118,
+        16
+      ]
+    },
+    "cap": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        9,
+        5,
+        110,
+        118
+      ]
+    },
+    "glow": {
+      "row": 0,
+      "col": 3,
+      "bounds": [
+        35,
+        5,
+        58,
+        118
+      ]
+    }
+  },
+  "slice": [
+    16,
+    16,
+    16,
+    16
+  ]
+}

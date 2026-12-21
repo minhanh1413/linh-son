@@ -1,0 +1,68 @@
+{
+  "id": "hit-sword-a",
+  "image": "sprites/hit-sword-a.png",
+  "kind": "animation",
+  "cols": 16,
+  "rows": 1,
+  "cell": 128,
+  "pivot": [
+    64,
+    64
+  ],
+  "ms": 300,
+  "impactMs": 0,
+  "loop": false,
+  "end": "remove",
+  "clips": {
+    "play": {
+      "row": 0,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "frameMs": [
+        15,
+        16,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        19,
+        19,
+        20,
+        20,
+        20,
+        21,
+        21,
+        21
+      ],
+      "ms": 300,
+      "impactMs": 0,
+      "loop": false,
+      "end": "remove",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "pivot": [
+        64,
+        64
+      ]
+    }
+  }
+}

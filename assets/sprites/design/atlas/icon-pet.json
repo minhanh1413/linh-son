@@ -1,0 +1,54 @@
+{
+  "id": "icon-pet",
+  "cols": 4,
+  "rows": 1,
+  "cell": 128,
+  "kind": "static",
+  "image": "sprites/icon-pet.png",
+  "pivot": [
+    64,
+    64
+  ],
+  "cells": {
+    "pet-05": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        16,
+        12,
+        96,
+        104
+      ]
+    },
+    "pet-06": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        21,
+        12,
+        85,
+        104
+      ]
+    },
+    "pet-07": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        15,
+        12,
+        98,
+        104
+      ]
+    },
+    "pet-08": {
+      "row": 0,
+      "col": 3,
+      "bounds": [
+        18,
+        12,
+        92,
+        104
+      ]
+    }
+  }
+}

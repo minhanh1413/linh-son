@@ -1,0 +1,134 @@
+{
+  "id": "icon-young",
+  "cols": 4,
+  "rows": 3,
+  "cell": 128,
+  "kind": "static",
+  "image": "sprites/icon-young.png",
+  "pivot": [
+    64,
+    110
+  ],
+  "cells": {
+    "young-00": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        34,
+        46,
+        59,
+        64
+      ]
+    },
+    "young-01": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        34,
+        46,
+        59,
+        64
+      ]
+    },
+    "young-02": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        43,
+        46,
+        42,
+        64
+      ]
+    },
+    "young-03": {
+      "row": 0,
+      "col": 3,
+      "bounds": [
+        42,
+        46,
+        43,
+        64
+      ]
+    },
+    "young-04": {
+      "row": 1,
+      "col": 0,
+      "bounds": [
+        35,
+        46,
+        57,
+        64
+      ]
+    },
+    "young-05": {
+      "row": 1,
+      "col": 1,
+      "bounds": [
+        33,
+        46,
+        62,
+        64
+      ]
+    },
+    "young-06": {
+      "row": 1,
+      "col": 2,
+      "bounds": [
+        35,
+        46,
+        57,
+        64
+      ]
+    },
+    "young-07": {
+      "row": 1,
+      "col": 3,
+      "bounds": [
+        38,
+        46,
+        51,
+        64
+      ]
+    },
+    "young-08": {
+      "row": 2,
+      "col": 0,
+      "bounds": [
+        35,
+        46,
+        57,
+        64
+      ]
+    },
+    "young-09": {
+      "row": 2,
+      "col": 1,
+      "bounds": [
+        29,
+        46,
+        70,
+        64
+      ]
+    },
+    "young-10": {
+      "row": 2,
+      "col": 2,
+      "bounds": [
+        34,
+        46,
+        59,
+        64
+      ]
+    },
+    "young-11": {
+      "row": 2,
+      "col": 3,
+      "bounds": [
+        34,
+        46,
+        59,
+        64
+      ]
+    }
+  }
+}

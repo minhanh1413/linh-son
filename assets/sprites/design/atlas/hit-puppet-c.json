@@ -1,0 +1,65 @@
+{
+  "id": "hit-puppet-c",
+  "image": "sprites/hit-puppet-c.png",
+  "kind": "animation",
+  "cols": 16,
+  "rows": 1,
+  "cell": 128,
+  "pivot": [
+    64,
+    64
+  ],
+  "clips": [
+    {
+      "id": "hit-puppet-c",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "pivot": [
+        64,
+        64
+      ],
+      "row": 0,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "ms": 360,
+      "frameMs": [
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        22,
+        22,
+        22,
+        22,
+        22,
+        22,
+        22,
+        22
+      ],
+      "loop": false,
+      "end": "remove",
+      "impactMs": 0
+    }
+  ]
+}

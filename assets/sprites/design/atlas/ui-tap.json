@@ -1,0 +1,48 @@
+{
+  "id": "ui-tap",
+  "image": "sprites/ui-tap.png",
+  "kind": "animation",
+  "cols": 8,
+  "rows": 1,
+  "cell": 128,
+  "pivot": [
+    64,
+    64
+  ],
+  "clips": [
+    {
+      "id": "ui-tap",
+      "cols": 8,
+      "rows": 1,
+      "cell": 128,
+      "pivot": [
+        64,
+        64
+      ],
+      "row": 0,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "ms": 200,
+      "frameMs": [
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25
+      ],
+      "loop": false,
+      "end": "remove"
+    }
+  ]
+}
