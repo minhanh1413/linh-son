@@ -1,0 +1,330 @@
+{
+  "id": "digits-fire",
+  "image": "sprites/digits-fire.png",
+  "kind": "glyphs",
+  "cols": 6,
+  "rows": 4,
+  "cell": 128,
+  "pivot": [
+    64,
+    98
+  ],
+  "baseline": 98,
+  "digitAdvance": 66,
+  "glyphOrder": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "+",
+    "-",
+    ".",
+    ",",
+    "%",
+    "×",
+    "K",
+    "M",
+    "B",
+    "T",
+    "!",
+    "?",
+    "/",
+    "="
+  ],
+  "glyphs": {
+    "0": {
+      "row": 0,
+      "col": 0,
+      "baseline": 98,
+      "bounds": [
+        35,
+        18,
+        59,
+        80
+      ],
+      "advance": 66
+    },
+    "1": {
+      "row": 0,
+      "col": 1,
+      "baseline": 98,
+      "bounds": [
+        44,
+        5,
+        40,
+        93
+      ],
+      "advance": 66
+    },
+    "2": {
+      "row": 0,
+      "col": 2,
+      "baseline": 98,
+      "bounds": [
+        31,
+        18,
+        66,
+        81
+      ],
+      "advance": 66
+    },
+    "3": {
+      "row": 0,
+      "col": 3,
+      "baseline": 98,
+      "bounds": [
+        34,
+        16,
+        60,
+        82
+      ],
+      "advance": 66
+    },
+    "4": {
+      "row": 0,
+      "col": 4,
+      "baseline": 98,
+      "bounds": [
+        32,
+        14,
+        63,
+        84
+      ],
+      "advance": 66
+    },
+    "5": {
+      "row": 0,
+      "col": 5,
+      "baseline": 98,
+      "bounds": [
+        30,
+        19,
+        68,
+        79
+      ],
+      "advance": 66
+    },
+    "6": {
+      "row": 1,
+      "col": 0,
+      "baseline": 98,
+      "bounds": [
+        35,
+        13,
+        59,
+        86
+      ],
+      "advance": 66
+    },
+    "7": {
+      "row": 1,
+      "col": 1,
+      "baseline": 98,
+      "bounds": [
+        33,
+        10,
+        63,
+        88
+      ],
+      "advance": 66
+    },
+    "8": {
+      "row": 1,
+      "col": 2,
+      "baseline": 98,
+      "bounds": [
+        33,
+        13,
+        61,
+        85
+      ],
+      "advance": 66
+    },
+    "9": {
+      "row": 1,
+      "col": 3,
+      "baseline": 98,
+      "bounds": [
+        33,
+        17,
+        62,
+        81
+      ],
+      "advance": 66
+    },
+    "+": {
+      "row": 1,
+      "col": 4,
+      "baseline": 98,
+      "bounds": [
+        34,
+        23,
+        60,
+        71
+      ],
+      "advance": 68
+    },
+    "-": {
+      "row": 1,
+      "col": 5,
+      "baseline": 98,
+      "bounds": [
+        34,
+        46,
+        63,
+        35
+      ],
+      "advance": 66
+    },
+    ".": {
+      "row": 2,
+      "col": 0,
+      "baseline": 98,
+      "bounds": [
+        53,
+        70,
+        23,
+        26
+      ],
+      "advance": 31
+    },
+    ",": {
+      "row": 2,
+      "col": 1,
+      "baseline": 98,
+      "bounds": [
+        47,
+        73,
+        33,
+        36
+      ],
+      "advance": 37
+    },
+    "%": {
+      "row": 2,
+      "col": 2,
+      "baseline": 98,
+      "bounds": [
+        34,
+        30,
+        59,
+        69
+      ],
+      "advance": 62
+    },
+    "×": {
+      "row": 2,
+      "col": 3,
+      "baseline": 98,
+      "bounds": [
+        39,
+        40,
+        52,
+        59
+      ],
+      "advance": 57
+    },
+    "K": {
+      "row": 2,
+      "col": 4,
+      "baseline": 98,
+      "bounds": [
+        32,
+        32,
+        65,
+        66
+      ],
+      "advance": 69
+    },
+    "M": {
+      "row": 2,
+      "col": 5,
+      "baseline": 98,
+      "bounds": [
+        31,
+        21,
+        66,
+        79
+      ],
+      "advance": 71
+    },
+    "B": {
+      "row": 3,
+      "col": 0,
+      "baseline": 98,
+      "bounds": [
+        33,
+        29,
+        61,
+        69
+      ],
+      "advance": 67
+    },
+    "T": {
+      "row": 3,
+      "col": 1,
+      "baseline": 98,
+      "bounds": [
+        29,
+        22,
+        70,
+        76
+      ],
+      "advance": 76
+    },
+    "!": {
+      "row": 3,
+      "col": 2,
+      "baseline": 98,
+      "bounds": [
+        50,
+        28,
+        28,
+        70
+      ],
+      "advance": 40
+    },
+    "?": {
+      "row": 3,
+      "col": 3,
+      "baseline": 98,
+      "bounds": [
+        42,
+        29,
+        46,
+        69
+      ],
+      "advance": 52
+    },
+    "/": {
+      "row": 3,
+      "col": 4,
+      "baseline": 98,
+      "bounds": [
+        40,
+        20,
+        48,
+        79
+      ],
+      "advance": 53
+    },
+    "=": {
+      "row": 3,
+      "col": 5,
+      "baseline": 98,
+      "bounds": [
+        37,
+        34,
+        54,
+        47
+      ],
+      "advance": 60
+    }
+  }
+}

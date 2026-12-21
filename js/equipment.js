@@ -111,6 +111,15 @@ window.Armory=(()=>{
   e.dry++
  }
  const stock=(p,i)=>i===0?p.gold:i===1?p.ore:i===2?p.herbs[6]:p.equipmentV1.m[i]
+ function botanical(b,fees){
+  const rows=(window.LinhCraft?.relics[b]||[]).map(r=>r.slice())
+  if(fees[2]){
+   const bamboo=rows.find(r=>r[0]===6&&!r[2])
+   if(bamboo)bamboo[1]+=fees[2]
+   else rows.push([6,fees[2]])
+  }
+  return rows
+ }
  function recipe(b,a,c){
   if(b===11)return {item:crown(),chapter:8,fees:{0:500,1:30,2:12,9:3,11:4}}
   if(!relics[b]||!affinity[a]||!affinity[c]||a===c)throw Error('Cần hai chất khác nhau')
@@ -130,7 +139,11 @@ window.Armory=(()=>{
    if(e.items.length>=120)throw Error('Túi đầy')
    if(e.items.filter(x=>x.b).length>=118)throw Error('Dành hai chỗ cuối cho phi kiếm')
    for(const i in fees)if(stock(p,+i)<fees[i])throw Error('Thiếu '+mats[i])
-   p.gold-=fees[0];p.ore-=fees[1];p.herbs[6]-=fees[2]||0
+   if(window.LinhCraft){
+    const rows=botanical(id,fees)
+    if(!window.LinhCraft.take(p,rows))throw Error('Thiếu linh thảo đúng tuổi')
+   }else p.herbs[6]-=fees[2]||0
+   p.gold-=fees[0];p.ore-=fees[1]
    for(const i in fees)if(+i>2)e.m[i]-=fees[i]
    return {item:grant(p,item)}
   }
@@ -169,5 +182,5 @@ window.Armory=(()=>{
   e.worn.unshift(...e.items.filter(x=>x.b===11).slice(0,3).map(x=>x.id))
   refresh(p)
  }
- return {testKit,portable,skills,crown,swords,relics,mats,labels,ore,need,round,capacity,worn,used,name,sword,grant,build,init,loot,stock,recipe,change}
+ return {botanical,testKit,portable,skills,crown,swords,relics,mats,labels,ore,need,round,capacity,worn,used,name,sword,grant,build,init,loot,stock,recipe,change}
 })()

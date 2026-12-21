@@ -1,0 +1,114 @@
+{
+  "id": "icon-mount",
+  "cols": 5,
+  "rows": 2,
+  "cell": 128,
+  "kind": "static",
+  "image": "sprites/icon-mount.png",
+  "pivot": [
+    64,
+    64
+  ],
+  "cells": {
+    "mount-00": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        12,
+        16,
+        104,
+        96
+      ]
+    },
+    "mount-01": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        12,
+        14,
+        104,
+        99
+      ]
+    },
+    "mount-02": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        12,
+        13,
+        104,
+        102
+      ]
+    },
+    "mount-03": {
+      "row": 0,
+      "col": 3,
+      "bounds": [
+        14,
+        12,
+        101,
+        104
+      ]
+    },
+    "mount-04": {
+      "row": 0,
+      "col": 4,
+      "bounds": [
+        14,
+        12,
+        100,
+        104
+      ]
+    },
+    "mount-05": {
+      "row": 1,
+      "col": 0,
+      "bounds": [
+        12,
+        12,
+        104,
+        103
+      ]
+    },
+    "mount-06": {
+      "row": 1,
+      "col": 1,
+      "bounds": [
+        12,
+        22,
+        104,
+        83
+      ]
+    },
+    "mount-07": {
+      "row": 1,
+      "col": 2,
+      "bounds": [
+        12,
+        16,
+        104,
+        95
+      ]
+    },
+    "mount-08": {
+      "row": 1,
+      "col": 3,
+      "bounds": [
+        12,
+        21,
+        104,
+        86
+      ]
+    },
+    "mount-09": {
+      "row": 1,
+      "col": 4,
+      "bounds": [
+        12,
+        15,
+        104,
+        97
+      ]
+    }
+  }
+}

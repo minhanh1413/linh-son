@@ -5,14 +5,20 @@ window.armoryUI=({testing,get,btn,line,title,modal,note,close,art,go,render,save
  const action=(cmd,label,cl='plain',disabled=false)=>btn('eq:'+cmd,label,cl,disabled)
  const popup=html=>{modal('armory',html);document.getElementById('popup').scrollTop=0}
  const icon=(i,s=54,blade=false)=>{
+  if(window.LinhDesign)return window.LinhDesign.icon(blade?'sword':'relic',i+1,s,'eqArt'+(blade?' eqSword':''))
   const cols=blade?3:5,rows=blade?3:4
   return `<i class="eqArt ${blade?'eqSword':''} ${blade&&i===8?'eqCrown':''}" style="width:${s}px;height:${s}px;background-position:${i%cols*100/(cols-1)}% ${Math.floor(i/cols)*100/(rows-1)}%"></i>`
  }
- const pic=(x,s)=>x.b===11?icon(8,s,true):icon((x.k||x.b)-1,s,!!x.k)
+ const pic=(x,s)=>{
+  if(x.b===11)return icon(8,s,true)
+  if(!x.b||!window.LinhDesign||s<64)return icon((x.k||x.b)-1,s,!!x.k)
+  const mark=(v,cl)=>window.LinhDesign.icon('inlay',v,Math.round(s*(cl==='primary'?.23:.16)),'inlay '+cl)
+  return window.LinhDesign.icon('relic',x.b,s,'eqArt engraved',mark(x.a,'primary')+(s>=90?mark(x.c,'secondary'):''))
+ }
  const unit=k=>k==='hp'?'':k==='regen'?' HP/s':'%'
  const lines=x=>Object.entries(x.lines).map(([k,n])=>A.labels[k]+' +'+n+unit(k)).join(' · ')
  const grade=x=>`<b style="color:${colors[x.q]}">${x.b===11?'Cổ · Chí bảo':grades[x.q]}</b>`
- const mat=(i,s=38)=>i<3?art([26,26,18][i],s):icon(i+7,s)
+ const mat=(i,s=38)=>window.LinhDesign?.icon('material',i,s,'eqArt')||art(26,s)
  const item=id=>E().items.find(x=>x.id===id)
  let filter=-1,tab=E().items.length?0:2,b=1,a=2,c=3,sequence=0,pending=null
  function orbit(blades=A.build(get()).blades){
@@ -47,7 +53,9 @@ window.armoryUI=({testing,get,btn,line,title,modal,note,close,art,go,render,save
  }
  function slot(cmd,name,image,count,q=0,worn=false){
   const label=name+' ×'+count+(worn?' · Đang trang bị':'')
-  return `<button class="bagSlot${worn?' equipped':''}${count?'':' absent'}" data-do="${cmd}" aria-label="${label}" style="--grade:${colors[q]}">${image}<b>${count}</b></button>`
+  const design=window.LinhDesign
+  const layers=design?design.frame(['base','rim','corners',...(worn?['equipped']:[]),'count'],q)+design.overlay(q,cmd):''
+  return `<button data-tier="${q}" class="bagSlot${design?' waveFrame':''}${worn?' equipped':''}${count?'':' absent'}" data-do="${cmd}" aria-label="${label}" style="--grade:${colors[q]}">${image}${layers}<b>${count}</b></button>`
  }
  function portrait(image,kind,name,body,color='#286255'){
   return `<section class="eqPortrait" style="--quality:${color}"><div class="itemRing">${image}</div><div class="kind">${kind}</div><h3>${name}</h3>${body}</section>`
@@ -57,7 +65,7 @@ window.armoryUI=({testing,get,btn,line,title,modal,note,close,art,go,render,save
   const header=title('Túi trữ vật',e.items.length+' / 120 ô đã dùng'+(e.pending.length?' · '+e.pending.length+' chờ nhận':'')+(e.items.length>=120?' · Phân giải kiếm để tiếp tục Auto':''))
    +'<div class="offer eqTabs">'+['Phi kiếm','Pháp bảo','Vật liệu','Bí văn'].map((t,i)=>action('tab:'+i,t,i===tab?'chosen':'')).join('')+'</div>'
   const grid=slots=>'<div class="bagGrid">'+slots+'</div>'
-  if(tab===3)return header+(e.book?grid(slot('eq:read:'+e.page,bookName,icon(19),1,4)):'Thắng Rừng yêu thú lần đầu để nhận bí văn.')
+  if(tab===3)return header+(e.book?grid(slot('eq:read:'+e.page,bookName,window.LinhDesign?.icon('consumable',3,54,'eqArt')||icon(19),1,4)):'Thắng Rừng yêu thú lần đầu để nhận bí văn.')
   if(tab===2)return header+grid(A.mats.slice(1).map((n,j)=>slot('eq:mat:'+(j+1),n,mat(j+1),A.stock(p,j+1))).join(''))
   const list=e.items.filter(x=>(tab?x.b:x.k)&&(filter<0||filter===x.q)).sort((x,y)=>Number(e.worn.includes(y.id))-Number(e.worn.includes(x.id))||y.q-x.q||y.id-x.id)
   // A worn blade has a unique combat order. Keep its controls individually addressable.
@@ -138,15 +146,18 @@ window.armoryUI=({testing,get,btn,line,title,modal,note,close,art,go,render,save
  function preview(){
   const p=get(),{fees,item:x,chapter}=A.recipe(b,a,c)
   const ids=Object.keys(fees).map(Number),missing=ids.find(i=>A.stock(p,i)<fees[i])
-  const cost=ids.map(i=>action('pin:'+i,mat(i,30)+A.mats[i]+' '+A.stock(p,i)+'/'+fees[i],A.stock(p,i)<fees[i]?'eqNeed':'')).join('')
-  const next=A.portable(b)&&E().items.some(y=>y.b===b)?'Đã có trong túi':E().items.length>=120?action('tab:0','Túi đầy · Phân giải kiếm','solid'):!E().forest?action('pin:7','Đến Rừng yêu thú','solid'):p.chapter<chapter?btn('gate','Cần vượt ải '+chapter+' · Đi lịch luyện','solid'):missing!==undefined?action('pin:'+missing,'Tìm '+A.mats[missing],'solid'):action('craft:'+b+':'+a+':'+c+':'+(++sequence),'Luyện và cất vào túi','solid')
+  const C=window.LinhCraft,rows=C?A.botanical(b,fees):[]
+  const needPlant=C&&!C.enough(p,rows)&&(rows.find(([h,n,y])=>C.usable(p,h,y)<n)||rows.find(r=>r[0]===6))
+  const flowers=rows.map(([h,n,y=10])=>btn('sow:'+h,C.herbs[h]+' ≥'+y+' năm · '+C.usable(p,h,y)+'/'+n,C.usable(p,h,y)<n?'eqNeed':'plain')).join('')
+  const cost=flowers+ids.filter(i=>!C||i!==2).map(i=>action('pin:'+i,mat(i,30)+A.mats[i]+' '+A.stock(p,i)+'/'+fees[i],A.stock(p,i)<fees[i]?'eqNeed':'')).join('')
+  const next=A.portable(b)&&E().items.some(y=>y.b===b)?'Đã có trong túi':E().items.length>=120?action('tab:0','Túi đầy · Phân giải kiếm','solid'):!E().forest?action('pin:7','Đến Rừng yêu thú','solid'):p.chapter<chapter?btn('gate','Cần vượt ải '+chapter+' · Đi lịch luyện','solid'):needPlant?btn('sow:'+needPlant[0],'Trồng '+C.herbs[needPlant[0]],'solid'):missing!==undefined?action('pin:'+missing,'Tìm '+A.mats[missing],'solid'):action('craft:'+b+':'+a+':'+c+':'+(++sequence),'Luyện và cất vào túi','solid')
   return info(x)+'<div class="eqCosts">'+cost+'</div>'+next
  }
  function forge(){
   const pick=(cmd,image,name,on)=>action(cmd,image,on?'chosen':'').replace('<button','<button aria-label="'+name+'" title="'+name+'"')
   const picker=(name,cmd,selected)=>'<h3>'+name+' · '+A.mats[selected]+'</h3><div class="offer">'+[2,3,4,5,6].map(i=>pick(cmd+':'+i,mat(i,36),A.mats[i],i===selected)).join('')+'</div>'
   const relic=(i,size)=>i===11?icon(8,size,true):icon(i-1,size)
-  popup('<div class="foundry"><div class="relicStage">'+relic(b,98)+'<b>'+A.relics[b][0]+'</b></div>'+
+  popup('<div class="foundry"><div class="relicStage">'+pic({b,a,c},98)+'<b>'+A.relics[b][0]+'</b></div>'+
    '<div class="eqGrid">'+A.relics.slice(1).map((r,i)=>pick('forge:'+(i+1),relic(i+1,40),r[0],b===i+1)).join('')+'</div>'+
    (b===11?'':picker('Chủ liệu ×3','main',a)+picker('Phụ liệu ×2','sub',c))+preview()+'</div>')
   const strip=document.getElementById('popup').querySelector?.('.foundry .eqGrid')

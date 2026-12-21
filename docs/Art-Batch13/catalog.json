@@ -1,0 +1,2290 @@
+{
+  "version": 1,
+  "aliases": {
+    "Armory.relics[11]": "sword-09",
+    "road.Tụ Khí Đan": "pill-00",
+    "road.Trúc Cơ Đan": "pill-02"
+  },
+  "sheets": [
+    {
+      "id": "icon-arts",
+      "priority": "P0",
+      "source": "game.arts[0..23]",
+      "kind": "static",
+      "cell": 128,
+      "cols": 6,
+      "rows": 4,
+      "artDirection": "Mỗi hàng một phái. Kiếm ngọc, phù son, khôi gỗ đồng, thể vàng đất.",
+      "items": [
+        {
+          "key": "arts-00",
+          "index": 0,
+          "name": "Kiếm ý",
+          "brief": "Kiếm xuyên vệt mực",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "key": "arts-01",
+          "index": 1,
+          "name": "Kiếm thuẫn",
+          "brief": "Ba kiếm khép khiên",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "key": "arts-02",
+          "index": 2,
+          "name": "Truy phong",
+          "brief": "Mũi kiếm và hai luồng gió",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "key": "arts-03",
+          "index": 3,
+          "name": "Đại kiếm thuật",
+          "brief": "Bốn lưỡi nhập đại kiếm",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "key": "arts-04",
+          "index": 4,
+          "name": "Hồi phong",
+          "brief": "Kiếm quay theo vòng móc",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "key": "arts-05",
+          "index": 5,
+          "name": "Vạn kiếm quy tông",
+          "brief": "Mưa kiếm quy về một điểm",
+          "row": 0,
+          "col": 5
+        },
+        {
+          "key": "arts-06",
+          "index": 6,
+          "name": "Hỏa phù",
+          "brief": "Lá phù bén lửa",
+          "row": 1,
+          "col": 0
+        },
+        {
+          "key": "arts-07",
+          "index": 7,
+          "name": "Dẫn hỏa",
+          "brief": "Ngòi dẫn vào đốm lửa",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "key": "arts-08",
+          "index": 8,
+          "name": "Liên phù",
+          "brief": "Ba lá phù xòe quạt",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "key": "arts-09",
+          "index": 9,
+          "name": "Hỏa điểu",
+          "brief": "Chim lửa bổ nhào",
+          "row": 1,
+          "col": 3
+        },
+        {
+          "key": "arts-10",
+          "index": 10,
+          "name": "Bạo viêm",
+          "brief": "Lõi lửa nổ tỏa tròn",
+          "row": 1,
+          "col": 4
+        },
+        {
+          "key": "arts-11",
+          "index": 11,
+          "name": "Niết bàn",
+          "brief": "Lông phượng mọc từ tro",
+          "row": 1,
+          "col": 5
+        },
+        {
+          "key": "arts-12",
+          "index": 12,
+          "name": "Thiết giáp",
+          "brief": "Giáp ngực đinh tán",
+          "row": 2,
+          "col": 0
+        },
+        {
+          "key": "arts-13",
+          "index": 13,
+          "name": "Tự sửa chữa",
+          "brief": "Bánh răng ghép lại",
+          "row": 2,
+          "col": 1
+        },
+        {
+          "key": "arts-14",
+          "index": 14,
+          "name": "Cường kích",
+          "brief": "Nắm đấm máy bổ xuống",
+          "row": 2,
+          "col": 2
+        },
+        {
+          "key": "arts-15",
+          "index": 15,
+          "name": "Bạo liệt",
+          "brief": "Lõi gỗ nổ vỡ",
+          "row": 2,
+          "col": 3
+        },
+        {
+          "key": "arts-16",
+          "index": 16,
+          "name": "Tái tạo",
+          "brief": "Mầm mọc trong lõi gỗ",
+          "row": 2,
+          "col": 4
+        },
+        {
+          "key": "arts-17",
+          "index": 17,
+          "name": "Hộ chủ",
+          "brief": "Khôi che bóng người",
+          "row": 2,
+          "col": 5
+        },
+        {
+          "key": "arts-18",
+          "index": 18,
+          "name": "Cường thân",
+          "brief": "Cánh tay gồng",
+          "row": 3,
+          "col": 0
+        },
+        {
+          "key": "arts-19",
+          "index": 19,
+          "name": "Hồi xuân",
+          "brief": "Chồi non trên mạch khí",
+          "row": 3,
+          "col": 1
+        },
+        {
+          "key": "arts-20",
+          "index": 20,
+          "name": "Phản chấn",
+          "brief": "Hai vòng xung kích bật ngược",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "key": "arts-21",
+          "index": 21,
+          "name": "Hấp tinh",
+          "brief": "Luồng khí hút vào lòng tay",
+          "row": 3,
+          "col": 3
+        },
+        {
+          "key": "arts-22",
+          "index": 22,
+          "name": "Kim cang",
+          "brief": "Thân phủ giáp kim cang",
+          "row": 3,
+          "col": 4
+        },
+        {
+          "key": "arts-23",
+          "index": 23,
+          "name": "Cải tử hoàn sinh",
+          "brief": "Đài sen hồi sinh",
+          "row": 3,
+          "col": 5
+        }
+      ]
+    },
+    {
+      "id": "icon-path",
+      "priority": "P0",
+      "source": "path.pool[0..5]",
+      "kind": "static",
+      "cell": 128,
+      "cols": 3,
+      "rows": 2,
+      "artDirection": "Sáu lựa chọn Thanh Vân Sơn, không dùng lại icon arts.",
+      "items": [
+        {
+          "key": "path-00",
+          "index": 0,
+          "name": "Ngự kiếm",
+          "brief": "Một kiếm theo tay ấn",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "key": "path-01",
+          "index": 1,
+          "name": "Kiếm ảnh",
+          "brief": "Ba tàn kiếm song song",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "key": "path-02",
+          "index": 2,
+          "name": "Hỏa quyết",
+          "brief": "Ấn lửa xoáy",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "key": "path-03",
+          "index": 3,
+          "name": "Hộ thể",
+          "brief": "Vòm ngọc chắn đòn",
+          "row": 1,
+          "col": 0
+        },
+        {
+          "key": "path-04",
+          "index": 4,
+          "name": "Cương giáp",
+          "brief": "Đầu hổ máy và giáp vai",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "key": "path-05",
+          "index": 5,
+          "name": "Linh cung",
+          "brief": "Cung cơ quan căng dây",
+          "row": 1,
+          "col": 2
+        }
+      ]
+    },
+    {
+      "id": "icon-active",
+      "priority": "P0",
+      "source": "Armory.skills[1..11]",
+      "kind": "static",
+      "cell": 128,
+      "cols": 11,
+      "rows": 1,
+      "artDirection": "Vẽ khoảnh khắc hành động của chiêu, hình gọn, tâm rõ ở 28 px.",
+      "items": [
+        {
+          "key": "active-01",
+          "index": 1,
+          "name": "Bách Kiếm Xuất Hạp",
+          "brief": "Bắn liên tiếp 6 kiếm khí, tự tìm mục tiêu mới.",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "key": "active-02",
+          "index": 2,
+          "name": "Kính Phản",
+          "brief": "Chặn sát thương 3 giây và phản lại gấp ba lên kẻ đánh.",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "key": "active-03",
+          "index": 3,
+          "name": "Phong Nhãn",
+          "brief": "Lốc xoáy hút quái trong 3 giây, sát thương theo nhịp.",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "key": "active-04",
+          "index": 4,
+          "name": "Thái Sơn Áp Đỉnh",
+          "brief": "Ấn rơi gây sát thương diện rộng, ngắt niệm và choáng 2 giây.",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "key": "active-05",
+          "index": 5,
+          "name": "Song Nguyệt",
+          "brief": "Nguyệt luân cắt xuyên cả đường đi và về.",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "key": "active-06",
+          "index": 6,
+          "name": "Cam Lộ",
+          "brief": "Tẩy độc trận, hồi 30% sinh lực và hồi máu cho khôi lỗi.",
+          "row": 0,
+          "col": 5
+        },
+        {
+          "key": "active-07",
+          "index": 7,
+          "name": "Linh Khí Triều",
+          "brief": "Hồi ngay 4 giây cho pháp bảo khác, tích lực kiếm nhanh gấp đôi trong 5 giây.",
+          "row": 0,
+          "col": 6
+        },
+        {
+          "key": "active-08",
+          "index": 8,
+          "name": "Xuyên Tâm",
+          "brief": "Tụ lực 1 giây rồi bắn xuyên hàng địch. Mục tiêu mạnh nhất nhận thêm 35% sát thương trong 5 giây.",
+          "row": 0,
+          "col": 7
+        },
+        {
+          "key": "active-09",
+          "index": 9,
+          "name": "Thiên Kiếm Trận",
+          "brief": "Dựng kiếm trận quanh mục tiêu, 8 đợt kiếm rơi trong 4 giây.",
+          "row": 0,
+          "col": 8
+        },
+        {
+          "key": "active-10",
+          "index": 10,
+          "name": "Phượng Hoàn",
+          "brief": "Trong 8 giây, đòn chí tử hồi 50% máu và phát nổ.",
+          "row": 0,
+          "col": 9
+        },
+        {
+          "key": "active-11",
+          "index": 11,
+          "name": "Tịch Tà Thần Lôi",
+          "brief": "Ba nhịp sét giáng xuống boss hoặc địch gần nhất. Nhịp đầu ngắt niệm và lan tới 4 địch xung quanh.",
+          "row": 0,
+          "col": 10
+        }
+      ]
+    },
+    {
+      "id": "icon-herb",
+      "priority": "P0",
+      "source": "world.herbs[0..11] / herb",
+      "kind": "static",
+      "cell": 128,
+      "cols": 4,
+      "rows": 3,
+      "artDirection": "Dược liệu đã thu hái, cận cảnh phần dùng để luyện đan",
+      "items": [
+        {
+          "key": "herb-00",
+          "index": 0,
+          "name": "Thanh Linh Thảo",
+          "brief": "Ba lá nhọn xanh ngọc",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "key": "herb-01",
+          "index": 1,
+          "name": "Huyết Linh Chi",
+          "brief": "Tai nấm đỏ viền kem",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "key": "herb-02",
+          "index": 2,
+          "name": "Tụ Khí Thảo",
+          "brief": "Lá cuộn dạng xoáy",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "key": "herb-03",
+          "index": 3,
+          "name": "Tử Hầu Hoa",
+          "brief": "Hoa tím năm cánh",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "key": "herb-04",
+          "index": 4,
+          "name": "Thiên Linh Quả",
+          "brief": "Quả vàng mọng treo cành",
+          "row": 1,
+          "col": 0
+        },
+        {
+          "key": "herb-05",
+          "index": 5,
+          "name": "Ngọc Tủy Chi",
+          "brief": "Nấm ngà phân nhánh",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "key": "herb-06",
+          "index": 6,
+          "name": "Thanh Trúc",
+          "brief": "Đốt tre và cặp lá dài",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "key": "herb-07",
+          "index": 7,
+          "name": "Bạch Liên",
+          "brief": "Sen trắng nhụy vàng",
+          "row": 1,
+          "col": 3
+        },
+        {
+          "key": "herb-08",
+          "index": 8,
+          "name": "Liên Ngẫu",
+          "brief": "Củ sen cắt lộ lỗ",
+          "row": 2,
+          "col": 0
+        },
+        {
+          "key": "herb-09",
+          "index": 9,
+          "name": "Chu Lan",
+          "brief": "Lan son cánh rủ",
+          "row": 2,
+          "col": 1
+        },
+        {
+          "key": "herb-10",
+          "index": 10,
+          "name": "Tùng Chi",
+          "brief": "Cành thông kết nhựa hổ phách",
+          "row": 2,
+          "col": 2
+        },
+        {
+          "key": "herb-11",
+          "index": 11,
+          "name": "Bạch Mai",
+          "brief": "Mai trắng nhánh nâu",
+          "row": 2,
+          "col": 3
+        }
+      ]
+    },
+    {
+      "id": "icon-seed",
+      "priority": "P0",
+      "source": "world.herbs[0..11] / seed",
+      "kind": "static",
+      "cell": 128,
+      "cols": 4,
+      "rows": 3,
+      "artDirection": "Hạt riêng của từng loài, 2–3 hạt và dấu hiệu từ cây mẹ. Loài củ, nấm dùng mầm giống hoặc túi bào tử",
+      "items": [
+        {
+          "key": "seed-00",
+          "index": 0,
+          "name": "Thanh Linh Thảo",
+          "brief": "Ba lá nhọn xanh ngọc",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "key": "seed-01",
+          "index": 1,
+          "name": "Huyết Linh Chi",
+          "brief": "Tai nấm đỏ viền kem",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "key": "seed-02",
+          "index": 2,
+          "name": "Tụ Khí Thảo",
+          "brief": "Lá cuộn dạng xoáy",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "key": "seed-03",
+          "index": 3,
+          "name": "Tử Hầu Hoa",
+          "brief": "Hoa tím năm cánh",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "key": "seed-04",
+          "index": 4,
+          "name": "Thiên Linh Quả",
+          "brief": "Quả vàng mọng treo cành",
+          "row": 1,
+          "col": 0
+        },
+        {
+          "key": "seed-05",
+          "index": 5,
+          "name": "Ngọc Tủy Chi",
+          "brief": "Nấm ngà phân nhánh",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "key": "seed-06",
+          "index": 6,
+          "name": "Thanh Trúc",
+          "brief": "Đốt tre và cặp lá dài",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "key": "seed-07",
+          "index": 7,
+          "name": "Bạch Liên",
+          "brief": "Sen trắng nhụy vàng",
+          "row": 1,
+          "col": 3
+        },
+        {
+          "key": "seed-08",
+          "index": 8,
+          "name": "Liên Ngẫu",
+          "brief": "Củ sen cắt lộ lỗ",
+          "row": 2,
+          "col": 0
+        },
+        {
+          "key": "seed-09",
+          "index": 9,
+          "name": "Chu Lan",
+          "brief": "Lan son cánh rủ",
+          "row": 2,
+          "col": 1
+        },
+        {
+          "key": "seed-10",
+          "index": 10,
+          "name": "Tùng Chi",
+          "brief": "Cành thông kết nhựa hổ phách",
+          "row": 2,
+          "col": 2
+        },
+        {
+          "key": "seed-11",
+          "index": 11,
+          "name": "Bạch Mai",
+          "brief": "Mai trắng nhánh nâu",
+          "row": 2,
+          "col": 3
+        }
+      ]
+    },
+    {
+      "id": "icon-sprout",
+      "priority": "P1",
+      "source": "world.herbs[0..11] / sprout",
+      "kind": "static",
+      "cell": 128,
+      "cols": 4,
+      "rows": 3,
+      "artDirection": "Mầm mới nhú, có dấu hiệu nhận diện từng loài",
+      "items": [
+        {
+          "key": "sprout-00",
+          "index": 0,
+          "name": "Thanh Linh Thảo",
+          "brief": "Ba lá nhọn xanh ngọc",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "key": "sprout-01",
+          "index": 1,
+          "name": "Huyết Linh Chi",
+          "brief": "Tai nấm đỏ viền kem",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "key": "sprout-02",
+          "index": 2,
+          "name": "Tụ Khí Thảo",
+          "brief": "Lá cuộn dạng xoáy",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "key": "sprout-03",
+          "index": 3,
+          "name": "Tử Hầu Hoa",
+          "brief": "Hoa tím năm cánh",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "key": "sprout-04",
+          "index": 4,
+          "name": "Thiên Linh Quả",
+          "brief": "Quả vàng mọng treo cành",
+          "row": 1,
+          "col": 0
+        },
+        {
+          "key": "sprout-05",
+          "index": 5,
+          "name": "Ngọc Tủy Chi",
+          "brief": "Nấm ngà phân nhánh",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "key": "sprout-06",
+          "index": 6,
+          "name": "Thanh Trúc",
+          "brief": "Đốt tre và cặp lá dài",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "key": "sprout-07",
+          "index": 7,
+          "name": "Bạch Liên",
+          "brief": "Sen trắng nhụy vàng",
+          "row": 1,
+          "col": 3
+        },
+        {
+          "key": "sprout-08",
+          "index": 8,
+          "name": "Liên Ngẫu",
+          "brief": "Củ sen cắt lộ lỗ",
+          "row": 2,
+          "col": 0
+        },
+        {
+          "key": "sprout-09",
+          "index": 9,
+          "name": "Chu Lan",
+          "brief": "Lan son cánh rủ",
+          "row": 2,
+          "col": 1
+        },
+        {
+          "key": "sprout-10",
+          "index": 10,
+          "name": "Tùng Chi",
+          "brief": "Cành thông kết nhựa hổ phách",
+          "row": 2,
+          "col": 2
+        },
+        {
+          "key": "sprout-11",
+          "index": 11,
+          "name": "Bạch Mai",
+          "brief": "Mai trắng nhánh nâu",
+          "row": 2,
+          "col": 3
+        }
+      ]
+    },
+    {
+      "id": "icon-young",
+      "priority": "P1",
+      "source": "world.herbs[0..11] / young",
+      "kind": "static",
+      "cell": 128,
+      "cols": 4,
+      "rows": 3,
+      "artDirection": "Cây non, chưa ra quả hoặc nở rộ",
+      "items": [
+        {
+          "key": "young-00",
+          "index": 0,
+          "name": "Thanh Linh Thảo",
+          "brief": "Ba lá nhọn xanh ngọc",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "key": "young-01",
+          "index": 1,
+          "name": "Huyết Linh Chi",
+          "brief": "Tai nấm đỏ viền kem",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "key": "young-02",
+          "index": 2,
+          "name": "Tụ Khí Thảo",
+          "brief": "Lá cuộn dạng xoáy",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "key": "young-03",
+          "index": 3,
+          "name": "Tử Hầu Hoa",
+          "brief": "Hoa tím năm cánh",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "key": "young-04",
+          "index": 4,
+          "name": "Thiên Linh Quả",
+          "brief": "Quả vàng mọng treo cành",
+          "row": 1,
+          "col": 0
+        },
+        {
+          "key": "young-05",
+          "index": 5,
+          "name": "Ngọc Tủy Chi",
+          "brief": "Nấm ngà phân nhánh",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "key": "young-06",
+          "index": 6,
+          "name": "Thanh Trúc",
+          "brief": "Đốt tre và cặp lá dài",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "key": "young-07",
+          "index": 7,
+          "name": "Bạch Liên",
+          "brief": "Sen trắng nhụy vàng",
+          "row": 1,
+          "col": 3
+        },
+        {
+          "key": "young-08",
+          "index": 8,
+          "name": "Liên Ngẫu",
+          "brief": "Củ sen cắt lộ lỗ",
+          "row": 2,
+          "col": 0
+        },
+        {
+          "key": "young-09",
+          "index": 9,
+          "name": "Chu Lan",
+          "brief": "Lan son cánh rủ",
+          "row": 2,
+          "col": 1
+        },
+        {
+          "key": "young-10",
+          "index": 10,
+          "name": "Tùng Chi",
+          "brief": "Cành thông kết nhựa hổ phách",
+          "row": 2,
+          "col": 2
+        },
+        {
+          "key": "young-11",
+          "index": 11,
+          "name": "Bạch Mai",
+          "brief": "Mai trắng nhánh nâu",
+          "row": 2,
+          "col": 3
+        }
+      ]
+    },
+    {
+      "id": "icon-ripe",
+      "priority": "P1",
+      "source": "world.herbs[0..11] / ripe",
+      "kind": "static",
+      "cell": 128,
+      "cols": 4,
+      "rows": 3,
+      "artDirection": "Cây trưởng thành, phần thu hoạch nổi bật",
+      "items": [
+        {
+          "key": "ripe-00",
+          "index": 0,
+          "name": "Thanh Linh Thảo",
+          "brief": "Ba lá nhọn xanh ngọc",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "key": "ripe-01",
+          "index": 1,
+          "name": "Huyết Linh Chi",
+          "brief": "Tai nấm đỏ viền kem",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "key": "ripe-02",
+          "index": 2,
+          "name": "Tụ Khí Thảo",
+          "brief": "Lá cuộn dạng xoáy",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "key": "ripe-03",
+          "index": 3,
+          "name": "Tử Hầu Hoa",
+          "brief": "Hoa tím năm cánh",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "key": "ripe-04",
+          "index": 4,
+          "name": "Thiên Linh Quả",
+          "brief": "Quả vàng mọng treo cành",
+          "row": 1,
+          "col": 0
+        },
+        {
+          "key": "ripe-05",
+          "index": 5,
+          "name": "Ngọc Tủy Chi",
+          "brief": "Nấm ngà phân nhánh",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "key": "ripe-06",
+          "index": 6,
+          "name": "Thanh Trúc",
+          "brief": "Đốt tre và cặp lá dài",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "key": "ripe-07",
+          "index": 7,
+          "name": "Bạch Liên",
+          "brief": "Sen trắng nhụy vàng",
+          "row": 1,
+          "col": 3
+        },
+        {
+          "key": "ripe-08",
+          "index": 8,
+          "name": "Liên Ngẫu",
+          "brief": "Củ sen cắt lộ lỗ",
+          "row": 2,
+          "col": 0
+        },
+        {
+          "key": "ripe-09",
+          "index": 9,
+          "name": "Chu Lan",
+          "brief": "Lan son cánh rủ",
+          "row": 2,
+          "col": 1
+        },
+        {
+          "key": "ripe-10",
+          "index": 10,
+          "name": "Tùng Chi",
+          "brief": "Cành thông kết nhựa hổ phách",
+          "row": 2,
+          "col": 2
+        },
+        {
+          "key": "ripe-11",
+          "index": 11,
+          "name": "Bạch Mai",
+          "brief": "Mai trắng nhánh nâu",
+          "row": 2,
+          "col": 3
+        }
+      ]
+    },
+    {
+      "id": "icon-pill",
+      "priority": "P0",
+      "source": "world.recipes[0..5] / pill",
+      "kind": "static",
+      "cell": 128,
+      "cols": 3,
+      "rows": 2,
+      "artDirection": "Viên đan đơn, vân lớn riêng",
+      "items": [
+        {
+          "key": "pill-00",
+          "index": 0,
+          "name": "Tụ Khí Đan",
+          "brief": "Ngọc lục có khí xoáy",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "key": "pill-01",
+          "index": 1,
+          "name": "Bồi Nguyên Đan",
+          "brief": "Hổ phách vân rễ",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "key": "pill-02",
+          "index": 2,
+          "name": "Trúc Cơ Đan",
+          "brief": "Lam ngọc vân ba tầng",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "key": "pill-03",
+          "index": 3,
+          "name": "Kết Kim Đan",
+          "brief": "Kim đan có vòng quỹ đạo",
+          "row": 1,
+          "col": 0
+        },
+        {
+          "key": "pill-04",
+          "index": 4,
+          "name": "Ngưng Anh Đan",
+          "brief": "Tím ngà với lõi sen",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "key": "pill-05",
+          "index": 5,
+          "name": "Hóa Thần Đan",
+          "brief": "Ngọc trắng vân âm dương",
+          "row": 1,
+          "col": 2
+        }
+      ]
+    },
+    {
+      "id": "icon-page",
+      "priority": "P0",
+      "source": "world.recipes[0..5] / page",
+      "kind": "static",
+      "cell": 128,
+      "cols": 3,
+      "rows": 2,
+      "artDirection": "Mảnh phương rách chéo có dấu của viên đan",
+      "items": [
+        {
+          "key": "page-00",
+          "index": 0,
+          "name": "Tụ Khí Đan",
+          "brief": "Ngọc lục có khí xoáy",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "key": "page-01",
+          "index": 1,
+          "name": "Bồi Nguyên Đan",
+          "brief": "Hổ phách vân rễ",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "key": "page-02",
+          "index": 2,
+          "name": "Trúc Cơ Đan",
+          "brief": "Lam ngọc vân ba tầng",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "key": "page-03",
+          "index": 3,
+          "name": "Kết Kim Đan",
+          "brief": "Kim đan có vòng quỹ đạo",
+          "row": 1,
+          "col": 0
+        },
+        {
+          "key": "page-04",
+          "index": 4,
+          "name": "Ngưng Anh Đan",
+          "brief": "Tím ngà với lõi sen",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "key": "page-05",
+          "index": 5,
+          "name": "Hóa Thần Đan",
+          "brief": "Ngọc trắng vân âm dương",
+          "row": 1,
+          "col": 2
+        }
+      ]
+    },
+    {
+      "id": "icon-book",
+      "priority": "P0",
+      "source": "world.recipes[0..5] / book",
+      "kind": "static",
+      "cell": 128,
+      "cols": 3,
+      "rows": 2,
+      "artDirection": "Đan phương hoàn chỉnh, sách đóng chỉ hoặc quyển trục có cùng dấu",
+      "items": [
+        {
+          "key": "book-00",
+          "index": 0,
+          "name": "Tụ Khí Đan",
+          "brief": "Ngọc lục có khí xoáy",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "key": "book-01",
+          "index": 1,
+          "name": "Bồi Nguyên Đan",
+          "brief": "Hổ phách vân rễ",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "key": "book-02",
+          "index": 2,
+          "name": "Trúc Cơ Đan",
+          "brief": "Lam ngọc vân ba tầng",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "key": "book-03",
+          "index": 3,
+          "name": "Kết Kim Đan",
+          "brief": "Kim đan có vòng quỹ đạo",
+          "row": 1,
+          "col": 0
+        },
+        {
+          "key": "book-04",
+          "index": 4,
+          "name": "Ngưng Anh Đan",
+          "brief": "Tím ngà với lõi sen",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "key": "book-05",
+          "index": 5,
+          "name": "Hóa Thần Đan",
+          "brief": "Ngọc trắng vân âm dương",
+          "row": 1,
+          "col": 2
+        }
+      ]
+    },
+    {
+      "id": "icon-material",
+      "priority": "P0",
+      "source": "Armory.mats[0..11]",
+      "kind": "static",
+      "cell": 128,
+      "cols": 4,
+      "rows": 3,
+      "artDirection": "Nguyên liệu chế tạo. Thanh Trúc liên hệ herb-06.",
+      "items": [
+        {
+          "key": "material-00",
+          "index": 0,
+          "name": "Linh thạch",
+          "brief": "Tinh thể tiền tệ đã mài",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "key": "material-01",
+          "index": 1,
+          "name": "Linh quặng",
+          "brief": "Quặng thô lẫn đá",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "key": "material-02",
+          "index": 2,
+          "name": "Thanh Trúc",
+          "brief": "Thân trúc cắt khúc",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "key": "material-03",
+          "index": 3,
+          "name": "Huyền Thiết",
+          "brief": "Khối sắt đen",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "key": "material-04",
+          "index": 4,
+          "name": "Hàn Ngọc",
+          "brief": "Ngọc băng nứt",
+          "row": 1,
+          "col": 0
+        },
+        {
+          "key": "material-05",
+          "index": 5,
+          "name": "Xích Sa",
+          "brief": "Cát son đổ từ chén",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "key": "material-06",
+          "index": 6,
+          "name": "Hoàng Tinh",
+          "brief": "Tinh thể vàng đất",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "key": "material-07",
+          "index": 7,
+          "name": "Yêu hạch",
+          "brief": "Hạch thú có nanh",
+          "row": 1,
+          "col": 3
+        },
+        {
+          "key": "material-08",
+          "index": 8,
+          "name": "Sơn Tủy",
+          "brief": "Lõi núi nhiều tầng",
+          "row": 2,
+          "col": 0
+        },
+        {
+          "key": "material-09",
+          "index": 9,
+          "name": "Hồ Tâm",
+          "brief": "Ngọc tâm đuôi hồ ly",
+          "row": 2,
+          "col": 1
+        },
+        {
+          "key": "material-10",
+          "index": 10,
+          "name": "Độc Tinh",
+          "brief": "Kết tinh độc có gai",
+          "row": 2,
+          "col": 2
+        },
+        {
+          "key": "material-11",
+          "index": 11,
+          "name": "Ma Tinh",
+          "brief": "Lõi ma thạch nứt son",
+          "row": 2,
+          "col": 3
+        }
+      ]
+    },
+    {
+      "id": "icon-road",
+      "priority": "P0",
+      "source": "road.js • danh sách bên dưới theo thứ tự chỉ định",
+      "kind": "static",
+      "cell": 128,
+      "cols": 4,
+      "rows": 3,
+      "artDirection": "Tách vật phẩm dùng được và chỉ số.",
+      "items": [
+        {
+          "key": "road-00",
+          "index": 0,
+          "name": "Giấy phù",
+          "brief": "Tập giấy trống",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "key": "road-01",
+          "index": 1,
+          "name": "Linh mực",
+          "brief": "Nghiên đá và bút chấm mực",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "key": "road-02",
+          "index": 2,
+          "name": "Linh thảo",
+          "brief": "Bó cỏ buộc dây",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "key": "road-03",
+          "index": 3,
+          "name": "Dược liệu đột phá",
+          "brief": "Rễ linh sâm đỏ",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "key": "road-04",
+          "index": 4,
+          "name": "Vé tham ngộ",
+          "brief": "Thẻ tre có khuyết và dây son",
+          "row": 1,
+          "col": 0
+        },
+        {
+          "key": "road-05",
+          "index": 5,
+          "name": "Nhang",
+          "brief": "Ba nén hương",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "key": "road-06",
+          "index": 6,
+          "name": "Hỏa Cầu",
+          "brief": "Một phù có ấn cầu lửa",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "key": "road-07",
+          "index": 7,
+          "name": "Liên Châu",
+          "brief": "Phù có ba điểm lửa nối nhau",
+          "row": 1,
+          "col": 3
+        },
+        {
+          "key": "road-08",
+          "index": 8,
+          "name": "Lôi ấn",
+          "brief": "Ấn vuông sét chẻ",
+          "row": 2,
+          "col": 0
+        },
+        {
+          "key": "road-09",
+          "index": 9,
+          "name": "Linh khí",
+          "brief": "Dòng khí ngọc",
+          "row": 2,
+          "col": 1
+        },
+        {
+          "key": "road-10",
+          "index": 10,
+          "name": "Tu vi",
+          "brief": "Núi ba tầng khí",
+          "row": 2,
+          "col": 2
+        },
+        {
+          "key": "road-11",
+          "index": 11,
+          "name": "Thần thức",
+          "brief": "Con mắt tâm thức",
+          "row": 2,
+          "col": 3
+        }
+      ]
+    },
+    {
+      "id": "icon-ore",
+      "priority": "P0",
+      "source": "road.s.ore[0..4]",
+      "kind": "static",
+      "cell": 128,
+      "cols": 5,
+      "rows": 1,
+      "artDirection": "Cùng ngôn ngữ với khung V3, không vẽ khung.",
+      "items": [
+        {
+          "key": "ore-00",
+          "index": 0,
+          "name": "Phàm",
+          "brief": "Đá xám thô",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "key": "ore-01",
+          "index": 1,
+          "name": "Hạ",
+          "brief": "Tinh thể lục hai nhánh",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "key": "ore-02",
+          "index": 2,
+          "name": "Trung",
+          "brief": "Trụ lam gợn sóng",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "key": "ore-03",
+          "index": 3,
+          "name": "Thượng",
+          "brief": "Cụm tím hoa thị",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "key": "ore-04",
+          "index": 4,
+          "name": "Cực",
+          "brief": "Cam vàng lõi lửa",
+          "row": 0,
+          "col": 4
+        }
+      ]
+    },
+    {
+      "id": "icon-sword",
+      "priority": "P1",
+      "source": "Armory.swords[1..9]",
+      "kind": "static",
+      "cell": 128,
+      "cols": 3,
+      "rows": 3,
+      "artDirection": "Icon túi đồ, kiếm chéo cùng tỷ lệ, không thay sprite chiến đấu.",
+      "items": [
+        {
+          "key": "sword-01",
+          "index": 1,
+          "name": "Thanh Trúc Kiếm",
+          "brief": "Chuôi đốt trúc",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "key": "sword-02",
+          "index": 2,
+          "name": "Tùng Văn Kiếm",
+          "brief": "Vân tùng",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "key": "sword-03",
+          "index": 3,
+          "name": "Hàn Thiết Kiếm",
+          "brief": "Sắt đen bản dày",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "key": "sword-04",
+          "index": 4,
+          "name": "Bạch Lộ Kiếm",
+          "brief": "Lưỡi trắng giọt sương",
+          "row": 1,
+          "col": 0
+        },
+        {
+          "key": "sword-05",
+          "index": 5,
+          "name": "Xích Sa Kiếm",
+          "brief": "Sống kiếm đỏ",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "key": "sword-06",
+          "index": 6,
+          "name": "Lưu Vân Kiếm",
+          "brief": "Mây cong",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "key": "sword-07",
+          "index": 7,
+          "name": "Tử Điện Kiếm",
+          "brief": "Rãnh sét tím",
+          "row": 2,
+          "col": 0
+        },
+        {
+          "key": "sword-08",
+          "index": 8,
+          "name": "Trọng Nhạc Kiếm",
+          "brief": "Đại bản như bia núi",
+          "row": 2,
+          "col": 1
+        },
+        {
+          "key": "sword-09",
+          "index": 9,
+          "name": "Thanh Trúc Phong Vân Kiếm",
+          "brief": "Lưỡi trúc ngọc có sét vàng",
+          "row": 2,
+          "col": 2
+        }
+      ]
+    },
+    {
+      "id": "icon-relic",
+      "priority": "P1",
+      "source": "Armory.relics[1..10]",
+      "kind": "static",
+      "cell": 128,
+      "cols": 5,
+      "rows": 2,
+      "artDirection": "Vật thể tĩnh, hình dáng rõ. b=11 trỏ sword-09.",
+      "items": [
+        {
+          "key": "relic-01",
+          "index": 1,
+          "name": "Kiếm Hạp",
+          "brief": "Vật thể tĩnh, hình dáng rõ. b=11 trỏ sword-09.",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "key": "relic-02",
+          "index": 2,
+          "name": "Hộ Tâm Kính",
+          "brief": "Vật thể tĩnh, hình dáng rõ. b=11 trỏ sword-09.",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "key": "relic-03",
+          "index": 3,
+          "name": "Truy Phong Linh",
+          "brief": "Vật thể tĩnh, hình dáng rõ. b=11 trỏ sword-09.",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "key": "relic-04",
+          "index": 4,
+          "name": "Định Sơn Ấn",
+          "brief": "Vật thể tĩnh, hình dáng rõ. b=11 trỏ sword-09.",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "key": "relic-05",
+          "index": 5,
+          "name": "Huyễn Nguyệt Luân",
+          "brief": "Vật thể tĩnh, hình dáng rõ. b=11 trỏ sword-09.",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "key": "relic-06",
+          "index": 6,
+          "name": "Dưỡng Sinh Bình",
+          "brief": "Vật thể tĩnh, hình dáng rõ. b=11 trỏ sword-09.",
+          "row": 1,
+          "col": 0
+        },
+        {
+          "key": "relic-07",
+          "index": 7,
+          "name": "Tụ Khí Phiên",
+          "brief": "Vật thể tĩnh, hình dáng rõ. b=11 trỏ sword-09.",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "key": "relic-08",
+          "index": 8,
+          "name": "Phá Quân Toa",
+          "brief": "Vật thể tĩnh, hình dáng rõ. b=11 trỏ sword-09.",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "key": "relic-09",
+          "index": 9,
+          "name": "Vạn Kiếm Đồ",
+          "brief": "Vật thể tĩnh, hình dáng rõ. b=11 trỏ sword-09.",
+          "row": 1,
+          "col": 3
+        },
+        {
+          "key": "relic-10",
+          "index": 10,
+          "name": "Niết Bàn Đăng",
+          "brief": "Vật thể tĩnh, hình dáng rõ. b=11 trỏ sword-09.",
+          "row": 1,
+          "col": 4
+        }
+      ]
+    },
+    {
+      "id": "icon-inlay",
+      "priority": "P1",
+      "source": "Armory.recipe(b,a,c) • vật liệu 2..6",
+      "kind": "static",
+      "cell": 128,
+      "cols": 5,
+      "rows": 1,
+      "artDirection": "Dấu chất liệu nhỏ, nền trong. Ghép vào hai vị trí chính và phụ khi xem chi tiết.",
+      "items": [
+        {
+          "key": "inlay-02",
+          "index": 2,
+          "name": "Thanh Trúc",
+          "brief": "Dấu chất liệu nhỏ, nền trong. Ghép vào hai vị trí chính và phụ khi xem chi tiết.",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "key": "inlay-03",
+          "index": 3,
+          "name": "Huyền Thiết",
+          "brief": "Dấu chất liệu nhỏ, nền trong. Ghép vào hai vị trí chính và phụ khi xem chi tiết.",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "key": "inlay-04",
+          "index": 4,
+          "name": "Hàn Ngọc",
+          "brief": "Dấu chất liệu nhỏ, nền trong. Ghép vào hai vị trí chính và phụ khi xem chi tiết.",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "key": "inlay-05",
+          "index": 5,
+          "name": "Xích Sa",
+          "brief": "Dấu chất liệu nhỏ, nền trong. Ghép vào hai vị trí chính và phụ khi xem chi tiết.",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "key": "inlay-06",
+          "index": 6,
+          "name": "Hoàng Tinh",
+          "brief": "Dấu chất liệu nhỏ, nền trong. Ghép vào hai vị trí chính và phụ khi xem chi tiết.",
+          "row": 0,
+          "col": 4
+        }
+      ]
+    },
+    {
+      "id": "icon-pet",
+      "priority": "P1",
+      "source": "game.makePets kind 5..8",
+      "kind": "static",
+      "cell": 128,
+      "cols": 4,
+      "rows": 1,
+      "artDirection": "Chân dung khôi lỗi gỗ, silhouette đầu và vai rõ.",
+      "items": [
+        {
+          "key": "pet-05",
+          "index": 5,
+          "name": "Thằn lằn",
+          "brief": "Chân dung khôi lỗi gỗ, silhouette đầu và vai rõ.",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "key": "pet-06",
+          "index": 6,
+          "name": "Hình nhân cung thủ",
+          "brief": "Chân dung khôi lỗi gỗ, silhouette đầu và vai rõ.",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "key": "pet-07",
+          "index": 7,
+          "name": "Hổ nhân",
+          "brief": "Chân dung khôi lỗi gỗ, silhouette đầu và vai rõ.",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "key": "pet-08",
+          "index": 8,
+          "name": "Hổ vương",
+          "brief": "Chân dung khôi lỗi gỗ, silhouette đầu và vai rõ.",
+          "row": 0,
+          "col": 3
+        }
+      ]
+    },
+    {
+      "id": "icon-consumable",
+      "priority": "P0",
+      "source": "game / world / armory-ui • ID riêng",
+      "kind": "static",
+      "cell": 128,
+      "cols": 4,
+      "rows": 2,
+      "artDirection": "Tách lục dịch bình ngọc khỏi linh dịch bình lam có hình tượng.",
+      "items": [
+        {
+          "key": "consumable-00",
+          "index": 0,
+          "name": "Hồi huyết đan",
+          "brief": "Tách lục dịch bình ngọc khỏi linh dịch bình lam có hình tượng.",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "key": "consumable-01",
+          "index": 1,
+          "name": "Linh dịch hồi tượng",
+          "brief": "Tách lục dịch bình ngọc khỏi linh dịch bình lam có hình tượng.",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "key": "consumable-02",
+          "index": 2,
+          "name": "Lục dịch tưới cây",
+          "brief": "Tách lục dịch bình ngọc khỏi linh dịch bình lam có hình tượng.",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "key": "consumable-03",
+          "index": 3,
+          "name": "Bí văn Thiên Nam Đệ Nhất Kiếm Tu",
+          "brief": "Tách lục dịch bình ngọc khỏi linh dịch bình lam có hình tượng.",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "key": "consumable-04",
+          "index": 4,
+          "name": "Đạo điểm",
+          "brief": "Tách lục dịch bình ngọc khỏi linh dịch bình lam có hình tượng.",
+          "row": 1,
+          "col": 0
+        },
+        {
+          "key": "consumable-05",
+          "index": 5,
+          "name": "Lư luyện đan",
+          "brief": "Tách lục dịch bình ngọc khỏi linh dịch bình lam có hình tượng.",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "key": "consumable-06",
+          "index": 6,
+          "name": "Lò luyện khí",
+          "brief": "Tách lục dịch bình ngọc khỏi linh dịch bình lam có hình tượng.",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "key": "consumable-07",
+          "index": 7,
+          "name": "Túi trữ vật",
+          "brief": "Tách lục dịch bình ngọc khỏi linh dịch bình lam có hình tượng.",
+          "row": 1,
+          "col": 3
+        }
+      ]
+    },
+    {
+      "id": "icon-fragment",
+      "priority": "P1",
+      "source": "path.s.parts[0..5]",
+      "kind": "static",
+      "cell": 128,
+      "cols": 3,
+      "rows": 2,
+      "artDirection": "Mảnh giấy rách cho bốn công pháp, bản vẽ cơ quan cho hai khôi lỗi. Dùng dấu nhận diện từ path.",
+      "items": [
+        {
+          "key": "fragment-00",
+          "index": 0,
+          "name": "Ngự kiếm",
+          "brief": "Mảnh giấy rách cho bốn công pháp, bản vẽ cơ quan cho hai khôi lỗi. Dùng dấu nhận diện từ path.",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "key": "fragment-01",
+          "index": 1,
+          "name": "Kiếm ảnh",
+          "brief": "Mảnh giấy rách cho bốn công pháp, bản vẽ cơ quan cho hai khôi lỗi. Dùng dấu nhận diện từ path.",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "key": "fragment-02",
+          "index": 2,
+          "name": "Hỏa quyết",
+          "brief": "Mảnh giấy rách cho bốn công pháp, bản vẽ cơ quan cho hai khôi lỗi. Dùng dấu nhận diện từ path.",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "key": "fragment-03",
+          "index": 3,
+          "name": "Hộ thể",
+          "brief": "Mảnh giấy rách cho bốn công pháp, bản vẽ cơ quan cho hai khôi lỗi. Dùng dấu nhận diện từ path.",
+          "row": 1,
+          "col": 0
+        },
+        {
+          "key": "fragment-04",
+          "index": 4,
+          "name": "Cương giáp",
+          "brief": "Mảnh giấy rách cho bốn công pháp, bản vẽ cơ quan cho hai khôi lỗi. Dùng dấu nhận diện từ path.",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "key": "fragment-05",
+          "index": 5,
+          "name": "Linh cung",
+          "brief": "Mảnh giấy rách cho bốn công pháp, bản vẽ cơ quan cho hai khôi lỗi. Dùng dấu nhận diện từ path.",
+          "row": 1,
+          "col": 2
+        }
+      ]
+    },
+    {
+      "id": "icon-branch",
+      "priority": "P1",
+      "source": "game.names",
+      "kind": "static",
+      "cell": 128,
+      "cols": 4,
+      "rows": 1,
+      "artDirection": "Biểu trưng tổng quan của bốn nhánh, phân biệt với từng chiêu.",
+      "items": [
+        {
+          "key": "branch-00",
+          "index": 0,
+          "name": "Kiếm tu",
+          "brief": "Biểu trưng tổng quan của bốn nhánh, phân biệt với từng chiêu.",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "key": "branch-01",
+          "index": 1,
+          "name": "Phù lục",
+          "brief": "Biểu trưng tổng quan của bốn nhánh, phân biệt với từng chiêu.",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "key": "branch-02",
+          "index": 2,
+          "name": "Khôi lỗi",
+          "brief": "Biểu trưng tổng quan của bốn nhánh, phân biệt với từng chiêu.",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "key": "branch-03",
+          "index": 3,
+          "name": "Luyện thể",
+          "brief": "Biểu trưng tổng quan của bốn nhánh, phân biệt với từng chiêu.",
+          "row": 0,
+          "col": 3
+        }
+      ]
+    },
+    {
+      "id": "icon-mount",
+      "priority": "P2",
+      "source": "travel.mounts",
+      "kind": "static",
+      "cell": 128,
+      "cols": 5,
+      "rows": 2,
+      "artDirection": "Phương tiện di chuyển, nhấn đường bay để phân biệt vũ khí.",
+      "items": [
+        {
+          "key": "mount-00",
+          "index": 0,
+          "name": "Thanh Phong Kiếm",
+          "brief": "Phương tiện di chuyển, nhấn đường bay để phân biệt vũ khí.",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "key": "mount-01",
+          "index": 1,
+          "name": "Bích Vân Kiếm",
+          "brief": "Phương tiện di chuyển, nhấn đường bay để phân biệt vũ khí.",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "key": "mount-02",
+          "index": 2,
+          "name": "Xích Diễm Kiếm",
+          "brief": "Phương tiện di chuyển, nhấn đường bay để phân biệt vũ khí.",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "key": "mount-03",
+          "index": 3,
+          "name": "Hàn Sương Kiếm",
+          "brief": "Phương tiện di chuyển, nhấn đường bay để phân biệt vũ khí.",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "key": "mount-04",
+          "index": 4,
+          "name": "Tử Điện Kiếm",
+          "brief": "Phương tiện di chuyển, nhấn đường bay để phân biệt vũ khí.",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "key": "mount-05",
+          "index": 5,
+          "name": "Thanh Trúc Phi Kiếm",
+          "brief": "Phương tiện di chuyển, nhấn đường bay để phân biệt vũ khí.",
+          "row": 1,
+          "col": 0
+        },
+        {
+          "key": "mount-06",
+          "index": 6,
+          "name": "Thần Phong Chu",
+          "brief": "Phương tiện di chuyển, nhấn đường bay để phân biệt vũ khí.",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "key": "mount-07",
+          "index": 7,
+          "name": "Bạch Ngọc Hồ Lô",
+          "brief": "Phương tiện di chuyển, nhấn đường bay để phân biệt vũ khí.",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "key": "mount-08",
+          "index": 8,
+          "name": "Bạch Hạc",
+          "brief": "Phương tiện di chuyển, nhấn đường bay để phân biệt vũ khí.",
+          "row": 1,
+          "col": 3
+        },
+        {
+          "key": "mount-09",
+          "index": 9,
+          "name": "Phong Lôi Sí",
+          "brief": "Phương tiện di chuyển, nhấn đường bay để phân biệt vũ khí.",
+          "row": 1,
+          "col": 4
+        }
+      ]
+    },
+    {
+      "id": "icon-fortune",
+      "priority": "P2",
+      "source": "systems.fortunes",
+      "kind": "static",
+      "cell": 128,
+      "cols": 15,
+      "rows": 1,
+      "artDirection": "Chỉ phục vụ chế độ có sẵn. Không bật tính năng ẩn.",
+      "items": [
+        {
+          "key": "fortune-00",
+          "index": 0,
+          "name": "Kiếm tâm",
+          "brief": "Thêm 2 phi kiếm từ Trúc Cơ",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "key": "fortune-01",
+          "index": 1,
+          "name": "Tán tu",
+          "brief": "Giảm 30% giá học chiêu",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "key": "fortune-02",
+          "index": 2,
+          "name": "Thiên sát",
+          "brief": "+50% sát thương, −30% máu tối đa",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "key": "fortune-03",
+          "index": 3,
+          "name": "Tụ linh thể",
+          "brief": "+25% linh khí",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "key": "fortune-04",
+          "index": 4,
+          "name": "Khôi lỗi sư",
+          "brief": "Hồi sinh khôi lỗi nhanh gấp đôi",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "key": "fortune-05",
+          "index": 5,
+          "name": "Nghịch mệnh",
+          "brief": "Hồi 50% máu khi gục, một lần mỗi trận",
+          "row": 0,
+          "col": 5
+        },
+        {
+          "key": "fortune-06",
+          "index": 6,
+          "name": "Ma đạo",
+          "brief": "Mất 2 HP/giây, hút 1% sát thương, hồi tối đa 6 HP/s sau dự trữ",
+          "row": 0,
+          "col": 6
+        },
+        {
+          "key": "fortune-07",
+          "index": 7,
+          "name": "Tham tài",
+          "brief": "Gấp đôi đá, giảm 30% linh khí",
+          "row": 0,
+          "col": 7
+        },
+        {
+          "key": "fortune-08",
+          "index": 8,
+          "name": "Thiết bích",
+          "brief": "Tượng chịu ít hơn 30% sát thương",
+          "row": 0,
+          "col": 8
+        },
+        {
+          "key": "fortune-09",
+          "index": 9,
+          "name": "Tĩnh tâm",
+          "brief": "Tăng 10 điểm % chí mạng",
+          "row": 0,
+          "col": 9
+        },
+        {
+          "key": "fortune-10",
+          "index": 10,
+          "name": "Dược sư",
+          "brief": "Nhận 2 đan và 2 bình",
+          "row": 0,
+          "col": 10
+        },
+        {
+          "key": "fortune-11",
+          "index": 11,
+          "name": "Phong hành",
+          "brief": "Tăng nhịp đánh",
+          "row": 0,
+          "col": 11
+        },
+        {
+          "key": "fortune-12",
+          "index": 12,
+          "name": "Túi đá",
+          "brief": "Thêm 32 đá",
+          "row": 0,
+          "col": 12
+        },
+        {
+          "key": "fortune-13",
+          "index": 13,
+          "name": "Suối tiên",
+          "brief": "Hồi 90 máu người, 80 máu tượng",
+          "row": 0,
+          "col": 13
+        },
+        {
+          "key": "fortune-14",
+          "index": 14,
+          "name": "Linh tuyền",
+          "brief": "Thêm 45 khí",
+          "row": 0,
+          "col": 14
+        }
+      ]
+    },
+    {
+      "id": "icon-run",
+      "priority": "P2",
+      "source": "systems.relics",
+      "kind": "static",
+      "cell": 128,
+      "cols": 4,
+      "rows": 2,
+      "artDirection": "Chỉ phục vụ chế độ có sẵn. Không bật tính năng ẩn.",
+      "items": [
+        {
+          "key": "run-00",
+          "index": 0,
+          "name": "Tụ Linh Châu",
+          "brief": "Tăng khí nhận được",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "key": "run-01",
+          "index": 1,
+          "name": "Huyền Thiên Thuẫn",
+          "brief": "Định kỳ chắn sát thương toàn đội",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "key": "run-02",
+          "index": 2,
+          "name": "Vạn Hồn Phiên",
+          "brief": "Thu hồn, đủ 6 hồn phát nổ",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "key": "run-03",
+          "index": 3,
+          "name": "Lôi Linh Châu",
+          "brief": "Sét đánh mục tiêu gần tượng",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "key": "run-04",
+          "index": 4,
+          "name": "Sơn Hà Ấn",
+          "brief": "Trấn áp và làm choáng diện rộng",
+          "row": 1,
+          "col": 0
+        },
+        {
+          "key": "run-05",
+          "index": 5,
+          "name": "Ngự Thú Hoàn",
+          "brief": "Linh thú lao qua kẻ địch",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "key": "run-06",
+          "index": 6,
+          "name": "Càn Khôn Đỉnh",
+          "brief": "Đổi đan, bình vượt 3 thành đá",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "key": "run-07",
+          "index": 7,
+          "name": "Thất Bảo Liên Đăng",
+          "brief": "Hồi máu người và tượng",
+          "row": 1,
+          "col": 3
+        }
+      ]
+    },
+    {
+      "id": "icon-unlock",
+      "priority": "P2",
+      "source": "systems.unlocks",
+      "kind": "static",
+      "cell": 128,
+      "cols": 13,
+      "rows": 1,
+      "artDirection": "Chỉ phục vụ chế độ có sẵn. Không bật tính năng ẩn.",
+      "items": [
+        {
+          "key": "unlock-00",
+          "index": 0,
+          "name": "Tĩnh tâm",
+          "brief": "Thêm cơ duyên chí mạng",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "key": "unlock-01",
+          "index": 1,
+          "name": "Thiết bích",
+          "brief": "Thêm cơ duyên bảo vệ tượng",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "key": "unlock-02",
+          "index": 2,
+          "name": "Ngự thú",
+          "brief": "Thêm vòng triệu hồi vào rương",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "key": "unlock-03",
+          "index": 3,
+          "name": "Đan đỉnh",
+          "brief": "Thêm đỉnh luyện đá vào rương",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "key": "unlock-04",
+          "index": 4,
+          "name": "Liên đăng",
+          "brief": "Thêm đèn hồi phục vào rương",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "key": "unlock-05",
+          "index": 5,
+          "name": "Thanh y",
+          "brief": "Mặc thanh y từ đầu trận",
+          "row": 0,
+          "col": 5
+        },
+        {
+          "key": "unlock-06",
+          "index": 6,
+          "name": "Bạch Hổ",
+          "brief": "Linh thú hỗ trợ mỗi 8 giây",
+          "row": 0,
+          "col": 6
+        },
+        {
+          "key": "unlock-07",
+          "index": 7,
+          "name": "Vân Du",
+          "brief": "Đạo hữu mới • +10% sát thương, −15% máu",
+          "row": 0,
+          "col": 7
+        },
+        {
+          "key": "unlock-08",
+          "index": 8,
+          "name": "Hàn Cốc",
+          "brief": "Địa hình băng làm chậm cả hai phe",
+          "row": 0,
+          "col": 8
+        },
+        {
+          "key": "unlock-09",
+          "index": 9,
+          "name": "Luyện ngục",
+          "brief": "Mở độ khó cao • +50% đạo điểm",
+          "row": 0,
+          "col": 9
+        },
+        {
+          "key": "unlock-10",
+          "index": 10,
+          "name": "Phong hành",
+          "brief": "Thêm cơ duyên tăng nhịp đánh",
+          "row": 0,
+          "col": 10
+        },
+        {
+          "key": "unlock-11",
+          "index": 11,
+          "name": "Vô tận",
+          "brief": "Không giới hạn số đợt",
+          "row": 0,
+          "col": 11
+        },
+        {
+          "key": "unlock-12",
+          "index": 12,
+          "name": "Lôi tâm",
+          "brief": "Công pháp • sét sau mỗi 12 lần hạ địch",
+          "row": 0,
+          "col": 12
+        }
+      ]
+    },
+    {
+      "id": "icon-link",
+      "priority": "P2",
+      "source": "systems.links",
+      "kind": "static",
+      "cell": 128,
+      "cols": 3,
+      "rows": 2,
+      "artDirection": "Chỉ phục vụ chế độ có sẵn. Không bật tính năng ẩn.",
+      "items": [
+        {
+          "key": "link-00",
+          "index": 0,
+          "name": "Liệt Hỏa Kiếm",
+          "brief": "Phi kiếm xuyên và đốt địch",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "key": "link-01",
+          "index": 1,
+          "name": "Khôi Lỗi Kiếm Trận",
+          "brief": "Kiếm hộ thân xoay quanh mỗi khôi lỗi",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "key": "link-02",
+          "index": 2,
+          "name": "Kiếm Thể Song Tu",
+          "brief": "Chém cận chiến phát kiếm khí",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "key": "link-03",
+          "index": 3,
+          "name": "Bạo Liệt Khôi Lỗi",
+          "brief": "Khôi lỗi gục gây nổ và đốt",
+          "row": 1,
+          "col": 0
+        },
+        {
+          "key": "link-04",
+          "index": 4,
+          "name": "Xích Diễm Hộ Thể",
+          "brief": "Kẻ áp sát chịu lửa",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "key": "link-05",
+          "index": 5,
+          "name": "Đồng Sinh Cộng Tử",
+          "brief": "Chia 20% sát thương và hồi phục cho nhau",
+          "row": 1,
+          "col": 2
+        }
+      ]
+    }
+  ]
+}

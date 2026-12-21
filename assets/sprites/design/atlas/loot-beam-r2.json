@@ -1,0 +1,66 @@
+{
+  "id": "loot-beam-r2",
+  "image": "sprites/loot-beam-r2.png",
+  "kind": "animation",
+  "cols": 16,
+  "rows": 1,
+  "cell": 128,
+  "pivot": [
+    64,
+    112
+  ],
+  "ms": 1200,
+  "loop": true,
+  "end": "hold",
+  "clips": {
+    "idle": {
+      "row": 0,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "frameMs": [
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75
+      ],
+      "ms": 1200,
+      "loop": true,
+      "end": "hold",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "pivot": [
+        64,
+        112
+      ]
+    }
+  }
+}

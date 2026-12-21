@@ -1,0 +1,1807 @@
+{
+  "version": 1,
+  "pilot": [
+    "digits-normal",
+    "digits-critical",
+    "hit-sword-a",
+    "item-r2",
+    "loot-beam-r2",
+    "hud-cultivation"
+  ],
+  "glyphOrder": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "+",
+    "-",
+    ".",
+    ",",
+    "%",
+    "×",
+    "K",
+    "M",
+    "B",
+    "T",
+    "!",
+    "?",
+    "/",
+    "="
+  ],
+  "sheets": [
+    {
+      "id": "digits-normal",
+      "phase": 1,
+      "priority": "P0",
+      "kind": "glyphs",
+      "cols": 6,
+      "rows": 4,
+      "cell": 128
+    },
+    {
+      "id": "digits-critical",
+      "phase": 1,
+      "priority": "P0",
+      "kind": "glyphs",
+      "cols": 6,
+      "rows": 4,
+      "cell": 128
+    },
+    {
+      "id": "digits-mega",
+      "phase": 1,
+      "priority": "P0",
+      "kind": "glyphs",
+      "cols": 6,
+      "rows": 4,
+      "cell": 128
+    },
+    {
+      "id": "digits-sword",
+      "phase": 1,
+      "priority": "P0",
+      "kind": "glyphs",
+      "cols": 6,
+      "rows": 4,
+      "cell": 128
+    },
+    {
+      "id": "digits-fire",
+      "phase": 1,
+      "priority": "P0",
+      "kind": "glyphs",
+      "cols": 6,
+      "rows": 4,
+      "cell": 128
+    },
+    {
+      "id": "digits-thunder",
+      "phase": 1,
+      "priority": "P0",
+      "kind": "glyphs",
+      "cols": 6,
+      "rows": 4,
+      "cell": 128
+    },
+    {
+      "id": "digits-puppet",
+      "phase": 1,
+      "priority": "P0",
+      "kind": "glyphs",
+      "cols": 6,
+      "rows": 4,
+      "cell": 128
+    },
+    {
+      "id": "digits-heal",
+      "phase": 1,
+      "priority": "P0",
+      "kind": "glyphs",
+      "cols": 6,
+      "rows": 4,
+      "cell": 128
+    },
+    {
+      "id": "digits-hurt",
+      "phase": 1,
+      "priority": "P0",
+      "kind": "glyphs",
+      "cols": 6,
+      "rows": 4,
+      "cell": 128
+    },
+    {
+      "id": "digits-block",
+      "phase": 1,
+      "priority": "P0",
+      "kind": "glyphs",
+      "cols": 6,
+      "rows": 4,
+      "cell": 128
+    },
+    {
+      "id": "hit-normal-a",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 12,
+      "rows": 1,
+      "cell": 128,
+      "ms": 240,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-normal-b",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 12,
+      "rows": 1,
+      "cell": 128,
+      "ms": 240,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-normal-c",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 12,
+      "rows": 1,
+      "cell": 128,
+      "ms": 240,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-sword-a",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 300,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-sword-b",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 300,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-sword-c",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 300,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-critical-a",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 360,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-critical-b",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 360,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-critical-c",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 360,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-explosion-a",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 24,
+      "rows": 1,
+      "cell": 128,
+      "ms": 520,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-explosion-b",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 24,
+      "rows": 1,
+      "cell": 128,
+      "ms": 520,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-explosion-c",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 24,
+      "rows": 1,
+      "cell": 128,
+      "ms": 520,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-fire-a",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 400,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-fire-b",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 400,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-fire-c",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 400,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-thunder-a",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 320,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-thunder-b",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 320,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-thunder-c",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 320,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-puppet-a",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 360,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-puppet-b",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 360,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-puppet-c",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 360,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-shield-a",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 400,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-shield-b",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 400,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-shield-c",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 400,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-break-a",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 350,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-break-b",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 350,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-break-c",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 350,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-enemy-death-a",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 24,
+      "rows": 1,
+      "cell": 128,
+      "ms": 650,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-enemy-death-b",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 24,
+      "rows": 1,
+      "cell": 128,
+      "ms": 650,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-enemy-death-c",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 24,
+      "rows": 1,
+      "cell": 128,
+      "ms": 650,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-boss-death-a",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 32,
+      "rows": 1,
+      "cell": 128,
+      "ms": 1100,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-boss-death-b",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 32,
+      "rows": 1,
+      "cell": 128,
+      "ms": 1100,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-boss-death-c",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 32,
+      "rows": 1,
+      "cell": 128,
+      "ms": 1100,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-execution-a",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 20,
+      "rows": 1,
+      "cell": 128,
+      "ms": 430,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-execution-b",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 20,
+      "rows": 1,
+      "cell": 128,
+      "ms": 430,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "hit-execution-c",
+      "phase": 2,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 20,
+      "rows": 1,
+      "cell": 128,
+      "ms": 430,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ],
+      "impactMs": 0
+    },
+    {
+      "id": "item-r0",
+      "phase": 3,
+      "priority": "P0",
+      "kind": "static",
+      "cols": 4,
+      "rows": 2,
+      "cell": 128,
+      "cells": [
+        "base",
+        "rim",
+        "corners",
+        "selected",
+        "equipped",
+        "new",
+        "lock",
+        "count"
+      ],
+      "reserved": false
+    },
+    {
+      "id": "item-r1",
+      "phase": 3,
+      "priority": "P0",
+      "kind": "static",
+      "cols": 4,
+      "rows": 2,
+      "cell": 128,
+      "cells": [
+        "base",
+        "rim",
+        "corners",
+        "selected",
+        "equipped",
+        "new",
+        "lock",
+        "count"
+      ],
+      "reserved": false
+    },
+    {
+      "id": "item-r2",
+      "phase": 3,
+      "priority": "P0",
+      "kind": "static",
+      "cols": 4,
+      "rows": 2,
+      "cell": 128,
+      "cells": [
+        "base",
+        "rim",
+        "corners",
+        "selected",
+        "equipped",
+        "new",
+        "lock",
+        "count"
+      ],
+      "reserved": false
+    },
+    {
+      "id": "item-r3",
+      "phase": 3,
+      "priority": "P0",
+      "kind": "static",
+      "cols": 4,
+      "rows": 2,
+      "cell": 128,
+      "cells": [
+        "base",
+        "rim",
+        "corners",
+        "selected",
+        "equipped",
+        "new",
+        "lock",
+        "count"
+      ],
+      "reserved": false
+    },
+    {
+      "id": "item-r4",
+      "phase": 3,
+      "priority": "P0",
+      "kind": "static",
+      "cols": 4,
+      "rows": 2,
+      "cell": 128,
+      "cells": [
+        "base",
+        "rim",
+        "corners",
+        "selected",
+        "equipped",
+        "new",
+        "lock",
+        "count"
+      ],
+      "reserved": false
+    },
+    {
+      "id": "item-r5",
+      "phase": 3,
+      "priority": "P0",
+      "kind": "static",
+      "cols": 4,
+      "rows": 2,
+      "cell": 128,
+      "cells": [
+        "base",
+        "rim",
+        "corners",
+        "selected",
+        "equipped",
+        "new",
+        "lock",
+        "count"
+      ],
+      "reserved": true
+    },
+    {
+      "id": "item-r6",
+      "phase": 3,
+      "priority": "P0",
+      "kind": "static",
+      "cols": 4,
+      "rows": 2,
+      "cell": 128,
+      "cells": [
+        "base",
+        "rim",
+        "corners",
+        "selected",
+        "equipped",
+        "new",
+        "lock",
+        "count"
+      ],
+      "reserved": true
+    },
+    {
+      "id": "item-r7",
+      "phase": 3,
+      "priority": "P0",
+      "kind": "static",
+      "cols": 4,
+      "rows": 2,
+      "cell": 128,
+      "cells": [
+        "base",
+        "rim",
+        "corners",
+        "selected",
+        "equipped",
+        "new",
+        "lock",
+        "count"
+      ],
+      "reserved": true
+    },
+    {
+      "id": "item-shine",
+      "phase": 3,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 1400,
+      "loop": true,
+      "pivot": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "item-aura",
+      "phase": 3,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 1800,
+      "loop": true,
+      "pivot": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "loot-drop",
+      "phase": 4,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 400,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "loot-land",
+      "phase": 4,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 400,
+      "loop": false,
+      "pivot": [
+        64,
+        112
+      ]
+    },
+    {
+      "id": "loot-beam-r0",
+      "phase": 4,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 1200,
+      "loop": true,
+      "pivot": [
+        64,
+        112
+      ]
+    },
+    {
+      "id": "loot-beam-r1",
+      "phase": 4,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 1200,
+      "loop": true,
+      "pivot": [
+        64,
+        112
+      ]
+    },
+    {
+      "id": "loot-beam-r2",
+      "phase": 4,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 1200,
+      "loop": true,
+      "pivot": [
+        64,
+        112
+      ]
+    },
+    {
+      "id": "loot-beam-r3",
+      "phase": 4,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 1200,
+      "loop": true,
+      "pivot": [
+        64,
+        112
+      ]
+    },
+    {
+      "id": "loot-beam-r4",
+      "phase": 4,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 1200,
+      "loop": true,
+      "pivot": [
+        64,
+        112
+      ]
+    },
+    {
+      "id": "loot-rare-orbit",
+      "phase": 4,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 1200,
+      "loop": true,
+      "pivot": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "loot-absorb",
+      "phase": 4,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 400,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "loot-bag-flash",
+      "phase": 4,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 400,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "loot-incense",
+      "phase": 4,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 1200,
+      "loop": true,
+      "pivot": [
+        64,
+        112
+      ]
+    },
+    {
+      "id": "loot-ground-ring",
+      "phase": 4,
+      "priority": "P0",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 1200,
+      "loop": true,
+      "pivot": [
+        64,
+        112
+      ]
+    },
+    {
+      "id": "status-crit",
+      "phase": 5,
+      "priority": "P1",
+      "kind": "status",
+      "cols": 8,
+      "rows": 1,
+      "cell": 128,
+      "ms": 560,
+      "loop": false
+    },
+    {
+      "id": "status-dodge",
+      "phase": 5,
+      "priority": "P1",
+      "kind": "status",
+      "cols": 8,
+      "rows": 1,
+      "cell": 128,
+      "ms": 560,
+      "loop": false
+    },
+    {
+      "id": "status-block",
+      "phase": 5,
+      "priority": "P1",
+      "kind": "status",
+      "cols": 8,
+      "rows": 1,
+      "cell": 128,
+      "ms": 560,
+      "loop": false
+    },
+    {
+      "id": "status-immune",
+      "phase": 5,
+      "priority": "P1",
+      "kind": "status",
+      "cols": 8,
+      "rows": 1,
+      "cell": 128,
+      "ms": 560,
+      "loop": true
+    },
+    {
+      "id": "status-scorch",
+      "phase": 5,
+      "priority": "P1",
+      "kind": "status",
+      "cols": 8,
+      "rows": 1,
+      "cell": 128,
+      "ms": 560,
+      "loop": true
+    },
+    {
+      "id": "status-stun",
+      "phase": 5,
+      "priority": "P1",
+      "kind": "status",
+      "cols": 8,
+      "rows": 1,
+      "cell": 128,
+      "ms": 560,
+      "loop": true
+    },
+    {
+      "id": "status-slow",
+      "phase": 5,
+      "priority": "P1",
+      "kind": "status",
+      "cols": 8,
+      "rows": 1,
+      "cell": 128,
+      "ms": 560,
+      "loop": true
+    },
+    {
+      "id": "status-poison",
+      "phase": 5,
+      "priority": "P1",
+      "kind": "status",
+      "cols": 8,
+      "rows": 1,
+      "cell": 128,
+      "ms": 560,
+      "loop": true
+    },
+    {
+      "id": "status-regen",
+      "phase": 5,
+      "priority": "P1",
+      "kind": "status",
+      "cols": 8,
+      "rows": 1,
+      "cell": 128,
+      "ms": 560,
+      "loop": true
+    },
+    {
+      "id": "status-attack-up",
+      "phase": 5,
+      "priority": "P1",
+      "kind": "status",
+      "cols": 8,
+      "rows": 1,
+      "cell": 128,
+      "ms": 560,
+      "loop": true
+    },
+    {
+      "id": "status-haste",
+      "phase": 5,
+      "priority": "P1",
+      "kind": "status",
+      "cols": 8,
+      "rows": 1,
+      "cell": 128,
+      "ms": 560,
+      "loop": true
+    },
+    {
+      "id": "status-shield",
+      "phase": 5,
+      "priority": "P1",
+      "kind": "status",
+      "cols": 8,
+      "rows": 1,
+      "cell": 128,
+      "ms": 560,
+      "loop": true
+    },
+    {
+      "id": "status-rage",
+      "phase": 5,
+      "priority": "P1",
+      "kind": "status",
+      "cols": 8,
+      "rows": 1,
+      "cell": 128,
+      "ms": 560,
+      "loop": true
+    },
+    {
+      "id": "status-charge",
+      "phase": 5,
+      "priority": "P1",
+      "kind": "status",
+      "cols": 8,
+      "rows": 1,
+      "cell": 128,
+      "ms": 560,
+      "loop": true
+    },
+    {
+      "id": "status-execute",
+      "phase": 5,
+      "priority": "P1",
+      "kind": "status",
+      "cols": 8,
+      "rows": 1,
+      "cell": 128,
+      "ms": 560,
+      "loop": false
+    },
+    {
+      "id": "status-lifesteal",
+      "phase": 5,
+      "priority": "P1",
+      "kind": "status",
+      "cols": 8,
+      "rows": 1,
+      "cell": 128,
+      "ms": 560,
+      "loop": false
+    },
+    {
+      "id": "status-timer",
+      "phase": 5,
+      "priority": "P1",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 1000,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "status-dispel",
+      "phase": 5,
+      "priority": "P1",
+      "kind": "animation",
+      "cols": 12,
+      "rows": 1,
+      "cell": 128,
+      "ms": 300,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "hud-hp-hero",
+      "phase": 6,
+      "priority": "P1",
+      "kind": "static",
+      "cols": 4,
+      "rows": 1,
+      "cell": 128,
+      "cells": [
+        "rail",
+        "fill",
+        "cap",
+        "glow"
+      ],
+      "nineSlice": true
+    },
+    {
+      "id": "hud-hp-mob",
+      "phase": 6,
+      "priority": "P1",
+      "kind": "static",
+      "cols": 4,
+      "rows": 1,
+      "cell": 128,
+      "cells": [
+        "rail",
+        "fill",
+        "cap",
+        "glow"
+      ],
+      "nineSlice": true
+    },
+    {
+      "id": "hud-hp-elite",
+      "phase": 6,
+      "priority": "P1",
+      "kind": "static",
+      "cols": 4,
+      "rows": 1,
+      "cell": 128,
+      "cells": [
+        "rail",
+        "fill",
+        "cap",
+        "glow"
+      ],
+      "nineSlice": true
+    },
+    {
+      "id": "hud-hp-boss",
+      "phase": 6,
+      "priority": "P1",
+      "kind": "static",
+      "cols": 4,
+      "rows": 1,
+      "cell": 128,
+      "cells": [
+        "rail",
+        "fill",
+        "cap",
+        "glow"
+      ],
+      "nineSlice": true
+    },
+    {
+      "id": "hud-cultivation",
+      "phase": 6,
+      "priority": "P1",
+      "kind": "static",
+      "cols": 4,
+      "rows": 1,
+      "cell": 128,
+      "cells": [
+        "rail",
+        "fill",
+        "cap",
+        "glow"
+      ],
+      "nineSlice": true
+    },
+    {
+      "id": "hud-crafting",
+      "phase": 6,
+      "priority": "P1",
+      "kind": "static",
+      "cols": 4,
+      "rows": 1,
+      "cell": 128,
+      "cells": [
+        "rail",
+        "fill",
+        "cap",
+        "glow"
+      ],
+      "nineSlice": true
+    },
+    {
+      "id": "hud-pity",
+      "phase": 6,
+      "priority": "P1",
+      "kind": "static",
+      "cols": 4,
+      "rows": 1,
+      "cell": 128,
+      "cells": [
+        "rail",
+        "fill",
+        "cap",
+        "glow"
+      ],
+      "nineSlice": true
+    },
+    {
+      "id": "hud-button-primary",
+      "phase": 6,
+      "priority": "P1",
+      "kind": "static",
+      "cols": 4,
+      "rows": 1,
+      "cell": 128,
+      "cells": [
+        "normal",
+        "pressed",
+        "selected",
+        "disabled"
+      ],
+      "nineSlice": true
+    },
+    {
+      "id": "hud-button-secondary",
+      "phase": 6,
+      "priority": "P1",
+      "kind": "static",
+      "cols": 4,
+      "rows": 1,
+      "cell": 128,
+      "cells": [
+        "normal",
+        "pressed",
+        "selected",
+        "disabled"
+      ],
+      "nineSlice": true
+    },
+    {
+      "id": "hud-dock",
+      "phase": 6,
+      "priority": "P1",
+      "kind": "static",
+      "cols": 4,
+      "rows": 1,
+      "cell": 128,
+      "cells": [
+        "normal",
+        "pressed",
+        "selected",
+        "disabled"
+      ],
+      "nineSlice": true
+    },
+    {
+      "id": "hud-panel",
+      "phase": 6,
+      "priority": "P1",
+      "kind": "static",
+      "cols": 4,
+      "rows": 1,
+      "cell": 128,
+      "cells": [
+        "normal",
+        "pressed",
+        "selected",
+        "disabled"
+      ],
+      "nineSlice": true
+    },
+    {
+      "id": "hud-tab",
+      "phase": 6,
+      "priority": "P1",
+      "kind": "static",
+      "cols": 4,
+      "rows": 1,
+      "cell": 128,
+      "cells": [
+        "normal",
+        "pressed",
+        "selected",
+        "disabled"
+      ],
+      "nineSlice": true
+    },
+    {
+      "id": "hud-tooltip",
+      "phase": 6,
+      "priority": "P1",
+      "kind": "static",
+      "cols": 4,
+      "rows": 1,
+      "cell": 128,
+      "cells": [
+        "normal",
+        "pressed",
+        "selected",
+        "disabled"
+      ],
+      "nineSlice": true
+    },
+    {
+      "id": "hud-notice",
+      "phase": 6,
+      "priority": "P1",
+      "kind": "static",
+      "cols": 4,
+      "rows": 1,
+      "cell": 128,
+      "cells": [
+        "dot",
+        "alert",
+        "reward",
+        "mail"
+      ],
+      "nineSlice": false
+    },
+    {
+      "id": "hud-avatar",
+      "phase": 6,
+      "priority": "P1",
+      "kind": "static",
+      "cols": 4,
+      "rows": 1,
+      "cell": 128,
+      "cells": [
+        "rim",
+        "badge",
+        "selected",
+        "locked"
+      ],
+      "nineSlice": false
+    },
+    {
+      "id": "hud-slider",
+      "phase": 6,
+      "priority": "P1",
+      "kind": "static",
+      "cols": 4,
+      "rows": 1,
+      "cell": 128,
+      "cells": [
+        "rail",
+        "fill",
+        "thumb",
+        "thumb-pressed"
+      ],
+      "nineSlice": true
+    },
+    {
+      "id": "ui-tap",
+      "phase": 7,
+      "priority": "P1",
+      "kind": "animation",
+      "cols": 8,
+      "rows": 1,
+      "cell": 128,
+      "ms": 200,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "ui-menu-open",
+      "phase": 7,
+      "priority": "P1",
+      "kind": "animation",
+      "cols": 8,
+      "rows": 1,
+      "cell": 128,
+      "ms": 200,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "ui-menu-close",
+      "phase": 7,
+      "priority": "P1",
+      "kind": "animation",
+      "cols": 8,
+      "rows": 1,
+      "cell": 128,
+      "ms": 200,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "ui-drag",
+      "phase": 7,
+      "priority": "P1",
+      "kind": "animation",
+      "cols": 8,
+      "rows": 1,
+      "cell": 128,
+      "ms": 800,
+      "loop": true,
+      "pivot": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "ui-drop",
+      "phase": 7,
+      "priority": "P1",
+      "kind": "animation",
+      "cols": 8,
+      "rows": 1,
+      "cell": 128,
+      "ms": 200,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "ui-equip",
+      "phase": 7,
+      "priority": "P1",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 800,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "ui-salvage",
+      "phase": 7,
+      "priority": "P1",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 800,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "ui-forge",
+      "phase": 7,
+      "priority": "P1",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 800,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "ui-rare-forge",
+      "phase": 7,
+      "priority": "P1",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 800,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "ui-brew",
+      "phase": 7,
+      "priority": "P1",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 800,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "ui-assemble",
+      "phase": 7,
+      "priority": "P1",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 800,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "ui-summon",
+      "phase": 7,
+      "priority": "P1",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 800,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "ui-combine",
+      "phase": 7,
+      "priority": "P1",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 800,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "ui-breakthrough",
+      "phase": 7,
+      "priority": "P1",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 800,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "ui-unlock",
+      "phase": 7,
+      "priority": "P1",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 800,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "ui-win",
+      "phase": 7,
+      "priority": "P1",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 800,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "ui-loss",
+      "phase": 7,
+      "priority": "P1",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 800,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "ui-pray",
+      "phase": 7,
+      "priority": "P1",
+      "kind": "animation",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "ms": 800,
+      "loop": false,
+      "pivot": [
+        64,
+        64
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "hud-slider",
+  "image": "sprites/hud-slider.png",
+  "kind": "static",
+  "cols": 4,
+  "rows": 1,
+  "cell": 128,
+  "pivot": [
+    64,
+    64
+  ],
+  "cells": {
+    "rail": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        5,
+        56,
+        118,
+        15
+      ]
+    },
+    "fill": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        5,
+        58,
+        118,
+        12
+      ]
+    },
+    "thumb": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        5,
+        5,
+        118,
+        118
+      ]
+    },
+    "thumb-pressed": {
+      "row": 0,
+      "col": 3,
+      "bounds": [
+        39,
+        5,
+        49,
+        118
+      ]
+    }
+  },
+  "slice": [
+    16,
+    16,
+    16,
+    16
+  ]
+}

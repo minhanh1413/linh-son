@@ -1,0 +1,60 @@
+{
+  "id": "hud-tooltip",
+  "image": "sprites/hud-tooltip.png",
+  "kind": "static",
+  "cols": 4,
+  "rows": 1,
+  "cell": 128,
+  "pivot": [
+    64,
+    64
+  ],
+  "cells": {
+    "normal": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        5,
+        36,
+        118,
+        55
+      ]
+    },
+    "pressed": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        5,
+        36,
+        118,
+        55
+      ]
+    },
+    "selected": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        5,
+        33,
+        118,
+        62
+      ]
+    },
+    "disabled": {
+      "row": 0,
+      "col": 3,
+      "bounds": [
+        5,
+        8,
+        118,
+        111
+      ]
+    }
+  },
+  "slice": [
+    16,
+    16,
+    16,
+    16
+  ]
+}

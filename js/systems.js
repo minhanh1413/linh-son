@@ -72,6 +72,16 @@ var LS=(()=>{
  }
  let audio,last=0;
  const bank=new Map(),playing=new Set(),played={}
+ let offline
+ function preloadSample(name){
+  if(bank.has(name))return Promise.resolve()
+  offline??=new OfflineAudioContext(1,1,44100)
+  const bytes=Uint8Array.from(atob(window.spritePilot[name]),ch=>ch.charCodeAt(0))
+  return new Promise((resolve,reject)=>offline.decodeAudioData(bytes.buffer,buffer=>{
+   bank.set(name,buffer)
+   resolve()
+  },reject))
+ }
  function prepare(){
   if(!audio||typeof window==='undefined'||!window.spritePilot||bank.size)return
   for(const [name,encoded] of Object.entries(window.spritePilot)){
@@ -173,5 +183,5 @@ var LS=(()=>{
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(id==='boss'?.048:.08,t+.008);
   g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+d+.02)
  }
- return {meta,valid,persist,sound,silence,enable,fortunes,relics,links,bosses,mobs,unlocks,get available(){return available}}
+ return {meta,valid,persist,sound,silence,enable,preloadSample,fortunes,relics,links,bosses,mobs,unlocks,get available(){return available}}
 })();

@@ -1,0 +1,60 @@
+{
+  "id": "hud-avatar",
+  "image": "sprites/hud-avatar.png",
+  "kind": "static",
+  "cols": 4,
+  "rows": 1,
+  "cell": 128,
+  "pivot": [
+    64,
+    64
+  ],
+  "cells": {
+    "rim": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        5,
+        5,
+        117,
+        118
+      ]
+    },
+    "badge": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        5,
+        5,
+        118,
+        118
+      ]
+    },
+    "selected": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        5,
+        7,
+        118,
+        114
+      ]
+    },
+    "locked": {
+      "row": 0,
+      "col": 3,
+      "bounds": [
+        17,
+        5,
+        93,
+        118
+      ]
+    }
+  },
+  "slice": [
+    16,
+    16,
+    16,
+    16
+  ]
+}

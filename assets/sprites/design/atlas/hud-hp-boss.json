@@ -1,0 +1,60 @@
+{
+  "id": "hud-hp-boss",
+  "image": "sprites/hud-hp-boss.png",
+  "kind": "static",
+  "cols": 4,
+  "rows": 1,
+  "cell": 128,
+  "pivot": [
+    64,
+    64
+  ],
+  "cells": {
+    "rail": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        5,
+        52,
+        118,
+        23
+      ]
+    },
+    "fill": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        5,
+        55,
+        118,
+        18
+      ]
+    },
+    "cap": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        5,
+        21,
+        118,
+        85
+      ]
+    },
+    "glow": {
+      "row": 0,
+      "col": 3,
+      "bounds": [
+        13,
+        5,
+        102,
+        118
+      ]
+    }
+  },
+  "slice": [
+    16,
+    16,
+    16,
+    16
+  ]
+}

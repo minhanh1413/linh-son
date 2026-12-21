@@ -1,0 +1,64 @@
+{
+  "id": "icon-inlay",
+  "cols": 5,
+  "rows": 1,
+  "cell": 128,
+  "kind": "static",
+  "image": "sprites/icon-inlay.png",
+  "pivot": [
+    64,
+    64
+  ],
+  "cells": {
+    "inlay-02": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        12,
+        12,
+        103,
+        104
+      ]
+    },
+    "inlay-03": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        15,
+        12,
+        97,
+        104
+      ]
+    },
+    "inlay-04": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        35,
+        12,
+        57,
+        104
+      ]
+    },
+    "inlay-05": {
+      "row": 0,
+      "col": 3,
+      "bounds": [
+        20,
+        12,
+        87,
+        104
+      ]
+    },
+    "inlay-06": {
+      "row": 0,
+      "col": 4,
+      "bounds": [
+        19,
+        12,
+        89,
+        104
+      ]
+    }
+  }
+}

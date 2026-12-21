@@ -1,0 +1,60 @@
+{
+  "id": "hud-crafting",
+  "image": "sprites/hud-crafting.png",
+  "kind": "static",
+  "cols": 4,
+  "rows": 1,
+  "cell": 128,
+  "pivot": [
+    64,
+    64
+  ],
+  "cells": {
+    "rail": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        5,
+        52,
+        118,
+        24
+      ]
+    },
+    "fill": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        5,
+        51,
+        118,
+        26
+      ]
+    },
+    "cap": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        5,
+        14,
+        118,
+        99
+      ]
+    },
+    "glow": {
+      "row": 0,
+      "col": 3,
+      "bounds": [
+        22,
+        5,
+        84,
+        118
+      ]
+    }
+  },
+  "slice": [
+    16,
+    16,
+    16,
+    16
+  ]
+}

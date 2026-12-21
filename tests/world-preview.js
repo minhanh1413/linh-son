@@ -30,6 +30,7 @@ load('js/skill-preview-catalog.js')
 load('js/systems.js')
 LS.sound=()=>{}
 window.fieldEngine={names:['A','B','C','D'],glyph:()=>'',arts:LinhSkillPreviews.map(c=>[c.label,1,10,()=>c.label])}
+load('js/crafting.js')
 load('js/equipment.js')
 load('js/armory-ui.js')
 load('js/world.js')
@@ -143,3 +144,10 @@ click('tab:0');click('garden')
 if(countBeds()!==15||saved.plants[0].id!==3)throw Error('Garden shortcut')
 click('tab:2')
 print('Garden map, 6–15 beds, sowing, watering, harvesting and return OK')
+
+click('garden');click('plot:0');click('water:0');click('plot:0');click('water:0')
+click('plot:0');click('pluck:0')
+if(saved.aged[3][100]!==1||saved.aged[3][50]!==1||saved.herbs[3]!==2)throw Error('Mature watering or single harvest')
+click('brew');click('formula:2');click('watchRecipe:2')
+if(saved.tracked!==2||!nodes.popup.innerHTML.includes('Ngọc Tủy Chi'))throw Error('Recipe tracking')
+print('Age, second watering, single harvest and tracking OK')

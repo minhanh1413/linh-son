@@ -1,0 +1,67 @@
+{
+  "id": "item-shine",
+  "image": "sprites/item-shine.png",
+  "kind": "animation",
+  "version": 3,
+  "cols": 16,
+  "rows": 1,
+  "cell": 128,
+  "pivot": [
+    64,
+    64
+  ],
+  "ms": 1400,
+  "loop": true,
+  "end": "hold",
+  "clips": {
+    "idle": {
+      "row": 0,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "frameMs": [
+        88,
+        88,
+        88,
+        88,
+        88,
+        88,
+        88,
+        88,
+        87,
+        87,
+        87,
+        87,
+        87,
+        87,
+        87,
+        87
+      ],
+      "ms": 1400,
+      "loop": true,
+      "end": "hold",
+      "cols": 16,
+      "rows": 1,
+      "cell": 128,
+      "pivot": [
+        64,
+        64
+      ]
+    }
+  }
+}

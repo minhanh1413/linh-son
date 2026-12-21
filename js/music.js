@@ -1,11 +1,11 @@
 addEventListener('DOMContentLoaded',()=>{
  const road=document.getElementById('road')
  if(!road)return
- const music=new Audio(),toggle=document.createElement('button')
+ const music=window.LinhLoad?.music||new Audio(),toggle=document.createElement('button')
  music.preload='auto'
  music.loop=true
  music.volume=.78
- music.src='assets/audio/ascension-peak.wav'
+ if(!window.LinhLoad?.music)music.src='assets/audio/ascension-peak.wav'
  let enabled=localStorage.getItem('linhson.music')!=='off'
  toggle.className='music'
  road.append(toggle)
@@ -30,7 +30,7 @@ addEventListener('DOMContentLoaded',()=>{
   toggle.textContent=active?'♫':'▶'
  }
  function play(){
-  if(!enabled||document.hidden||!music.paused)return
+  if(window.LinhLoad?.busy||!enabled||document.hidden||!music.paused)return
   music.play().then(display).catch(e=>{
    display()
    if(e.name==='NotSupportedError')toggle.title='Không tải được Ascension Peak'

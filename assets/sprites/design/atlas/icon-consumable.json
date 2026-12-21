@@ -1,0 +1,94 @@
+{
+  "id": "icon-consumable",
+  "cols": 4,
+  "rows": 2,
+  "cell": 128,
+  "kind": "static",
+  "image": "sprites/icon-consumable.png",
+  "pivot": [
+    64,
+    64
+  ],
+  "cells": {
+    "consumable-00": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        13,
+        30,
+        99,
+        68
+      ]
+    },
+    "consumable-01": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        31,
+        12,
+        65,
+        104
+      ]
+    },
+    "consumable-02": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        13,
+        12,
+        101,
+        104
+      ]
+    },
+    "consumable-03": {
+      "row": 0,
+      "col": 3,
+      "bounds": [
+        16,
+        12,
+        95,
+        104
+      ]
+    },
+    "consumable-04": {
+      "row": 1,
+      "col": 0,
+      "bounds": [
+        13,
+        13,
+        101,
+        103
+      ]
+    },
+    "consumable-05": {
+      "row": 1,
+      "col": 1,
+      "bounds": [
+        13,
+        12,
+        102,
+        104
+      ]
+    },
+    "consumable-06": {
+      "row": 1,
+      "col": 2,
+      "bounds": [
+        21,
+        12,
+        86,
+        104
+      ]
+    },
+    "consumable-07": {
+      "row": 1,
+      "col": 3,
+      "bounds": [
+        20,
+        12,
+        88,
+        104
+      ]
+    }
+  }
+}

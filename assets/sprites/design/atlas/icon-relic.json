@@ -1,0 +1,114 @@
+{
+  "id": "icon-relic",
+  "cols": 5,
+  "rows": 2,
+  "cell": 128,
+  "kind": "static",
+  "image": "sprites/icon-relic.png",
+  "pivot": [
+    64,
+    64
+  ],
+  "cells": {
+    "relic-01": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        12,
+        24,
+        104,
+        80
+      ]
+    },
+    "relic-02": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        23,
+        12,
+        81,
+        104
+      ]
+    },
+    "relic-03": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        39,
+        12,
+        49,
+        104
+      ]
+    },
+    "relic-04": {
+      "row": 0,
+      "col": 3,
+      "bounds": [
+        20,
+        12,
+        87,
+        104
+      ]
+    },
+    "relic-05": {
+      "row": 0,
+      "col": 4,
+      "bounds": [
+        13,
+        12,
+        102,
+        104
+      ]
+    },
+    "relic-06": {
+      "row": 1,
+      "col": 0,
+      "bounds": [
+        36,
+        12,
+        56,
+        104
+      ]
+    },
+    "relic-07": {
+      "row": 1,
+      "col": 1,
+      "bounds": [
+        23,
+        12,
+        81,
+        104
+      ]
+    },
+    "relic-08": {
+      "row": 1,
+      "col": 2,
+      "bounds": [
+        12,
+        13,
+        104,
+        102
+      ]
+    },
+    "relic-09": {
+      "row": 1,
+      "col": 3,
+      "bounds": [
+        12,
+        22,
+        104,
+        84
+      ]
+    },
+    "relic-10": {
+      "row": 1,
+      "col": 4,
+      "bounds": [
+        14,
+        12,
+        99,
+        104
+      ]
+    }
+  }
+}

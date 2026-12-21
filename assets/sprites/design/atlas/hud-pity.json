@@ -1,0 +1,60 @@
+{
+  "id": "hud-pity",
+  "image": "sprites/hud-pity.png",
+  "kind": "static",
+  "cols": 4,
+  "rows": 1,
+  "cell": 128,
+  "pivot": [
+    64,
+    64
+  ],
+  "cells": {
+    "rail": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        5,
+        55,
+        118,
+        17
+      ]
+    },
+    "fill": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        5,
+        56,
+        118,
+        15
+      ]
+    },
+    "cap": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        5,
+        31,
+        118,
+        66
+      ]
+    },
+    "glow": {
+      "row": 0,
+      "col": 3,
+      "bounds": [
+        38,
+        5,
+        52,
+        118
+      ]
+    }
+  },
+  "slice": [
+    16,
+    16,
+    16,
+    16
+  ]
+}

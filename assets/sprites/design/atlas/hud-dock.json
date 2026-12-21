@@ -1,0 +1,60 @@
+{
+  "id": "hud-dock",
+  "image": "sprites/hud-dock.png",
+  "kind": "static",
+  "cols": 4,
+  "rows": 1,
+  "cell": 128,
+  "pivot": [
+    64,
+    64
+  ],
+  "cells": {
+    "normal": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        5,
+        48,
+        118,
+        31
+      ]
+    },
+    "pressed": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        5,
+        49,
+        118,
+        30
+      ]
+    },
+    "selected": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        5,
+        46,
+        118,
+        36
+      ]
+    },
+    "disabled": {
+      "row": 0,
+      "col": 3,
+      "bounds": [
+        5,
+        16,
+        118,
+        95
+      ]
+    }
+  },
+  "slice": [
+    16,
+    16,
+    16,
+    16
+  ]
+}

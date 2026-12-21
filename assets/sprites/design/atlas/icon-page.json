@@ -1,0 +1,74 @@
+{
+  "id": "icon-page",
+  "cols": 3,
+  "rows": 2,
+  "cell": 128,
+  "kind": "static",
+  "image": "sprites/icon-page.png",
+  "pivot": [
+    64,
+    64
+  ],
+  "cells": {
+    "page-00": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        12,
+        13,
+        104,
+        101
+      ]
+    },
+    "page-01": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        12,
+        13,
+        104,
+        102
+      ]
+    },
+    "page-02": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        12,
+        13,
+        104,
+        101
+      ]
+    },
+    "page-03": {
+      "row": 1,
+      "col": 0,
+      "bounds": [
+        12,
+        13,
+        104,
+        101
+      ]
+    },
+    "page-04": {
+      "row": 1,
+      "col": 1,
+      "bounds": [
+        12,
+        13,
+        104,
+        101
+      ]
+    },
+    "page-05": {
+      "row": 1,
+      "col": 2,
+      "bounds": [
+        12,
+        13,
+        104,
+        101
+      ]
+    }
+  }
+}

@@ -41,7 +41,7 @@ window.LinhTravel=({$,get,rank,stage,need,avatar,save,act,btn,modal,close,note,g
    const [x,y]=spread[i]||[m.x,m.y],id=rank()%4
    const name=type==='boss'?bosses[id]:type==='mob'?'Rừng yêu thú':m.m?A.mats[m.m]:type==='ore'?'Linh quặng':herbs[herb]
    const tracked=ui.mark(m,rank())||type==='herb'&&p.target===herb
-   put(W/2+x,H/2+y,(tracked?'◆ ':'')+name,'pick:'+i,type==='herb'?'garden':m.m?'relics':wild?'spirits':'world',type==='herb'?herb:m.m?m.m+7:wild?(type==='boss'?12:0):26,type==='herb'?4:m.m?5:6,type==='herb'||m.m?4:6,wild?65:44,!wild&&!tracked)
+   put(W/2+x,H/2+y,(tracked?'◆ ':'')+name,'pick:'+i,wild?'spirits':'design/sprites/icon-'+(type==='herb'?'herb':'material'),wild?(type==='boss'?12:0):type==='herb'?herb:m.m||1,wild?6:4,wild?6:3,wild?65:44,!wild&&!tracked)
   }
   for(let i=0;i<4;i++)if(p.filter!==1&&!(p.bossAt>Date.now()))put(W*[.17,.8,.27,.81][i],H*[.53,.37,.68,.82][i],bosses[i],'lord:'+i,'terrain',6,4,4,85)
   r.marks.forEach(([region,x,y],i)=>{if(region===r.region)put(x,y,'Đã đánh dấu','erase:'+i,'world',28,6,6,38)})
@@ -471,6 +471,19 @@ window.LinhTravel=({$,get,rank,stage,need,avatar,save,act,btn,modal,close,note,g
    cached(c,quiet||elapsed>=2?bg.src+k:'',layer=>layer.drawImage(bg,x-bg.naturalWidth*k/2,h*.5-bg.naturalHeight*k*.5,bg.naturalWidth*k,bg.naturalHeight*k))
   }
   gardenAir(c,elapsed,false)
+  if(!quiet&&window.LinhDesign){
+   c.save();c.globalAlpha=.58
+   const fx=window.LinhDesign.effect
+   fx(c,'env-mist',elapsed,w*.23,h*.27,w*.72)
+   fx(c,'env-breeze',elapsed,w*.82,h*.68,w*.31)
+   fx(c,'env-ripple',elapsed,w*.24,h*.8,w*.32)
+   fx(c,'env-dust',elapsed,w*.76,h*.36,w*.37)
+   fx(c,'env-firefly',elapsed,w*.18,h*.53,w*.31)
+   fx(c,'env-leaf',elapsed,w*.83-elapsed%3.2*w*.12,h*(.12+.13*(elapsed%3.2)),w*.16)
+   fx(c,ritual?'zen-gather':'zen-breath',elapsed,x,y,sz*1.12)
+   if(r>=2)fx(c,'zen-orbit',elapsed,x,y,sz*1.2)
+   c.restore()
+  }
   const R=min(w*.386,sz*.52)
   c.save();c.translate(x,base);c.scale(1,.32)
   if(r>=2||ritual)cell(c,'aura',0,0,0,sz*1.18,4,4,quiet?0:t*.35,1,ritual?.75:.44)
@@ -554,7 +567,7 @@ window.LinhTravel=({$,get,rank,stage,need,avatar,save,act,btn,modal,close,note,g
  function rideMenu(){
   const r=realm()
   modal('rides','<h2>Pháp khí phi hành</h2><small>Trúc Cơ mở phi hành · Kết Đan mở độn thuật</small>'+
-   '<div class="waylist">'+mounts.map((name,i)=>btn('ride:'+i,'<i class="mountArt" style="background-position:'+i%4*100/3+'% '+floor(i/4)*100/3+'%"></i>'+name,i===r.mount&&(r.ride||rank()===2)?'chosen':'plain',rank()<2)).join('')+'</div>'+
+   '<div class="waylist">'+mounts.map((name,i)=>btn('ride:'+i,(window.LinhDesign?.icon('mount',i,0,'mountArt')||'')+name,i===r.mount&&(r.ride||rank()===2)?'chosen':'plain',rank()<2)).join('')+'</div>'+
    btn('ride:10','Ngự không','plain',rank()<3))
  }
  function dispatch(a,i){

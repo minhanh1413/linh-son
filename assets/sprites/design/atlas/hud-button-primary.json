@@ -1,0 +1,60 @@
+{
+  "id": "hud-button-primary",
+  "image": "sprites/hud-button-primary.png",
+  "kind": "static",
+  "cols": 4,
+  "rows": 1,
+  "cell": 128,
+  "pivot": [
+    64,
+    64
+  ],
+  "cells": {
+    "normal": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        5,
+        38,
+        118,
+        51
+      ]
+    },
+    "pressed": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        5,
+        38,
+        118,
+        51
+      ]
+    },
+    "selected": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        5,
+        38,
+        118,
+        51
+      ]
+    },
+    "disabled": {
+      "row": 0,
+      "col": 3,
+      "bounds": [
+        5,
+        9,
+        118,
+        109
+      ]
+    }
+  },
+  "slice": [
+    16,
+    16,
+    16,
+    16
+  ]
+}

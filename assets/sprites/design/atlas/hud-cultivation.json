@@ -1,0 +1,73 @@
+{
+  "id": "hud-cultivation",
+  "image": "sprites/hud-cultivation.png",
+  "kind": "static",
+  "cols": 4,
+  "rows": 1,
+  "cell": 128,
+  "pivot": [
+    64,
+    64
+  ],
+  "nineSlice": true,
+  "slice": [
+    20,
+    48,
+    20,
+    48
+  ],
+  "cells": {
+    "rail": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        6,
+        50,
+        116,
+        28
+      ],
+      "slice": [
+        20,
+        48,
+        20,
+        48
+      ]
+    },
+    "fill": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        25,
+        56,
+        78,
+        17
+      ],
+      "slice": [
+        8,
+        52,
+        8,
+        52
+      ]
+    },
+    "cap": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        10,
+        48,
+        107,
+        32
+      ]
+    },
+    "glow": {
+      "row": 0,
+      "col": 3,
+      "bounds": [
+        22,
+        38,
+        84,
+        52
+      ]
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "id": "icon-sprout",
+  "cols": 4,
+  "rows": 3,
+  "cell": 128,
+  "kind": "static",
+  "image": "sprites/icon-sprout.png",
+  "pivot": [
+    64,
+    110
+  ],
+  "cells": {
+    "sprout-00": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        46,
+        74,
+        35,
+        36
+      ]
+    },
+    "sprout-01": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        45,
+        74,
+        38,
+        36
+      ]
+    },
+    "sprout-02": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        54,
+        74,
+        19,
+        36
+      ]
+    },
+    "sprout-03": {
+      "row": 0,
+      "col": 3,
+      "bounds": [
+        55,
+        74,
+        18,
+        36
+      ]
+    },
+    "sprout-04": {
+      "row": 1,
+      "col": 0,
+      "bounds": [
+        47,
+        74,
+        34,
+        36
+      ]
+    },
+    "sprout-05": {
+      "row": 1,
+      "col": 1,
+      "bounds": [
+        47,
+        74,
+        34,
+        36
+      ]
+    },
+    "sprout-06": {
+      "row": 1,
+      "col": 2,
+      "bounds": [
+        48,
+        74,
+        31,
+        36
+      ]
+    },
+    "sprout-07": {
+      "row": 1,
+      "col": 3,
+      "bounds": [
+        51,
+        74,
+        26,
+        36
+      ]
+    },
+    "sprout-08": {
+      "row": 2,
+      "col": 0,
+      "bounds": [
+        48,
+        74,
+        32,
+        36
+      ]
+    },
+    "sprout-09": {
+      "row": 2,
+      "col": 1,
+      "bounds": [
+        45,
+        74,
+        38,
+        36
+      ]
+    },
+    "sprout-10": {
+      "row": 2,
+      "col": 2,
+      "bounds": [
+        49,
+        74,
+        30,
+        36
+      ]
+    },
+    "sprout-11": {
+      "row": 2,
+      "col": 3,
+      "bounds": [
+        52,
+        74,
+        24,
+        36
+      ]
+    }
+  }
+}

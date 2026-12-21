@@ -1,0 +1,60 @@
+{
+  "id": "hud-notice",
+  "image": "sprites/hud-notice.png",
+  "kind": "static",
+  "cols": 4,
+  "rows": 1,
+  "cell": 128,
+  "pivot": [
+    64,
+    64
+  ],
+  "cells": {
+    "dot": {
+      "row": 0,
+      "col": 0,
+      "bounds": [
+        5,
+        5,
+        118,
+        117
+      ]
+    },
+    "alert": {
+      "row": 0,
+      "col": 1,
+      "bounds": [
+        5,
+        5,
+        118,
+        118
+      ]
+    },
+    "reward": {
+      "row": 0,
+      "col": 2,
+      "bounds": [
+        5,
+        6,
+        118,
+        116
+      ]
+    },
+    "mail": {
+      "row": 0,
+      "col": 3,
+      "bounds": [
+        22,
+        5,
+        84,
+        118
+      ]
+    }
+  },
+  "slice": [
+    16,
+    16,
+    16,
+    16
+  ]
+}
